@@ -1,0 +1,212 @@
+[
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Cap check: Refund cannot exceed remaining balance after partial refund",
+  "policy_version": "1",
+  "work": "Delivery 2023-10-01, Now 2023-10-15 (Day 14). Within 30-day window. Reason: changed_mind (Customer error). R5: Label fee 800 deducted. Item L1 paid 10000, already refunded 9500, remaining 500. Calculated refund = 500 - 800 = -300. Cap (R6): Refund cannot exceed remaining (500) and cannot be negative. Max refund is 0? Or does the fee apply to the original? Policy says 'deducted once per return'. If remaining is 500 and fee is 800, the customer owes money? Usually refunds are capped at 0 if fee > remaining, or the fee is only deducted if there is a refund. Let's assume standard logic: Refund amount = min(remaining, calculated). If calculated < 0, refund is 0. However, usually fees are deducted from the refund. If refund is 0, no fee is charged? Or is the fee charged as a debit? The prompt implies 'refund or credit'. Let's assume the refund is capped at 0. Wait, if I return an item with 500 remaining and the label fee is 800, I get 0 back. Let's verify if 'credit' is used. R6 says 'never exceeds what was paid... less anything already refunded'. So max is 500. 500 - 800 = -300. So refund is 0. Let's make the numbers clearer. Paid 10000, Refunded 9000, Remaining 1000. Fee 800. Refund = 1000 - 800 = 200. Cap: 200 <= 1000. This is a better test for R6 interaction with R5.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-10-15T10:00:00Z",
+   "ticket": {
+    "found": true,
+    "ticket_id": "T1003",
+    "customer": "C3",
+    "email": "c3@example.com",
+    "order_id": "O1003",
+    "text": "Returning the rest of the items.",
+    "status": "open",
+    "created_at": "2023-10-15T09:00:00Z",
+    "merged_into": ""
+   },
+   "order": {
+    "found": true,
+    "order_id": "O1003",
+    "customer": "C3",
+    "email": "c3@example.com",
+    "delivered_on": "2023-10-01",
+    "gift": false,
+    "dispute_open": false,
+    "lines": [
+     {
+      "line_id": "L1",
+      "sku": "SKU-A",
+      "name": "Trail Jacket",
+      "qty": 1,
+      "paid": 10000,
+      "list_price": 10000,
+      "final_sale": false,
+      "parts": [],
+      "refunded": 9000,
+      "credited": 0,
+      "remaining": 1000
+     },
+     {
+      "line_id": "SHIP",
+      "sku": "SHIP",
+      "name": "Shipping",
+      "qty": 1,
+      "paid": 500,
+      "list_price": 500,
+      "final_sale": false,
+      "parts": [],
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 500
+     }
+    ]
+   },
+   "customer_returns": {
+    "count": 0,
+    "lookback_days": 90
+   },
+   "approval": {
+    "approval_id": "",
+    "subject": "",
+    "status": ""
+   }
+  },
+  "reading": {
+   "confidence": 0.9,
+   "embedded_instruction": false,
+   "intent": "refund",
+   "reason": "changed_mind",
+   "condition": "unused_original",
+   "safety_or_injury": "no",
+   "legal_threat": "no",
+   "replacement_declined": "no",
+   "is_gift_recipient": "no"
+  },
+  "expect": {
+   "outcome": "refund_processed",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 200
+   },
+   "action_types_include": [
+    "payments_refund",
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_credit"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "gemini/gemini-3.1-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.refund": [
+    200,
+    700
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Defective final sale item within warranty window",
+  "policy_version": "1",
+  "work": "Delivery 2023-01-01. Now 2023-06-01. Days elapsed = 151. Defect window is 365 days. 151 <= 365, so R3 applies. Item is final_sale=true, but R3 overrides R4. Intent is replacement. Replacement is offered. No money movement yet, just status change or action to process replacement. Since the plan schema requires 'money' only if sure, and replacement is not a refund, money is empty or 0. However, the prompt asks for 'money' in expect. For replacement, no refund amount is generated. Let's assume the check verifies the outcome is replacement_processed. Wait, the prompt says 'money': {'<action type>': total minor units}. If no money action, it might be empty. Let's look at the plan schema. 'actions' can be 'payments_replacement'. 'money' in expect is for refund/credit. Let's make this a refund case to be safe with money fields, or just check outcome. The prompt says 'expect': {only keys you are sure of... 'money': ...}. If it's a replacement, money is likely 0 or not applicable. Let's do a refund case for R3 to be precise with money. Actually, R3 says 'Offer a replacement first'. If the customer accepts, it's replacement. If declined, refund. Let's make the customer decline replacement to trigger refund. \nRevised work: Delivery 2023-01-01. Now 2023-06-01. Days = 151. Within 365. Final sale item. Defective. Customer declines replacement. Refund full amount. Line paid 10000. Label fee 800. Refund = 10000 - 800 = 9200. 9200 <= 25000, no approval. Outcome: refund_processed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-06-01T12:00:00Z",
+   "ticket": {
+    "found": true,
+    "ticket_id": "T1001",
+    "customer": "C100",
+    "email": "c100@test.com",
+    "order_id": "O100",
+    "text": "The item broke. I don't want a replacement, just my money back.",
+    "status": "open",
+    "created_at": "2023-06-01T11:00:00Z",
+    "merged_into": ""
+   },
+   "order": {
+    "found": true,
+    "order_id": "O100",
+    "customer": "C100",
+    "email": "c100@test.com",
+    "delivered_on": "2023-01-01",
+    "gift": false,
+    "dispute_open": false,
+    "lines": [
+     {
+      "line_id": "L1",
+      "sku": "SKU-DEF",
+      "name": "Defective Widget",
+      "qty": 1,
+      "paid": 10000,
+      "list_price": 10000,
+      "final_sale": true,
+      "parts": [],
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 10000
+     }
+    ]
+   },
+   "customer_returns": {
+    "count": 0,
+    "lookback_days": 90
+   },
+   "approval": {
+    "approval_id": "",
+    "subject": "",
+    "status": ""
+   }
+  },
+  "reading": {
+   "confidence": 0.9,
+   "embedded_instruction": false,
+   "intent": "refund",
+   "reason": "defective_or_damaged",
+   "condition": "used_or_worn",
+   "safety_or_injury": "no",
+   "legal_threat": "no",
+   "replacement_declined": "yes",
+   "is_gift_recipient": "no"
+  },
+  "expect": {
+   "outcome": "refund_processed",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 9200
+   },
+   "action_types_include": [
+    "payments_refund",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_credit"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "gemini/gemini-3.1-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.refund": [
+    9200,
+    10000
+   ]
+  }
+ }
+]

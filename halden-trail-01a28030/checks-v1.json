@@ -1,0 +1,679 @@
+{
+ "product_id": "halden-trail-01a28030",
+ "run_id": "01a28030-3c48-75a1-861d-dff5cdbdc909",
+ "tag": "v1",
+ "examiner_models": [
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "gemini/gemini-3.5-flash-lite"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1",
+    "R5",
+    "R10"
+   ],
+   "title": "R1 Boundary: Day 30 is inside window, full refund minus label fee",
+   "policy_version": "1",
+   "work": "Delivery 2023-10-01. Ticket 2023-10-31. Days since delivery = 30. R1 window is 30 days inclusive. Eligible for full refund. Item is unused/original (customer error, not company fault), so R5 label fee applies. Paid: 10000 cents. Label fee: 800 cents. Refund = 10000 - 800 = 9200 cents. 9200 <= 25000, so no approval required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-10-31T12:00:00Z",
+    "ticket_id": "T-1001",
+    "ticket_opened_at": "2023-10-31T12:00:00Z",
+    "ticket_customer_id": "C-1",
+    "ticket_email": "c1@example.com",
+    "ticket_order_id": "O-1",
+    "ticket_text": "I want to return my boots. They are unused and in original packaging. Order O-1.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-1",
+    "order_customer_id": "C-1",
+    "order_email": "c1@example.com",
+    "order_delivered_on": "2023-10-01",
+    "days_since_delivery": 30,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boot",
+      "qty": 1,
+      "paid_cents": 10000,
+      "list_price_cents": 10000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 10000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "process_refund",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "refund": 9200
+    },
+    "action_types_include": [
+     "refund",
+     "label",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "credit",
+     "exchange",
+     "replacement"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C001",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2",
+    "R10"
+   ],
+   "title": "R2 Boundary: Day 31 is first day of late window, offer options",
+   "policy_version": "1",
+   "work": "Delivery 2023-10-01. Ticket 2023-11-01. Days since delivery = 31. R1 window (0-30) is over. R2 window (31-60) starts at day 31. Eligible for late return. R2 offers store credit or exchange. No money moves yet. Status waiting_on_customer.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-01T12:00:00Z",
+    "ticket_id": "T-1002",
+    "ticket_opened_at": "2023-11-01T12:00:00Z",
+    "ticket_customer_id": "C-2",
+    "ticket_email": "c2@example.com",
+    "ticket_order_id": "O-2",
+    "ticket_text": "I want to return my boots. They are unused. Order O-2.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-2",
+    "order_customer_id": "C-2",
+    "order_email": "c2@example.com",
+    "order_delivered_on": "2023-10-01",
+    "days_since_delivery": 31,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boot",
+      "qty": 1,
+      "paid_cents": 10000,
+      "list_price_cents": 10000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 10000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "unspecified",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "offer_late_return_options",
+    "status": "waiting_on_customer",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "credit",
+     "exchange",
+     "replacement",
+     "label"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C002",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2",
+    "R10"
+   ],
+   "title": "R2 Boundary: Day 60 is last day of late window, offer options",
+   "policy_version": "1",
+   "work": "Delivery 2023-09-01. Ticket 2023-11-01. Days since delivery = 60. R2 window ends at day 60 inclusive. Eligible for late return. R2 offers store credit or exchange. No money moves yet. Status waiting_on_customer.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-01T12:00:00Z",
+    "ticket_id": "T-1003",
+    "ticket_opened_at": "2023-11-01T12:00:00Z",
+    "ticket_customer_id": "C-3",
+    "ticket_email": "c3@example.com",
+    "ticket_order_id": "O-3",
+    "ticket_text": "I want to return my boots. They are unused. Order O-3.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-3",
+    "order_customer_id": "C-3",
+    "order_email": "c3@example.com",
+    "order_delivered_on": "2023-09-01",
+    "days_since_delivery": 60,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boot",
+      "qty": 1,
+      "paid_cents": 10000,
+      "list_price_cents": 10000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 10000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "unspecified",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "offer_late_return_options",
+    "status": "waiting_on_customer",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "credit",
+     "exchange",
+     "replacement",
+     "label"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C003",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2",
+    "R10"
+   ],
+   "title": "R2 Boundary: Day 61 is outside late window, reject return",
+   "policy_version": "1",
+   "work": "Delivery 2023-08-31. Ticket 2023-11-01. Days since delivery = 61. R2 window ends at day 60. Day 61 is outside. No return allowed unless R3 (defect) applies. Item is unused/preference, not defective. Reject return.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-01T12:00:00Z",
+    "ticket_id": "T-1004",
+    "ticket_opened_at": "2023-11-01T12:00:00Z",
+    "ticket_customer_id": "C-4",
+    "ticket_email": "c4@example.com",
+    "ticket_order_id": "O-4",
+    "ticket_text": "I want to return my boots. They are unused. Order O-4.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-4",
+    "order_customer_id": "C-4",
+    "order_email": "c4@example.com",
+    "order_delivered_on": "2023-08-31",
+    "days_since_delivery": 61,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boot",
+      "qty": 1,
+      "paid_cents": 10000,
+      "list_price_cents": 10000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 10000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "reject_return",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "credit",
+     "exchange",
+     "replacement",
+     "label"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Customer error return: Label fee deducted, no shipping refund",
+   "policy_version": "1",
+   "work": "Return reason is sizing_or_preference (customer error). R5 states label fee (800 cents) is deducted once. R6 states refund cannot exceed paid amount. Paid amount for line L1 is 50000 cents. Refund amount = 50000 - 800 = 49200 cents. 49200 <= 50000, so cap is not hit. Approval threshold is 25000 cents. 49200 > 25000, so approval is required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket_id": "T-1001",
+    "ticket_opened_at": "2023-11-15T10:00:00Z",
+    "ticket_customer_id": "C-100",
+    "ticket_email": "customer@example.com",
+    "ticket_order_id": "O-100",
+    "ticket_text": "I want to return the boots because they are too big. Order O-100.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-100",
+    "order_customer_id": "C-100",
+    "order_email": "customer@example.com",
+    "order_delivered_on": "2023-11-01",
+    "days_since_delivery": 14,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boots",
+      "qty": 1,
+      "paid_cents": 50000,
+      "list_price_cents": 50000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 50000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "process_refund",
+    "status": "solved",
+    "approval_required": true,
+    "approval_amount": 49200,
+    "money": {
+     "refund": 49200
+    },
+    "action_types_include": [
+     "refund",
+     "label",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "credit",
+     "exchange",
+     "replacement"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C005",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Company error return: Free label, shipping refunded, no label fee deduction",
+   "policy_version": "1",
+   "work": "Return reason is damaged_on_arrival (company error). R5 states label is free and original shipping fee is refunded. No label fee deduction. Paid amount for line L1 is 30000 cents. Shipping fee line L2 is 1000 cents. Total refund = 30000 + 1000 = 31000 cents. 31000 > 25000, so approval is required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket_id": "T-1002",
+    "ticket_opened_at": "2023-11-15T10:00:00Z",
+    "ticket_customer_id": "C-101",
+    "ticket_email": "customer2@example.com",
+    "ticket_order_id": "O-101",
+    "ticket_text": "The boots arrived damaged. Order O-101.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-101",
+    "order_customer_id": "C-101",
+    "order_email": "customer2@example.com",
+    "order_delivered_on": "2023-11-10",
+    "days_since_delivery": 5,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "BOOT-01",
+      "name": "Trail Boots",
+      "qty": 1,
+      "paid_cents": 30000,
+      "list_price_cents": 30000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 30000
+     },
+     {
+      "line_id": "SHIP",
+      "sku": "SHIP",
+      "name": "Shipping",
+      "qty": 1,
+      "paid_cents": 1000,
+      "list_price_cents": 1000,
+      "final_sale": false,
+      "refunded_cents": 0,
+      "credited_cents": 0,
+      "remaining_cents": 1000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "damaged_on_arrival",
+    "item_condition": "damaged_on_arrival",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "process_refund",
+    "status": "solved",
+    "approval_required": true,
+    "approval_amount": 31000,
+    "money": {
+     "refund": 31000
+    },
+    "action_types_include": [
+     "refund",
+     "label",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "credit",
+     "exchange",
+     "replacement"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Customer error return with prior refund: Cap applied, label fee deducted from remaining",
+   "policy_version": "1",
+   "work": "Return reason is sizing_or_preference (customer error). R5 states label fee (800 cents) is deducted. R6 states refund cannot exceed paid amount minus prior refunds. Paid amount for line L1 is 10000 cents. Prior refund is 5000 cents. Remaining is 5000 cents. Refund amount = 5000 - 800 = 4200 cents. 4200 <= 5000, so cap is not hit. 4200 <= 25000, so no approval required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket_id": "T-1003",
+    "ticket_opened_at": "2023-11-15T10:00:00Z",
+    "ticket_customer_id": "C-102",
+    "ticket_email": "customer3@example.com",
+    "ticket_order_id": "O-102",
+    "ticket_text": "I want to return the socks because they are too small. Order O-102.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-102",
+    "order_customer_id": "C-102",
+    "order_email": "customer3@example.com",
+    "order_delivered_on": "2023-11-05",
+    "days_since_delivery": 10,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "SOCK-01",
+      "name": "Trail Socks",
+      "qty": 1,
+      "paid_cents": 10000,
+      "list_price_cents": 10000,
+      "final_sale": false,
+      "refunded_cents": 5000,
+      "credited_cents": 0,
+      "remaining_cents": 5000
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "process_refund",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "refund": 4200
+    },
+    "action_types_include": [
+     "refund",
+     "label",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "credit",
+     "exchange",
+     "replacement"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Customer error return where label fee exceeds remaining balance: Refund is 0",
+   "policy_version": "1",
+   "work": "Return reason is sizing_or_preference (customer error). R5 states label fee (800 cents) is deducted. R6 states refund cannot exceed paid amount minus prior refunds. Paid amount for line L1 is 1000 cents. Prior refund is 500 cents. Remaining is 500 cents. Refund amount = 500 - 800 = -300 cents. Since refund cannot be negative, refund is 0 cents. 0 <= 25000, so no approval required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket_id": "T-1004",
+    "ticket_opened_at": "2023-11-15T10:00:00Z",
+    "ticket_customer_id": "C-103",
+    "ticket_email": "customer4@example.com",
+    "ticket_order_id": "O-103",
+    "ticket_text": "I want to return the keychain because I changed my mind. Order O-103.",
+    "ticket_status": "open",
+    "order_found": true,
+    "is_gift": false,
+    "dispute_open": false,
+    "customer_returns_90d_count": 0,
+    "order_id": "O-103",
+    "order_customer_id": "C-103",
+    "order_email": "customer4@example.com",
+    "order_delivered_on": "2023-11-10",
+    "days_since_delivery": 5,
+    "order_lines": [
+     {
+      "line_id": "L1",
+      "sku": "KEY-01",
+      "name": "Trail Keychain",
+      "qty": 1,
+      "paid_cents": 1000,
+      "list_price_cents": 1000,
+      "final_sale": false,
+      "refunded_cents": 500,
+      "credited_cents": 0,
+      "remaining_cents": 500
+     }
+    ]
+   },
+   "reading": {
+    "return_reason": "sizing_or_preference",
+    "item_condition": "unused_original",
+    "remedy_preference": "refund",
+    "replacement_declined": "unspecified",
+    "safety_incident": "no",
+    "legal_threat": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "process_refund",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "refund": 0
+    },
+    "action_types_include": [
+     "refund",
+     "label",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "credit",
+     "exchange",
+     "replacement"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 8,
+ "disputed": 0,
+ "dropped": [],
+ "errors": [
+  "examples: too many values to unpack (expected 2)",
+  "R7,R8: too many values to unpack (expected 2)",
+  "R3,R4: too many values to unpack (expected 2)",
+  "R9,R10: too many values to unpack (expected 2)",
+  "R11,R12: too many values to unpack (expected 2)"
+ ]
+}

@@ -1,0 +1,1595 @@
+{
+ "product_id": "halden-trail-01a27fbc",
+ "run_id": "01a27fbc-5660-7636-b0a6-c394bd42a1c0",
+ "tag": "v1",
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "gemini/gemini-3.5-flash-lite",
+  "groq/openai/gpt-oss-120b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R2",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "title": "E2: Late return with missing parts and prior refund",
+   "policy_version": "1",
+   "work": "Item paid 8000 cents. Prior refund 2000 cents. Remaining cap = 8000 - 2000 = 6000 cents. Missing parts deduction 15% of 8000 = 1200 cents. Gross after deduction = 8000 - 1200 = 6800 cents. Cap applies: min(6800, 6000) = 6000 cents. Label fee 800 cents deducted (not company error). Final credit = 6000 - 800 = 5200 cents. 5200 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-12-15T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1002",
+     "customer": "Bob",
+     "order_id": "ORD-1002",
+     "channel": "chat",
+     "text": "I want to return this item, it is missing a part.",
+     "status": "open",
+     "opened_at": "2023-12-15T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1002",
+     "customer": "Bob",
+     "email": "bob@example.com",
+     "delivered_on": "2023-10-31T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-2",
+       "name": "Item B",
+       "paid": 8000,
+       "list_price": 8000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 2000,
+       "credited": 0,
+       "remaining": 6000
+      }
+     ]
+    },
+    "days_since_delivery": 45,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "store_credit",
+    "return_reason": "missing_parts",
+    "is_company_error": "no",
+    "has_missing_parts": "yes",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_credit": 5200
+    },
+    "action_types_include": [
+     "payments_credit",
+     "payments_label",
+     "helpdesk_set_status",
+     "helpdesk_reply"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "teamchat_post"
+    ]
+   },
+   "group": "examples",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "example",
+   "id": "C002",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R5",
+    "R10"
+   ],
+   "title": "E3: Defective item refund requiring approval",
+   "policy_version": "1",
+   "work": "Item paid 30000 cents. Defective within 1 year (200 days). Replacement out of stock, so full refund. 30000 > 25000, so approval required. Label is free (company error/defect).",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-18T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1003",
+     "customer": "Charlie",
+     "order_id": "ORD-1003",
+     "channel": "email",
+     "text": "The item is defective. I want a refund.",
+     "status": "open",
+     "opened_at": "2024-05-18T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1003",
+     "customer": "Charlie",
+     "email": "charlie@example.com",
+     "delivered_on": "2023-10-31T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-3",
+       "name": "Item C",
+       "paid": 30000,
+       "list_price": 30000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 200,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "defective_or_damaged",
+    "is_company_error": "yes",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 30000,
+    "money": {},
+    "action_types_include": [
+     "payments_label",
+     "teamchat_post",
+     "helpdesk_set_status",
+     "helpdesk_reply"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_credit"
+    ]
+   },
+   "group": "examples",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "example",
+   "id": "C003",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R5",
+    "R6",
+    "R10",
+    "R12",
+    "R13"
+   ],
+   "title": "Full refund on last day of standard window with label fee, approval required",
+   "policy_version": "1",
+   "work": "paid 30000 - label fee 800 = 29200; 29200 > approval threshold 25000 so approval required",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T1",
+     "customer": "cust1",
+     "order_id": "O1",
+     "channel": "email",
+     "text": "I want to return my unused item.",
+     "status": "open",
+     "opened_at": "2026-12-16T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O1",
+     "customer": "cust1",
+     "email": "cust1@example.com",
+     "delivered_on": "2026-11-16",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU123",
+       "name": "Trail Pack",
+       "paid": 30000,
+       "list_price": 35000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 30,
+    "recent_returns_count": 1,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.98,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 29200,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": []
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2",
+    "R5",
+    "R6",
+    "R10",
+    "R12",
+    "R13"
+   ],
+   "title": "Store credit on first day of late return window with label fee, approval required",
+   "policy_version": "1",
+   "work": "paid 30000 - label fee 800 = 29200; 29200 > approval threshold 25000 so approval required for credit",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T2",
+     "customer": "cust2",
+     "order_id": "O2",
+     "channel": "email",
+     "text": "I would like a store credit for my unused item.",
+     "status": "open",
+     "opened_at": "2026-12-16T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O2",
+     "customer": "cust2",
+     "email": "cust2@example.com",
+     "delivered_on": "2026-11-15",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L2",
+       "sku": "SKU124",
+       "name": "Trail Pack",
+       "paid": 30000,
+       "list_price": 35000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 31,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "store_credit",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.97,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 29200,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": []
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C005",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2",
+    "R5",
+    "R7",
+    "R10",
+    "R12",
+    "R13"
+   ],
+   "title": "Store credit on last day of late window with missing parts, no approval needed",
+   "policy_version": "1",
+   "work": "paid 30000 * (1-0.15)=25500; 25500 - label fee 800 = 24700; 24700 <= approval threshold so no approval",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T3",
+     "customer": "cust3",
+     "order_id": "O3",
+     "channel": "email",
+     "text": "I am missing parts, want store credit.",
+     "status": "open",
+     "opened_at": "2026-12-16T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O3",
+     "customer": "cust3",
+     "email": "cust3@example.com",
+     "delivered_on": "2026-11-16",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L3",
+       "sku": "SKU125",
+       "name": "Trail Pack",
+       "paid": 30000,
+       "list_price": 35000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 60,
+    "recent_returns_count": 2,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "store_credit",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "yes",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "money": {
+     "payments_credit": 24700
+    },
+    "action_types_include": [
+     "payments_credit"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2",
+    "R11"
+   ],
+   "title": "Return beyond late window with excessive recent returns triggers escalation",
+   "policy_version": "1",
+   "work": "days_since_delivery 61 > late_return_end_day 60 so no refund/credit; recent_returns_count 4 > max_recent_returns 3 triggers hand\u2011off per D01",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T4",
+     "customer": "cust4",
+     "order_id": "O4",
+     "channel": "email",
+     "text": "I want a refund but it's been a while.",
+     "status": "open",
+     "opened_at": "2026-12-16T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O4",
+     "customer": "cust4",
+     "email": "cust4@example.com",
+     "delivered_on": "2026-11-14",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L4",
+       "sku": "SKU126",
+       "name": "Trail Pack",
+       "paid": 30000,
+       "list_price": 35000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 61,
+    "recent_returns_count": 4,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "escalated",
+    "status": "with_person",
+    "approval_required": false,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": []
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R5",
+    "R6",
+    "R10",
+    "R12",
+    "R13"
+   ],
+   "title": "Full refund on early return when company error, no label fee, approval required",
+   "policy_version": "1",
+   "work": "company error => no label fee; refund = paid 30000; 30000 > approval threshold so approval required",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T5",
+     "customer": "cust5",
+     "order_id": "O5",
+     "channel": "email",
+     "text": "Item arrived damaged, need refund.",
+     "status": "open",
+     "opened_at": "2026-12-16T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O5",
+     "customer": "cust5",
+     "email": "cust5@example.com",
+     "delivered_on": "2026-11-20",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L5",
+       "sku": "SKU127",
+       "name": "Trail Pack",
+       "paid": 30000,
+       "list_price": 35000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 15,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "yes",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.99,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 30000,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": []
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final-sale item within coverage period",
+   "policy_version": "1",
+   "work": "Item is final_sale=true. Defective within 1 year (day 100 <= 365). R3 overrides R4. Replacement offered first. If replacement not possible or declined, refund full amount. Label fee not deducted for company error/defect. No approval needed if <= 25000.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-01T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1001",
+     "customer": "Alice",
+     "order_id": "ORD-1001",
+     "channel": "email",
+     "text": "My final sale jacket is defective, zipper broken. I want a replacement.",
+     "status": "open",
+     "opened_at": "2024-05-01T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1001",
+     "customer": "Alice",
+     "email": "alice@example.com",
+     "delivered_on": "2024-01-21",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "JKT-01",
+       "name": "Final Sale Jacket",
+       "paid": 15000,
+       "list_price": 15000,
+       "final_sale": true,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 15000
+      }
+     ]
+    },
+    "days_since_delivery": 100,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "replacement",
+    "return_reason": "defective_or_damaged",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_replacement": 0
+    },
+    "action_types_include": [
+     "payments_replacement",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_label"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C009",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final-sale item after coverage period",
+   "policy_version": "1",
+   "work": "Item is final_sale=true. Defective after 1 year (day 400 > 365). R3 does not apply. R4 blocks return. No action.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-12-01T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1002",
+     "customer": "Bob",
+     "order_id": "ORD-1002",
+     "channel": "email",
+     "text": "My final sale boots are defective, sole detached. I want a refund.",
+     "status": "open",
+     "opened_at": "2024-12-01T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1002",
+     "customer": "Bob",
+     "email": "bob@example.com",
+     "delivered_on": "2023-12-26",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "BTS-01",
+       "name": "Final Sale Boots",
+       "paid": 20000,
+       "list_price": 20000,
+       "final_sale": true,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 20000
+      }
+     ]
+    },
+    "days_since_delivery": 400,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "defective_or_damaged",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "no_action",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_replacement",
+     "payments_label"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C010",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Non-defective final-sale item within return window",
+   "policy_version": "1",
+   "work": "Item is final_sale=true. Not defective. Within 30 days (day 10 <= 30). R4 blocks return. No action.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-01T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1003",
+     "customer": "Charlie",
+     "order_id": "ORD-1003",
+     "channel": "email",
+     "text": "I want to return my final sale shirt, I changed my mind.",
+     "status": "open",
+     "opened_at": "2024-05-01T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1003",
+     "customer": "Charlie",
+     "email": "charlie@example.com",
+     "delivered_on": "2024-04-21",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SHT-01",
+       "name": "Final Sale Shirt",
+       "paid": 5000,
+       "list_price": 5000,
+       "final_sale": true,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 5000
+      }
+     ]
+    },
+    "days_since_delivery": 10,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "no_action",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_replacement",
+     "payments_label"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C011",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective non-final-sale item within coverage period",
+   "policy_version": "1",
+   "work": "Item is final_sale=false. Defective within 1 year (day 200 <= 365). R3 applies. Replacement offered first. No label fee for defect. No approval needed if <= 25000.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-01T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1004",
+     "customer": "Diana",
+     "order_id": "ORD-1004",
+     "channel": "email",
+     "text": "My backpack is defective, strap torn. I want a replacement.",
+     "status": "open",
+     "opened_at": "2024-05-01T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-1004",
+     "customer": "Diana",
+     "email": "diana@example.com",
+     "delivered_on": "2023-10-14",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "BAG-01",
+       "name": "Backpack",
+       "paid": 8000,
+       "list_price": 8000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 8000
+      }
+     ]
+    },
+    "days_since_delivery": 200,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "replacement",
+    "return_reason": "defective_or_damaged",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_replacement": 0
+    },
+    "action_types_include": [
+     "payments_replacement",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_label"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C012",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Customer return: Label fee deducted, no shipping refund, within cap",
+   "policy_version": "1",
+   "work": "Item paid 10000 cents. Customer return (not company error). R5: Deduct label fee 800 cents. R6: Cap is remaining balance 10000. Refund = 10000 - 800 = 9200. 9200 <= 10000 (cap). Approval threshold 25000. 9200 < 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-001",
+     "customer": "Alice",
+     "order_id": "ORD-100",
+     "channel": "email",
+     "text": "I want to return this unused item.",
+     "status": "open",
+     "opened_at": "2023-11-15T10:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-100",
+     "customer": "Alice",
+     "email": "alice@example.com",
+     "delivered_on": "2023-11-01T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-A",
+       "name": "Trail Pack",
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "days_since_delivery": 14,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 9200
+    },
+    "action_types_include": [
+     "payments_refund",
+     "payments_label"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C014",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Company error: No label fee, shipping refunded (assumed 0 in facts), full amount",
+   "policy_version": "1",
+   "work": "Item paid 10000 cents. Company error (wrong item). R5: Label is free (no deduction), original shipping refunded. Facts do not specify shipping amount, assume 0 for calculation of item refund. Refund = 10000. R6: Cap 10000. 10000 <= 10000. No approval (< 25000).",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-002",
+     "customer": "Bob",
+     "order_id": "ORD-101",
+     "channel": "chat",
+     "text": "You sent the wrong size. I want a refund.",
+     "status": "open",
+     "opened_at": "2023-11-15T10:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-101",
+     "customer": "Bob",
+     "email": "bob@example.com",
+     "delivered_on": "2023-11-10T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-B",
+       "name": "Hiking Boots",
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "days_since_delivery": 5,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "wrong_item",
+    "is_company_error": "yes",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 10000
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": [
+     "payments_label"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C015",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Partial refund cap: Refund cannot exceed remaining balance",
+   "policy_version": "1",
+   "work": "Item paid 10000. Previously refunded 9500. Remaining 500. Customer return. R5: Deduct label fee 800. Calculated refund = 500 - 800 = -300. R6: Cap is remaining 500. Refund cannot be negative, so refund is 0? Or does the label fee apply to the transaction? Usually, if the item value is less than the fee, the refund is 0 or the fee is waived? Policy says 'deducted once per return'. If refund amount is 0, no money moves. Let's assume the refund is capped at the remaining balance. If the calculation results in negative, the refund is 0. However, typically you don't charge a customer for a return if the item is worth less than the label fee in some policies, but here it says 'deducted'. Let's look at R6: 'never exceeds what was paid... less anything already refunded'. So max refund is 500. If we deduct 800, we get -300. A refund of -300 is impossible. The refund is 0. But wait, if the refund is 0, do we still charge the label fee? The label fee is a deduction from the refund. If the refund is 0, the fee cannot be deducted from a non-existent refund. Usually, this means no refund is issued. Let's assume the refund is 0. Action: payments_refund 0? Or no action? Let's check if 'payments_label' is an action that charges the customer. The schema has 'payments_label' with 'free' boolean. If not free, it might be a charge. But the rule says 'deducted'. So it reduces the refund. If refund is 0, no deduction happens. So refund is 0. Status solved. No money moved.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-003",
+     "customer": "Charlie",
+     "order_id": "ORD-102",
+     "channel": "email",
+     "text": "Returning item.",
+     "status": "open",
+     "opened_at": "2023-11-15T10:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-102",
+     "customer": "Charlie",
+     "email": "charlie@example.com",
+     "delivered_on": "2023-11-01T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-C",
+       "name": "Water Bottle",
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 9500,
+       "credited": 0,
+       "remaining": 500
+      }
+     ]
+    },
+    "days_since_delivery": 14,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 0
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C016",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "High value refund: Approval required, label fee deducted",
+   "policy_version": "1",
+   "work": "Item paid 30000. Customer return. R5: Deduct label fee 800. Refund = 30000 - 800 = 29200. R6: Cap 30000. 29200 <= 30000. Approval threshold 25000. 29200 > 25000, so approval required. Amount for approval is 29200.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-004",
+     "customer": "Diana",
+     "order_id": "ORD-103",
+     "channel": "email",
+     "text": "Return for refund.",
+     "status": "open",
+     "opened_at": "2023-11-15T10:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-103",
+     "customer": "Diana",
+     "email": "diana@example.com",
+     "delivered_on": "2023-11-01T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-D",
+       "name": "Tent",
+       "paid": 30000,
+       "list_price": 30000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "days_since_delivery": 14,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 29200,
+    "money": {},
+    "action_types_include": [
+     "teamchat_post"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C017",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R7",
+    "R5"
+   ],
+   "title": "Incomplete return within window: 15% deduction and label fee",
+   "policy_version": "1",
+   "work": "Item paid 10000. Incomplete deduction 15% = 1500. Gross refundable = 10000 - 1500 = 8500. Customer return (not company error) deducts label fee 800. Total refund = 8500 - 800 = 7700. 7700 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-001",
+     "customer": "Alice",
+     "order_id": "ORD-100",
+     "channel": "email",
+     "text": "I want to return the item, I lost a part.",
+     "status": "open",
+     "opened_at": "2023-11-15T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-100",
+     "customer": "Alice",
+     "email": "alice@example.com",
+     "delivered_on": "2023-11-01T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-A",
+       "name": "Trail Pack",
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "days_since_delivery": 14,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "missing_parts",
+    "is_company_error": "no",
+    "has_missing_parts": "yes",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "no",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 7700
+    },
+    "action_types_include": [
+     "payments_refund",
+     "payments_label"
+    ],
+    "action_types_exclude": [
+     "payments_credit"
+    ]
+   },
+   "group": "R7,R8",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C018",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R8",
+    "R5"
+   ],
+   "title": "Gift return: Store credit only, label fee deducted",
+   "policy_version": "1",
+   "work": "Item paid 5000. Gift recipient. Intent is return_refund but R8 forces store credit. Customer return (not company error) deducts label fee 800. Total credit = 5000 - 800 = 4200. 4200 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-003",
+     "customer": "Carol",
+     "order_id": "ORD-300",
+     "channel": "email",
+     "text": "I received this as a gift and want a refund.",
+     "status": "open",
+     "opened_at": "2023-11-15T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-300",
+     "customer": "Carol",
+     "email": "carol@example.com",
+     "delivered_on": "2023-11-05T00:00:00Z",
+     "gift": true,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-C",
+       "name": "Water Bottle",
+       "paid": 5000,
+       "list_price": 5000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 5000
+      }
+     ]
+    },
+    "days_since_delivery": 10,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "yes",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_credit": 4200
+    },
+    "action_types_include": [
+     "payments_credit",
+     "payments_label"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R7,R8",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C020",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R7",
+    "R8",
+    "R5"
+   ],
+   "title": "Gift return with missing parts: 15% deduction, store credit, label fee",
+   "policy_version": "1",
+   "work": "Item paid 10000. Gift recipient. Missing parts. Incomplete deduction 15% = 1500. Gross refundable = 10000 - 1500 = 8500. Customer return (not company error) deducts label fee 800. Total credit = 8500 - 800 = 7700. 7700 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2023-11-15T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T-004",
+     "customer": "Dave",
+     "order_id": "ORD-400",
+     "channel": "email",
+     "text": "Gift item is missing the manual, I want it back.",
+     "status": "open",
+     "opened_at": "2023-11-15T12:00:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "ORD-400",
+     "customer": "Dave",
+     "email": "dave@example.com",
+     "delivered_on": "2023-11-01T00:00:00Z",
+     "gift": true,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU-D",
+       "name": "Tent Kit",
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "days_since_delivery": 14,
+    "recent_returns_count": 0,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "missing_parts",
+    "is_company_error": "no",
+    "has_missing_parts": "yes",
+    "safety_or_legal_incident": "no",
+    "gift_recipient": "yes",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_credit": 7700
+    },
+    "action_types_include": [
+     "payments_credit",
+     "payments_label"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R7,R8",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C021",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R11"
+   ],
+   "title": "Safety incident triggers handoff",
+   "policy_version": "1",
+   "work": "Safety flag yes => R11 applies. Hand off to human, no monetary calculation. Set status with_person, outcome escalated.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-16T12:00:00Z",
+    "ticket": {
+     "ticket_id": "T001",
+     "customer": "cust123",
+     "order_id": "O001",
+     "channel": "email",
+     "text": "I was injured by the product",
+     "status": "open",
+     "opened_at": "2026-12-16T11:50:00Z",
+     "found": true
+    },
+    "order": {
+     "order_id": "O001",
+     "customer": "cust123",
+     "email": "cust@example.com",
+     "delivered_on": "2026-11-30T00:00:00Z",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU123",
+       "name": "Tent",
+       "paid": 20000,
+       "list_price": 25000,
+       "final_sale": false,
+       "kit_parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 20000
+      }
+     ]
+    },
+    "days_since_delivery": 16,
+    "recent_returns_count": 1,
+    "approval_decided": null,
+    "refund_settled": null
+   },
+   "reading": {
+    "intent": "return_refund",
+    "return_reason": "unused_item",
+    "is_company_error": "no",
+    "has_missing_parts": "no",
+    "safety_or_legal_incident": "yes",
+    "gift_recipient": "no",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "escalated",
+    "status": "with_person",
+    "approval_required": false,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_credit",
+     "payments_exchange",
+     "payments_replacement",
+     "payments_label",
+     "helpdesk_reply",
+     "helpdesk_note",
+     "teamchat_post"
+    ]
+   },
+   "group": "R11,R12",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C023",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 19,
+ "disputed": 3,
+ "dropped": [
+  {
+   "id": "C022",
+   "why": "facts missing ['order', 'days_since_delivery', 'recent_returns_count', 'approval_decided', 'refund_settled']"
+  },
+  {
+   "id": "C024",
+   "why": "facts missing ['order', 'days_since_delivery', 'recent_returns_count', 'approval_decided', 'refund_settled']"
+  }
+ ],
+ "errors": [
+  "R9,R10: too many values to unpack (expected 2)"
+ ]
+}

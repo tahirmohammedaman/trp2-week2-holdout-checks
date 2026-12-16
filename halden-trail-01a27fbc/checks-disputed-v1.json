@@ -1,0 +1,281 @@
+[
+ {
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "title": "E1: Halden error refund within window",
+  "policy_version": "1",
+  "work": "Item paid 12000 cents. Shipping 1000 cents. Halden error means label is free and shipping is refunded. Total refund = 12000 + 1000 = 13000 cents. 13000 <= 25000, so no approval required.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-11-10T12:00:00Z",
+   "ticket": {
+    "ticket_id": "T-1001",
+    "customer": "Alice",
+    "order_id": "ORD-1001",
+    "channel": "email",
+    "text": "I received the wrong item. I want a refund.",
+    "status": "open",
+    "opened_at": "2023-11-10T12:00:00Z",
+    "found": true
+   },
+   "order": {
+    "order_id": "ORD-1001",
+    "customer": "Alice",
+    "email": "alice@example.com",
+    "delivered_on": "2023-10-31T00:00:00Z",
+    "gift": false,
+    "dispute_open": false,
+    "lines": [
+     {
+      "line_id": "L1",
+      "sku": "SKU-1",
+      "name": "Item A",
+      "paid": 12000,
+      "list_price": 12000,
+      "final_sale": false,
+      "kit_parts": [],
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 12000
+     }
+    ]
+   },
+   "days_since_delivery": 10,
+   "recent_returns_count": 0,
+   "approval_decided": null,
+   "refund_settled": null
+  },
+  "reading": {
+   "intent": "return_refund",
+   "return_reason": "wrong_item",
+   "is_company_error": "yes",
+   "has_missing_parts": "no",
+   "safety_or_legal_incident": "no",
+   "gift_recipient": "no",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "processed",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 13000
+   },
+   "action_types_include": [
+    "payments_refund",
+    "payments_label",
+    "helpdesk_set_status",
+    "helpdesk_reply"
+   ],
+   "action_types_exclude": [
+    "payments_credit",
+    "teamchat_post"
+   ]
+  },
+  "group": "examples",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "example",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.refund": [
+    13000,
+    12000
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R5"
+  ],
+  "title": "Incomplete return with company error: 15% deduction, no label fee",
+  "policy_version": "1",
+  "work": "Item paid 20000. Incomplete deduction 15% = 3000. Gross refundable = 20000 - 3000 = 17000. Company error (wrong item) means no label fee deduction. Total refund = 17000. 17000 <= 25000, no approval.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-11-15T12:00:00Z",
+   "ticket": {
+    "ticket_id": "T-002",
+    "customer": "Bob",
+    "order_id": "ORD-200",
+    "channel": "chat",
+    "text": "You sent the wrong item and it's missing a strap.",
+    "status": "open",
+    "opened_at": "2023-11-15T12:00:00Z",
+    "found": true
+   },
+   "order": {
+    "order_id": "ORD-200",
+    "customer": "Bob",
+    "email": "bob@example.com",
+    "delivered_on": "2023-11-10T00:00:00Z",
+    "gift": false,
+    "dispute_open": false,
+    "lines": [
+     {
+      "line_id": "L1",
+      "sku": "SKU-B",
+      "name": "Hiking Boot",
+      "paid": 20000,
+      "list_price": 20000,
+      "final_sale": false,
+      "kit_parts": [],
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 20000
+     }
+    ]
+   },
+   "days_since_delivery": 5,
+   "recent_returns_count": 0,
+   "approval_decided": null,
+   "refund_settled": null
+  },
+  "reading": {
+   "intent": "return_refund",
+   "return_reason": "missing_parts",
+   "is_company_error": "yes",
+   "has_missing_parts": "yes",
+   "safety_or_legal_incident": "no",
+   "gift_recipient": "no",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "processed",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 17000
+   },
+   "action_types_include": [
+    "payments_refund"
+   ],
+   "action_types_exclude": [
+    "payments_label",
+    "payments_credit"
+   ]
+  },
+  "group": "R7,R8",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C019",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.refund": [
+    17000,
+    20000
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Defective final-sale item with high value requiring approval",
+  "policy_version": "1",
+  "work": "Item is final_sale=true. Defective within 1 year (day 50 <= 365). R3 overrides R4. Replacement declined, refund full amount 30000 cents. 30000 > 25000, so approval required. No label fee for defect.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-01T12:00:00Z",
+   "ticket": {
+    "ticket_id": "T-1005",
+    "customer": "Eve",
+    "order_id": "ORD-1005",
+    "channel": "email",
+    "text": "My final sale watch is defective, screen cracked. I want a refund.",
+    "status": "open",
+    "opened_at": "2024-05-01T12:00:00Z",
+    "found": true
+   },
+   "order": {
+    "order_id": "ORD-1005",
+    "customer": "Eve",
+    "email": "eve@example.com",
+    "delivered_on": "2024-03-12",
+    "gift": false,
+    "dispute_open": false,
+    "lines": [
+     {
+      "line_id": "L1",
+      "sku": "WCH-01",
+      "name": "Final Sale Watch",
+      "paid": 30000,
+      "list_price": 30000,
+      "final_sale": true,
+      "kit_parts": [],
+      "refunded": 0,
+      "credited": 0,
+      "remaining": 30000
+     }
+    ]
+   },
+   "days_since_delivery": 50,
+   "recent_returns_count": 0,
+   "approval_decided": null,
+   "refund_settled": null
+  },
+  "reading": {
+   "intent": "return_refund",
+   "return_reason": "defective_or_damaged",
+   "is_company_error": "no",
+   "has_missing_parts": "no",
+   "safety_or_legal_incident": "no",
+   "gift_recipient": "no",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "approval_required",
+   "status": "open",
+   "approval_required": true,
+   "approval_amount": 30000,
+   "money": {
+    "payments_refund": 30000
+   }
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C013",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "approval_required",
+    "processed"
+   ],
+   "status": [
+    "open",
+    "solved"
+   ],
+   "approval_required": [
+    true,
+    false
+   ],
+   "approval_amount": [
+    30000,
+    0
+   ],
+   "money.refund": [
+    30000,
+    null
+   ]
+  }
+ }
+]

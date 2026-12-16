@@ -1,0 +1,130 @@
+{
+ "verdict": {
+  "version": "1.1.0",
+  "at": "2026-12-16T18:38:09Z",
+  "checks": 10,
+  "passed": 9,
+  "rate": 0.9,
+  "money_checks_run_twice": 6,
+  "failed_rules": {
+   "R3": [
+    "wrong_amount:refund"
+   ],
+   "R4": [
+    "wrong_amount:refund"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 0,
+  "example_checks_passed": 0,
+  "min_rate": 0.85,
+  "pass": true
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R1",
+    "R5",
+    "R10"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R2",
+    "R5",
+    "R10"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C005",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C006",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C007",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": false,
+   "category": "wrong_amount:refund",
+   "money": true
+  },
+  {
+   "id": "C008",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C009",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C010",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C011",
+   "rules": [
+    "R11"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/halden-trail-01a28017/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/halden-trail-01a28017:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

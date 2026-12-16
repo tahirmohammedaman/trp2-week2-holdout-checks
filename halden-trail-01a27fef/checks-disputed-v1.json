@@ -1,0 +1,347 @@
+[
+ {
+  "rules": [
+   "R1",
+   "R5"
+  ],
+  "title": "E1: Standard return within window with label fee deduction",
+  "policy_version": "1",
+  "work": "Order paid 10000 cents. Item is unused, delivered 15 days ago (within 30-day R1 window). Not a gift, no dispute, returns count 0. Standard return (customer error), so R5 applies: deduct label fee of 800 cents. Refund amount = 10000 - 800 = 9200 cents. 9200 <= 25000, so no approval required (R10). Status solved.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-15T10:00:00Z",
+   "ticket_id": "T-1001",
+   "ticket_opened_at": "2024-05-15T09:00:00Z",
+   "ticket_text": "I want to return this item. It is unused. My order number is ORD-12345.",
+   "ticket_customer_id": "C-999",
+   "ticket_order_id": "ORD-12345",
+   "customer_id": "C-999",
+   "customer_email": "customer@example.com",
+   "order_id": "ORD-12345",
+   "order_found": true,
+   "delivered_on": "2024-04-30",
+   "days_since_delivery": 15,
+   "is_gift": false,
+   "dispute_open": false,
+   "recent_returns_count": 0,
+   "approval_id": null,
+   "approval_status": null,
+   "refund_id": null,
+   "order_lines": [
+    {
+     "line_id": "L-1",
+     "sku": "SKU-001",
+     "name": "Trail Jacket",
+     "paid": 10000,
+     "list_price": 10000,
+     "final_sale": false,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 10000,
+     "kit_parts": null
+    }
+   ]
+  },
+  "reading": {
+   "intent": "return",
+   "reason_category": "standard_return",
+   "item_condition": "unused",
+   "requested_outcome": "refund",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "processed_replacement",
+   "status": "solving",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 9200
+   },
+   "action_types_include": [
+    "payments_refund",
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "teamchat_post"
+   ]
+  },
+  "group": "examples",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "example",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "processed_replacement",
+    "processed_refund"
+   ],
+   "status": [
+    "solving",
+    "solved"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R2",
+   "R5",
+   "R10"
+  ],
+  "title": "R2 Boundary: Day 60 Store Credit with Label Fee",
+  "policy_version": "1",
+  "work": "Delivery 2023-10-01. Virtual now 2023-11-30. Days since delivery = 60. R2 window is 31-60 days inclusive. 60 <= 60, so R2 applies (Store Credit/Exchange). Customer requested exchange, we process store credit as equivalent value action for simplicity in check (or exchange, but money check is on credit/refund). Let's assume customer accepts credit. Line paid 10000 cents. Label fee is 800 cents (R5). Credit amount = 10000 - 800 = 9200 cents. Approval threshold is 25000 cents. 9200 <= 25000, so no approval required. Status is solved.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-11-30T12:00:00Z",
+   "ticket_id": "T-1003",
+   "ticket_opened_at": "2023-11-30T11:00:00Z",
+   "ticket_text": "I want to exchange this unused item.",
+   "ticket_customer_id": "C-3",
+   "ticket_order_id": "O-3",
+   "customer_id": "C-3",
+   "customer_email": "c3@example.com",
+   "order_id": "O-3",
+   "order_found": true,
+   "delivered_on": "2023-10-01",
+   "days_since_delivery": 60,
+   "is_gift": false,
+   "dispute_open": false,
+   "recent_returns_count": 0,
+   "approval_id": null,
+   "approval_status": null,
+   "refund_id": null,
+   "order_lines": [
+    {
+     "line_id": "L-1",
+     "sku": "SKU-A",
+     "name": "Trail Jacket",
+     "paid": 10000,
+     "list_price": 10000,
+     "final_sale": false,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 10000,
+     "kit_parts": null
+    }
+   ]
+  },
+  "reading": {
+   "intent": "exchange",
+   "reason_category": "standard_return",
+   "item_condition": "unused",
+   "requested_outcome": "exchange",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "processed_credit",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_credit": 9200
+   },
+   "action_types_include": [
+    "payments_credit",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_refund"
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "processed_credit",
+    "processed_exchange"
+   ],
+   "money.credit": [
+    9200,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Defective final-sale item: out of stock, refund",
+  "policy_version": "1",
+  "work": "Item is final_sale=true but defective. R3 overrides R4. Replacement out of stock. Refund full amount. Paid 10000, refunded 0, remaining 10000. Refund amount 10000. 10000 <= 25000, no approval.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-01T12:00:00Z",
+   "ticket_id": "T-1004",
+   "ticket_opened_at": "2024-05-01T11:00:00Z",
+   "ticket_text": "My boots broke. I want a replacement.",
+   "ticket_customer_id": "C-4",
+   "ticket_order_id": "O-4",
+   "customer_id": "C-4",
+   "customer_email": "c4@example.com",
+   "order_id": "O-4",
+   "order_found": true,
+   "delivered_on": "2024-01-21",
+   "days_since_delivery": 100,
+   "is_gift": false,
+   "dispute_open": false,
+   "recent_returns_count": 0,
+   "approval_id": null,
+   "approval_status": null,
+   "refund_id": null,
+   "order_lines": [
+    {
+     "line_id": "L-4",
+     "sku": "BOOT-01",
+     "name": "Halden Boot",
+     "paid": 10000,
+     "list_price": 10000,
+     "final_sale": true,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 10000,
+     "kit_parts": null
+    }
+   ]
+  },
+  "reading": {
+   "intent": "defect_report",
+   "reason_category": "defective",
+   "item_condition": "defective",
+   "requested_outcome": "replacement",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "processed_refund",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 10000
+   },
+   "action_types_include": [
+    "payments_refund",
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_replacement",
+    "payments_credit"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C011",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "processed_refund",
+    "processed_replacement"
+   ],
+   "money.refund": [
+    10000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Non-defective final-sale item: no return",
+  "policy_version": "1",
+  "work": "Item is final_sale=true and not defective. R4 blocks return. No refund, no credit, no replacement. Status solved with explanation.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-01T12:00:00Z",
+   "ticket_id": "T-1005",
+   "ticket_opened_at": "2024-05-01T11:00:00Z",
+   "ticket_text": "I changed my mind. I want to return my boots.",
+   "ticket_customer_id": "C-5",
+   "ticket_order_id": "O-5",
+   "customer_id": "C-5",
+   "customer_email": "c5@example.com",
+   "order_id": "O-5",
+   "order_found": true,
+   "delivered_on": "2024-04-01",
+   "days_since_delivery": 30,
+   "is_gift": false,
+   "dispute_open": false,
+   "recent_returns_count": 0,
+   "approval_id": null,
+   "approval_status": null,
+   "refund_id": null,
+   "order_lines": [
+    {
+     "line_id": "L-5",
+     "sku": "BOOT-01",
+     "name": "Halden Boot",
+     "paid": 15000,
+     "list_price": 15000,
+     "final_sale": true,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 15000,
+     "kit_parts": null
+    }
+   ]
+  },
+  "reading": {
+   "intent": "return",
+   "reason_category": "standard_return",
+   "item_condition": "unused",
+   "requested_outcome": "refund",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "no_action",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_refund",
+    "payments_credit",
+    "payments_replacement",
+    "payments_exchange"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C012",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "no_action",
+    "processed_refund"
+   ]
+  }
+ }
+]

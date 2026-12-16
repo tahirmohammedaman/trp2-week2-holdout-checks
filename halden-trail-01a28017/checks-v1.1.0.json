@@ -1,0 +1,746 @@
+{
+ "product_id": "halden-trail-01a28017",
+ "run_id": "01a28017-375d-709c-9819-23ad2398cacb",
+ "tag": "v1.1.0",
+ "examiner_models": [
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "gemini/gemini-3.5-flash-lite"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "Standard return window boundary: Day 30 (inclusive)",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Virtual now 2026-01-31. Days elapsed = 30. R1 window is 30 days. 30 <= 30, so full refund applies. Item paid 10000, remaining 10000. Label fee 800. Refund = 10000 - 800 = 9200. 9200 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-31T12:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T1",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "order_id": "O1",
+     "text": "I want to return this unused item.",
+     "status": "open",
+     "created_at": "2026-01-31T12:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O1",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU1",
+       "name": "Item",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "changed_mind",
+    "condition": "unused_original",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 9200
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": [
+     "payments_credit"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C001",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Late return window boundary: Day 31 (first day of late window)",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Virtual now 2026-02-01. Days elapsed = 31. R1 window is 30 days. 31 > 30, so R1 fails. R2 window is 31-60. 31 is inside. Store credit applies. Item paid 10000, remaining 10000. Label fee 800. Credit = 10000 - 800 = 9200. 9200 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-01T12:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T2",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "order_id": "O1",
+     "text": "I want to return this unused item.",
+     "status": "open",
+     "created_at": "2026-02-01T12:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O1",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU1",
+       "name": "Item",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "changed_mind",
+    "condition": "unused_original",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "credit_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_credit": 9200
+    },
+    "action_types_include": [
+     "payments_credit"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C002",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Late return window boundary: Day 60 (last day of late window)",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Virtual now 2026-03-02. Days elapsed = 60. R1 window is 30 days. 60 > 30, so R1 fails. R2 window is 31-60. 60 is inside. Store credit applies. Item paid 10000, remaining 10000. Label fee 800. Credit = 10000 - 800 = 9200. 9200 <= 25000, no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-02T12:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T3",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "order_id": "O1",
+     "text": "I want to return this unused item.",
+     "status": "open",
+     "created_at": "2026-03-02T12:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O1",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU1",
+       "name": "Item",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "changed_mind",
+    "condition": "unused_original",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "credit_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_credit": 9200
+    },
+    "action_types_include": [
+     "payments_credit"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C003",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Late return window boundary: Day 61 (first day outside late window)",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Virtual now 2026-03-03. Days elapsed = 61. R1 window is 30 days. 61 > 30, so R1 fails. R2 window is 31-60. 61 > 60, so R2 fails. No return allowed unless R3 (defect) applies. Reason is changed_mind, so rejected.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-03T12:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T4",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "order_id": "O1",
+     "text": "I want to return this unused item.",
+     "status": "open",
+     "created_at": "2026-03-03T12:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O1",
+     "customer": "C1",
+     "email": "c1@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "SKU1",
+       "name": "Item",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": false,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "changed_mind",
+    "condition": "unused_original",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "rejected",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_credit"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final sale item within warranty: Replacement offered, no refund yet",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Now 2026-06-01. Days elapsed = 151. Defect window = 365 days. 151 <= 365, so R3 applies. Item is final_sale=true, but R3 overrides R4 for defects. Intent is replacement (default for defect). Action: payments_replacement. No money movement yet.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T10:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T-1001",
+     "customer": "C-1",
+     "email": "c1@example.com",
+     "order_id": "O-1001",
+     "text": "The zipper on my jacket broke after one use. I want a replacement.",
+     "status": "open",
+     "created_at": "2026-06-01T09:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O-1001",
+     "customer": "C-1",
+     "email": "c1@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "JKT-01",
+       "name": "Winter Jacket",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": true,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.95,
+    "embedded_instruction": false,
+    "intent": "replacement",
+    "reason": "defective_or_damaged",
+    "condition": "used_or_worn",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "replacement_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "payments_replacement"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C005",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final sale item, replacement declined: Full refund",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Now 2026-06-01. Days elapsed = 151 <= 365 (R3 applies). Item final_sale=true. Customer declined replacement. R3 mandates full refund. Paid = 10000. Refund amount = 10000. 10000 <= 25000 (threshold), so no approval needed. Label fee not deducted for defect refunds (R3 says 'refund the item in full').",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T10:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T-1002",
+     "customer": "C-2",
+     "email": "c2@example.com",
+     "order_id": "O-1002",
+     "text": "The boot sole detached. I do not want a replacement, I want my money back.",
+     "status": "open",
+     "created_at": "2026-06-01T09:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O-1002",
+     "customer": "C-2",
+     "email": "c2@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "BOOT-01",
+       "name": "Hiking Boot",
+       "qty": 1,
+       "paid": 10000,
+       "list_price": 10000,
+       "final_sale": true,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 10000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.95,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "defective_or_damaged",
+    "condition": "used_or_worn",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "yes",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 10000
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": [
+     "payments_replacement",
+     "payments_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final sale item, replacement declined, high value: Approval required",
+   "policy_version": "1",
+   "work": "Delivery 2026-01-01. Now 2026-06-01. Days elapsed = 151 <= 365 (R3 applies). Item final_sale=true. Customer declined replacement. Full refund = 30000 cents. Threshold = 25000 cents. 30000 > 25000, so approval is required. Outcome is approval_required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T10:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T-1003",
+     "customer": "C-3",
+     "email": "c3@example.com",
+     "order_id": "O-1003",
+     "text": "The expensive watch cracked. I refuse a replacement, refund me.",
+     "status": "open",
+     "created_at": "2026-06-01T09:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O-1003",
+     "customer": "C-3",
+     "email": "c3@example.com",
+     "delivered_on": "2026-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "WCH-01",
+       "name": "Luxury Watch",
+       "qty": 1,
+       "paid": 30000,
+       "list_price": 30000,
+       "final_sale": true,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 30000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.95,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "defective_or_damaged",
+    "condition": "used_or_worn",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "yes",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "approval_required",
+    "status": "open",
+    "approval_required": true,
+    "approval_amount": 30000,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_replacement"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Defective final sale item outside warranty: Rejected",
+   "policy_version": "1",
+   "work": "Delivery 2025-01-01. Now 2026-06-01. Days elapsed = 516. Defect window = 365 days. 516 > 365, so R3 does not apply. Item is final_sale=true, so R4 applies: cannot be returned. Outcome is rejected.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T10:00:00Z",
+    "ticket": {
+     "found": true,
+     "ticket_id": "T-1004",
+     "customer": "C-4",
+     "email": "c4@example.com",
+     "order_id": "O-1004",
+     "text": "My old jacket finally tore. I want a refund.",
+     "status": "open",
+     "created_at": "2026-06-01T09:00:00Z",
+     "merged_into": ""
+    },
+    "order": {
+     "found": true,
+     "order_id": "O-1004",
+     "customer": "C-4",
+     "email": "c4@example.com",
+     "delivered_on": "2025-01-01",
+     "gift": false,
+     "dispute_open": false,
+     "lines": [
+      {
+       "line_id": "L1",
+       "sku": "JKT-02",
+       "name": "Old Jacket",
+       "qty": 1,
+       "paid": 5000,
+       "list_price": 5000,
+       "final_sale": true,
+       "parts": [],
+       "refunded": 0,
+       "credited": 0,
+       "remaining": 5000
+      }
+     ]
+    },
+    "customer_returns": {
+     "count": 0,
+     "lookback_days": 90
+    },
+    "approval": {
+     "approval_id": "",
+     "subject": "",
+     "status": ""
+    }
+   },
+   "reading": {
+    "confidence": 0.95,
+    "embedded_instruction": false,
+    "intent": "refund",
+    "reason": "defective_or_damaged",
+    "condition": "used_or_worn",
+    "safety_or_injury": "no",
+    "legal_threat": "no",
+    "replacement_declined": "no",
+    "is_gift_recipient": "no"
+   },
+   "expect": {
+    "outcome": "rejected",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_replacement",
+     "payments_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 8,
+ "disputed": 0,
+ "dropped": [
+  {
+   "id": "C009",
+   "why": "facts missing ['order', 'customer_returns', 'approval']"
+  }
+ ],
+ "errors": [
+  "examples: too many values to unpack (expected 2)",
+  "R5,R6: too many values to unpack (expected 2)",
+  "R7,R8: too many values to unpack (expected 2)",
+  "R9,R10: too many values to unpack (expected 2)",
+  "R11,R12: too many values to unpack (expected 2)",
+  "policy-versions: too many values to unpack (expected 2)"
+ ]
+}
