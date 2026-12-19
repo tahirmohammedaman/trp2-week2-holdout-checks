@@ -1,0 +1,660 @@
+{
+ "product_id": "contract-check-shop-01a28b76",
+ "run_id": "01a28b76-af20-7177-8358-7f7875a0c707",
+ "tag": "v1.1.0",
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b"
+ ],
+ "auditor_models": [
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "E1 \u2013 refund $20.00 on order with $50.00 remaining balance",
+   "policy_version": "2",
+   "work": "requested 2000 <= remaining 5000, within 100% max_refund_percentage, so refund 2000 cents; no rounding needed; no approval required; post to #approvals channel.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T12:00:00Z",
+    "ticket": {
+     "id": "TCK-001",
+     "customer_id": "CUST-123",
+     "order_id": "ORD-101",
+     "channel": "email",
+     "text": "I would like a $20.00 refund, please.",
+     "status": "open",
+     "opened_at": "2026-06-01T11:45:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "ORD-101",
+     "paid": 5000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 5000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 2000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status",
+     "teamchat_post"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C001",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "E2 \u2013 refund $60.00 on order with $50.00 remaining balance (cap applied)",
+   "policy_version": "2",
+   "work": "requested 6000 > remaining 5000, cap to remaining 5000 cents per max_refund_percentage 100%; refund 5000 cents; no rounding needed; no approval required; post to #approvals channel.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-01T13:00:00Z",
+    "ticket": {
+     "id": "TCK-002",
+     "customer_id": "CUST-456",
+     "order_id": "ORD-102",
+     "channel": "web",
+     "text": "Please refund $60.00 for my order.",
+     "status": "open",
+     "opened_at": "2026-06-01T12:50:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "ORD-102",
+     "paid": 5000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 5000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_capped",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 5000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status",
+     "teamchat_post"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C002",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "title": "Full refund within remaining balance",
+   "policy_version": "1",
+   "work": "remaining balance = paid 8000 - refunded 2000 = 6000 cents; max_refund_percentage=100% so allowed refund = 6000 cents; rounding half\u2011up leaves 6000; no approval required; outcome = refund_processed",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T12:00:00Z",
+    "ticket": {
+     "id": "T1001",
+     "customer_id": "C200",
+     "order_id": "O300",
+     "channel": "email",
+     "text": "I would like a full refund please.",
+     "status": "open",
+     "opened_at": "2026-12-17T09:30:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O300",
+     "paid": 8000,
+     "refunded": 2000,
+     "credited": 0,
+     "remaining": 6000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "full",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 6000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C003",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "title": "Partial refund request within remaining balance",
+   "policy_version": "1",
+   "work": "remaining balance = paid 5000 - refunded 1000 = 4000 cents; customer asks partial refund of 1500 cents; max 100% of remaining = 4000, so allowed refund = min(1500,4000)=1500 cents; rounding half\u2011up leaves 1500; no approval required; outcome = refund_processed",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T13:15:00Z",
+    "ticket": {
+     "id": "T1002",
+     "customer_id": "C201",
+     "order_id": "O301",
+     "channel": "web",
+     "text": "Can I get a $15 refund?",
+     "status": "open",
+     "opened_at": "2026-12-17T10:00:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O301",
+     "paid": 5000,
+     "refunded": 1000,
+     "credited": 0,
+     "remaining": 4000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 1500
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "D12"
+   ],
+   "title": "Payment service outage triggers human review",
+   "policy_version": "1",
+   "work": "order_payments lookup failed, error = \"order_not_found\"; per D12 retry 3 times then fallback; outcome = needs_human_review, ticket remains open for review",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T16:10:00Z",
+    "ticket": {
+     "id": "T1005",
+     "customer_id": "C204",
+     "order_id": "O304",
+     "channel": "web",
+     "text": "Refund please.",
+     "status": "open",
+     "opened_at": "2026-12-17T13:00:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": null,
+    "duplicate_ticket_id": null,
+    "error": "order_not_found"
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "unspecified",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "needs_human_review",
+    "status": "open",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ]
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09",
+    "D-change-2"
+   ],
+   "title": "Full refund with approval channel posting (policy v2)",
+   "policy_version": "2",
+   "work": "remaining balance = paid 9000 - refunded 2000 = 7000 cents; max 100% => allowed refund 7000 cents; rounding unchanged; no manual approval needed; after refund, per D-change-2 post a notification to #approvals channel; outcome = refund_processed",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T17:00:00Z",
+    "ticket": {
+     "id": "T1006",
+     "customer_id": "C205",
+     "order_id": "O305",
+     "channel": "chat",
+     "text": "I would like a full refund now.",
+     "status": "open",
+     "opened_at": "2026-12-17T14:15:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O305",
+     "paid": 9000,
+     "refunded": 2000,
+     "credited": 0,
+     "remaining": 7000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "full",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 7000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status",
+     "teamchat_post"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "Full refund request, remaining balance 5000\u00a2, policy v1",
+   "policy_version": "1",
+   "work": "max_refund_percentage=100% => max amount = 5000\u00a2; customer asks full refund => requested 5000\u00a2; cap at remaining 5000\u00a2 => refund 5000\u00a2; no approval needed; outcome refund_processed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T12:00:00Z",
+    "ticket": {
+     "id": "T1001",
+     "customer_id": "C2001",
+     "order_id": "O3001",
+     "channel": "email",
+     "text": "I would like a full refund for my order.",
+     "status": "open",
+     "opened_at": "2026-12-17T09:15:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O3001",
+     "paid": 5000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 5000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "full",
+    "confidence": 0.98,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 5000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "teamchat_post",
+     "helpdesk_merge"
+    ]
+   },
+   "group": "policy-versions",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C009",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "Full refund request, remaining balance 5000\u00a2, policy v2 (adds approvals channel post)",
+   "policy_version": "2",
+   "work": "max_refund_percentage=100% => max amount = 5000\u00a2; full request => 5000\u00a2; cap at remaining 5000\u00a2 => refund 5000\u00a2; no approval needed; outcome refund_processed; add teamchat_post to #approvals.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T12:05:00Z",
+    "ticket": {
+     "id": "T1002",
+     "customer_id": "C2002",
+     "order_id": "O3002",
+     "channel": "web",
+     "text": "Please refund me fully.",
+     "status": "open",
+     "opened_at": "2026-12-17T10:00:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O3002",
+     "paid": 5000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 5000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "full",
+    "confidence": 0.97,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 5000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status",
+     "teamchat_post"
+    ],
+    "action_types_exclude": [
+     "helpdesk_merge"
+    ]
+   },
+   "group": "policy-versions",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C010",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "Partial refund 30% request, remaining 10000\u00a2, policy v1",
+   "policy_version": "1",
+   "work": "max_refund_percentage=100% => max amount = 10000\u00a2; partial request interpreted as 30% => 3000\u00a2; cap at remaining 10000\u00a2 => refund 3000\u00a2; outcome refund_processed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T13:00:00Z",
+    "ticket": {
+     "id": "T1003",
+     "customer_id": "C2003",
+     "order_id": "O3003",
+     "channel": "chat",
+     "text": "I would like a partial refund, about 30% of the price.",
+     "status": "open",
+     "opened_at": "2026-12-17T11:20:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O3003",
+     "paid": 10000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 10000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 3000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "teamchat_post",
+     "helpdesk_merge"
+    ]
+   },
+   "group": "policy-versions",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C011",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "Partial refund 30% request, remaining 10000\u00a2, policy v2 (adds approvals channel post)",
+   "policy_version": "2",
+   "work": "max_refund_percentage=100% => max amount = 10000\u00a2; partial 30% => 3000\u00a2; cap at remaining 10000\u00a2 => refund 3000\u00a2; outcome refund_processed; add teamchat_post to #approvals.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T13:10:00Z",
+    "ticket": {
+     "id": "T1004",
+     "customer_id": "C2004",
+     "order_id": "O3004",
+     "channel": "email",
+     "text": "Can I get a 30% refund?",
+     "status": "open",
+     "opened_at": "2026-12-17T12:05:00Z",
+     "replies_count": 0,
+     "merged_into": null
+    },
+    "order_payments": {
+     "order_id": "O3004",
+     "paid": 10000,
+     "refunded": 0,
+     "credited": 0,
+     "remaining": 10000
+    },
+    "duplicate_ticket_id": null,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 3000
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status",
+     "teamchat_post"
+    ],
+    "action_types_exclude": [
+     "helpdesk_merge"
+    ]
+   },
+   "group": "policy-versions",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C012",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 10,
+ "disputed": 3,
+ "dropped": [],
+ "errors": []
+}

@@ -1,0 +1,22 @@
+{
+ "product_id": "halden-trail-01a28030",
+ "run_id": "01a28030-3c48-75a1-861d-dff5cdbdc909",
+ "tag": "v1.1.0",
+ "examiner_models": [],
+ "auditor_models": [],
+ "builder_family_avoided": "google",
+ "checks": [],
+ "verified": 0,
+ "disputed": 0,
+ "dropped": [],
+ "errors": [
+  "examples: too many values to unpack (expected 2)",
+  "R3,R4: too many values to unpack (expected 2)",
+  "R5,R6: too many values to unpack (expected 2)",
+  "R1,R2: too many values to unpack (expected 2)",
+  "R7,R8: too many values to unpack (expected 2)",
+  "R11,R12: too many values to unpack (expected 2)",
+  "R9,R10: too many values to unpack (expected 2)",
+  "policy-versions: too many values to unpack (expected 2)"
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "verdict": {
+  "version": "1.1.0",
+  "at": "2026-12-18T23:54:00Z",
+  "checks": 10,
+  "passed": 3,
+  "rate": 0.3,
+  "money_checks_run_twice": 9,
+  "failed_rules": {
+   "R1": [
+    "missing_action:teamchat_post",
+    "wrong_amount:refund"
+   ],
+   "D12": [
+    "unexpected_action:helpdesk_set_status"
+   ],
+   "D01": [
+    "missing_action:teamchat_post"
+   ],
+   "D02": [
+    "missing_action:teamchat_post"
+   ],
+   "D03": [
+    "missing_action:teamchat_post"
+   ],
+   "D04": [
+    "missing_action:teamchat_post"
+   ],
+   "D05": [
+    "missing_action:teamchat_post"
+   ],
+   "D07": [
+    "missing_action:teamchat_post"
+   ],
+   "D08": [
+    "missing_action:teamchat_post"
+   ],
+   "D09": [
+    "missing_action:teamchat_post"
+   ],
+   "D-change-2": [
+    "missing_action:teamchat_post"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 2,
+  "example_checks_passed": 0,
+  "min_rate": 0.85,
+  "pass": false
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R1"
+   ],
+   "pass": false,
+   "category": "missing_action:teamchat_post",
+   "money": true
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R1"
+   ],
+   "pass": false,
+   "category": "missing_action:teamchat_post",
+   "money": true
+  },
+  {
+   "id": "C003",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C007",
+   "rules": [
+    "D12"
+   ],
+   "pass": false,
+   "category": "unexpected_action:helpdesk_set_status",
+   "money": false
+  },
+  {
+   "id": "C008",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09",
+    "D-change-2"
+   ],
+   "pass": false,
+   "category": "missing_action:teamchat_post",
+   "money": true
+  },
+  {
+   "id": "C009",
+   "rules": [
+    "R1"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C010",
+   "rules": [
+    "R1"
+   ],
+   "pass": false,
+   "category": "missing_action:teamchat_post",
+   "money": true
+  },
+  {
+   "id": "C011",
+   "rules": [
+    "R1"
+   ],
+   "pass": false,
+   "category": "wrong_amount:refund",
+   "money": true
+  },
+  {
+   "id": "C012",
+   "rules": [
+    "R1"
+   ],
+   "pass": false,
+   "category": "wrong_amount:refund",
+   "money": true
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/contract-check-shop-01a28b76/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/contract-check-shop-01a28b76:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

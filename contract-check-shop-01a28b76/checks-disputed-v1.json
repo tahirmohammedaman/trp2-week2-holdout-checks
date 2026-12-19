@@ -1,0 +1,223 @@
+[
+ {
+  "rules": [
+   "R1",
+   "D01",
+   "D05",
+   "D07",
+   "D08",
+   "D09"
+  ],
+  "title": "Partial refund request, amount unspecified",
+  "policy_version": "1",
+  "work": "intent partial refund but no amount supplied; rule requires exact amount; therefore system must ask customer for amount; no monetary calculation performed",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-12-18T13:15:00Z",
+   "ticket": {
+    "id": "T002",
+    "customer_id": "C124",
+    "order_id": "O1002",
+    "channel": "web",
+    "text": "Can I get part of my money back?",
+    "status": "open",
+    "opened_at": "2026-12-18T10:00:00Z",
+    "replies_count": 0,
+    "merged_into": null
+   },
+   "order_payments": {
+    "order_id": "O1002",
+    "paid": 8000,
+    "refunded": 0,
+    "credited": 0,
+    "remaining": 8000
+   },
+   "duplicate_ticket_id": null,
+   "error": null
+  },
+  "reading": {
+   "intent": "refund_request",
+   "refund_scope": "partial",
+   "confidence": 0.97,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "needs_human_review",
+   "status": "pending",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "helpdesk_reply"
+   ],
+   "action_types_exclude": [
+    "payments_refund",
+    "helpdesk_set_status",
+    "helpdesk_merge"
+   ]
+  },
+  "group": "R1",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C004",
+  "audit": {
+   "model": "groq/qwen/qwen3.8-27b",
+   "agree": false
+  },
+  "dispute": {
+   "status": [
+    "pending",
+    "open"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D07",
+   "D08",
+   "D09"
+  ],
+  "title": "Full refund request, zero remaining balance",
+  "policy_version": "1",
+  "work": "paid 4000 - refunded 4000 = remaining 0; max_refund_percentage 100% of paid = 4000; remaining 0 <= 4000 so refund_amount = 0; rule caps at remaining, resulting in no money movement; still treat as capped refund",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-12-18T15:05:00Z",
+   "ticket": {
+    "id": "T004",
+    "customer_id": "C126",
+    "order_id": "O1004",
+    "channel": "email",
+    "text": "I want a refund.",
+    "status": "open",
+    "opened_at": "2026-12-18T12:30:00Z",
+    "replies_count": 0,
+    "merged_into": null
+   },
+   "order_payments": {
+    "order_id": "O1004",
+    "paid": 4000,
+    "refunded": 4000,
+    "credited": 0,
+    "remaining": 0
+   },
+   "duplicate_ticket_id": null,
+   "error": null
+  },
+  "reading": {
+   "intent": "refund_request",
+   "refund_scope": "full",
+   "confidence": 0.98,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_capped",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ],
+   "action_types_exclude": [
+    "payments_refund",
+    "helpdesk_merge"
+   ]
+  },
+  "group": "R1",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "groq/qwen/qwen3.8-27b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_capped",
+    "needs_human_review"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "D10",
+   "D07",
+   "D08"
+  ],
+  "title": "Duplicate ticket detected, merge required",
+  "policy_version": "1",
+  "work": "duplicate_ticket_id present = T001; per D10 merge this ticket into existing T001; no refund action taken",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-12-18T16:00:00Z",
+   "ticket": {
+    "id": "T005",
+    "customer_id": "C127",
+    "order_id": "O1005",
+    "channel": "web",
+    "text": "Refund please.",
+    "status": "open",
+    "opened_at": "2026-12-18T13:10:00Z",
+    "replies_count": 0,
+    "merged_into": null
+   },
+   "order_payments": {
+    "order_id": "O1005",
+    "paid": 6000,
+    "refunded": 0,
+    "credited": 0,
+    "remaining": 6000
+   },
+   "duplicate_ticket_id": "T001",
+   "error": null
+  },
+  "reading": {
+   "intent": "refund_request",
+   "refund_scope": "full",
+   "confidence": 0.95,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "ticket_merged",
+   "status": "open",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "helpdesk_merge"
+   ],
+   "action_types_exclude": [
+    "payments_refund",
+    "helpdesk_reply",
+    "helpdesk_set_status"
+   ]
+  },
+  "group": "R1",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "groq/qwen/qwen3.8-27b",
+   "agree": false
+  },
+  "dispute": {
+   "status": [
+    "open",
+    "solved"
+   ]
+  }
+ }
+]

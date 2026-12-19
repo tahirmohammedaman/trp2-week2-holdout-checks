@@ -1,0 +1,151 @@
+{
+ "verdict": {
+  "version": "1.1.0",
+  "at": "2026-12-18T23:53:41Z",
+  "checks": 7,
+  "passed": 4,
+  "rate": 0.5714285714285714,
+  "money_checks_run_twice": 4,
+  "failed_rules": {
+   "R1": [
+    "wrong_outcome",
+    "wrong_status"
+   ],
+   "D01": [
+    "wrong_outcome"
+   ],
+   "D05": [
+    "wrong_outcome"
+   ],
+   "D07": [
+    "wrong_outcome",
+    "wrong_status"
+   ],
+   "D08": [
+    "wrong_outcome",
+    "wrong_status"
+   ],
+   "D09": [
+    "wrong_outcome"
+   ],
+   "D02": [
+    "wrong_outcome"
+   ],
+   "D03": [
+    "wrong_outcome"
+   ],
+   "D04": [
+    "wrong_outcome"
+   ],
+   "D10": [
+    "wrong_status"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 2,
+  "example_checks_passed": 2,
+  "min_rate": 0.85,
+  "pass": false
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R1"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R1"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C003",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R1",
+    "D01",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C005",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C006",
+   "rules": [
+    "R1",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C007",
+   "rules": [
+    "R1",
+    "D10",
+    "D07",
+    "D08"
+   ],
+   "pass": false,
+   "category": "wrong_status",
+   "money": false
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/contract-check-shop-01a28b76/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/contract-check-shop-01a28b76:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

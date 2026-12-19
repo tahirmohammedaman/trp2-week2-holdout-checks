@@ -1,0 +1,360 @@
+{
+ "product_id": "halden-trail-01a28030",
+ "at": "2026-12-18T23:28:28Z",
+ "checks": 8,
+ "checks_passing_on_release": 7,
+ "mutants": 30,
+ "caught": 7,
+ "survived": 23,
+ "results": [
+  {
+   "mutant": "m01",
+   "line": 114,
+   "op": "boundary < -> <=",
+   "before": "low_confidence = confidence < 0.6",
+   "after": "low_confidence = confidence <= 0.6",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m02",
+   "line": 201,
+   "op": "boundary <= -> <",
+   "before": "if days_since_delivery <= defect_coverage_days:",
+   "after": "if days_since_delivery < defect_coverage_days:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m03",
+   "line": 211,
+   "op": "boundary <= -> <",
+   "before": "if days_since_delivery <= effective_return_window:",
+   "after": "if days_since_delivery < effective_return_window:",
+   "outcome": "caught",
+   "caught_by": [
+    "C001"
+   ],
+   "rules": [
+    "R1",
+    "R10",
+    "R5"
+   ]
+  },
+  {
+   "mutant": "m04",
+   "line": 213,
+   "op": "boundary <= -> <",
+   "before": "elif late_return_start_day <= days_since_delivery <= late_return_end_day:",
+   "after": "elif late_return_start_day < days_since_delivery <= late_return_end_day:",
+   "outcome": "caught",
+   "caught_by": [
+    "C002"
+   ],
+   "rules": [
+    "R10",
+    "R2"
+   ]
+  },
+  {
+   "mutant": "m05",
+   "line": 213,
+   "op": "boundary <= -> <",
+   "before": "elif late_return_start_day <= days_since_delivery <= late_return_end_day:",
+   "after": "elif late_return_start_day <= days_since_delivery < late_return_end_day:",
+   "outcome": "caught",
+   "caught_by": [
+    "C003"
+   ],
+   "rules": [
+    "R10",
+    "R2"
+   ]
+  },
+  {
+   "mutant": "m06",
+   "line": 111,
+   "op": "boundary > -> >=",
+   "before": "excessive_returns = ret_count > repeat_return_limit",
+   "after": "excessive_returns = ret_count >= repeat_return_limit",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m07",
+   "line": 225,
+   "op": "boundary > -> >=",
+   "before": "if days_since_delivery > late_return_end_day:",
+   "after": "if days_since_delivery >= late_return_end_day:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m08",
+   "line": 227,
+   "op": "boundary > -> >=",
+   "before": "elif days_since_delivery > effective_return_window and not is_defective:",
+   "after": "elif days_since_delivery >= effective_return_window and not is_defective:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m09",
+   "line": 283,
+   "op": "boundary > -> >=",
+   "before": "if rem_label_fee > 0:",
+   "after": "if rem_label_fee >= 0:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m10",
+   "line": 289,
+   "op": "boundary > -> >=",
+   "before": "if late_credit_bonus_percent > 0:",
+   "after": "if late_credit_bonus_percent >= 0:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m11",
+   "line": 398,
+   "op": "boundary > -> >=",
+   "before": "if remaining_label_fee > 0:",
+   "after": "if remaining_label_fee >= 0:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m12",
+   "line": 408,
+   "op": "boundary > -> >=",
+   "before": "if \"R2\" in rules_used and late_credit_bonus_percent > 0:",
+   "after": "if \"R2\" in rules_used and late_credit_bonus_percent >= 0:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m13",
+   "line": 480,
+   "op": "boundary > -> >=",
+   "before": "requires_approval = total_monetary_amount > approval_threshold_cents",
+   "after": "requires_approval = total_monetary_amount >= approval_threshold_cents",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m14",
+   "line": 52,
+   "op": "guard disabled",
+   "before": "if delivery_kind == \"approval.decided\":",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m15",
+   "line": 54,
+   "op": "guard disabled",
+   "before": "if approval_status == \"approved\":",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m16",
+   "line": 116,
+   "op": "guard disabled",
+   "before": "if safety_incident or legal_threat or dispute_open or excessive_returns or low_confidence:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m17",
+   "line": 201,
+   "op": "guard disabled",
+   "before": "if days_since_delivery <= defect_coverage_days:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m18",
+   "line": 211,
+   "op": "guard disabled",
+   "before": "if days_since_delivery <= effective_return_window:",
+   "after": "if False:",
+   "outcome": "caught",
+   "caught_by": [
+    "C001",
+    "C005",
+    "C006",
+    "C007"
+   ],
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ]
+  },
+  {
+   "mutant": "m19",
+   "line": 213,
+   "op": "guard disabled",
+   "before": "elif late_return_start_day <= days_since_delivery <= late_return_end_day:",
+   "after": "elif False:",
+   "outcome": "caught",
+   "caught_by": [
+    "C002",
+    "C003"
+   ],
+   "rules": [
+    "R10",
+    "R2"
+   ]
+  },
+  {
+   "mutant": "m20",
+   "line": 225,
+   "op": "guard disabled",
+   "before": "if days_since_delivery > late_return_end_day:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m21",
+   "line": 227,
+   "op": "guard disabled",
+   "before": "elif days_since_delivery > effective_return_window and not is_defective:",
+   "after": "elif False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m22",
+   "line": 283,
+   "op": "guard disabled",
+   "before": "if rem_label_fee > 0:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m23",
+   "line": 289,
+   "op": "guard disabled",
+   "before": "if late_credit_bonus_percent > 0:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m24",
+   "line": 370,
+   "op": "guard disabled",
+   "before": "if remaining is None:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m25",
+   "line": 398,
+   "op": "guard disabled",
+   "before": "if remaining_label_fee > 0:",
+   "after": "if False:",
+   "outcome": "caught",
+   "caught_by": [
+    "C001",
+    "C005",
+    "C007"
+   ],
+   "rules": [
+    "R1",
+    "R10",
+    "R5",
+    "R6"
+   ]
+  },
+  {
+   "mutant": "m26",
+   "line": 408,
+   "op": "guard disabled",
+   "before": "if \"R2\" in rules_used and late_credit_bonus_percent > 0:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m27",
+   "line": 481,
+   "op": "guard disabled",
+   "before": "if requires_approval:",
+   "after": "if False:",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m28",
+   "line": 487,
+   "op": "guard disabled",
+   "before": "if requires_approval:",
+   "after": "if False:",
+   "outcome": "caught",
+   "caught_by": [
+    "C005",
+    "C006"
+   ],
+   "rules": [
+    "R5",
+    "R6"
+   ]
+  },
+  {
+   "mutant": "m29",
+   "line": 270,
+   "op": "rounding half up -> truncation",
+   "before": "p_val = round_half_up(paid * p.get(\"list_price_cents\", 0) / kit_list)",
+   "after": "p_val = int(paid * p.get(\"list_price_cents\", 0) / kit_list)",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  },
+  {
+   "mutant": "m30",
+   "line": 280,
+   "op": "rounding half up -> truncation",
+   "before": "ded = round_half_up(line_base * incomplete_deduction_percent / 100.0)",
+   "after": "ded = int(line_base * incomplete_deduction_percent / 100.0)",
+   "outcome": "survived",
+   "caught_by": [],
+   "rules": []
+  }
+ ],
+ "method": "Plant bugs in a released product's decide.py and record which holdout checks catch them.",
+ "checks_file": "checks-v1.json"
+}
