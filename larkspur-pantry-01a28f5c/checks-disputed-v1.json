@@ -1,0 +1,349 @@
+[
+ {
+  "rules": [
+   "R1",
+   "R2"
+  ],
+  "title": "Meal swap before cutoff, no allergen conflict",
+  "policy_version": "1",
+  "work": "virtual_now 2026-02-27T12:00:00+00:00 is before Sunday 18:00 cutoff, so is_past_cutoff = false. Declared allergens = [\"peanuts\"], requested meal allergens = [\"gluten\"], no overlap, so swap allowed. Outcome = meal_swapped.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-02-27T12:00:00+00:00",
+   "ticket": {
+    "ticket_id": "TCKT001",
+    "customer_id": "CUST01",
+    "order_id": "ORD001",
+    "channel": "email",
+    "reply_count": 0,
+    "status": "open",
+    "opened_at": "2026-02-27T12:00:00+00:00",
+    "text": "I would like to swap my meal to Grilled Chicken.",
+    "is_duplicate": false,
+    "primary_ticket_id": null
+   },
+   "subscription": {
+    "subscription_id": "SUB001",
+    "customer_id": "CUST01",
+    "status": "active",
+    "delivery_day": "tuesday",
+    "declared_allergens": [
+     "peanuts"
+    ],
+    "active_meals": [
+     "Veggie Stir Fry",
+     "Beef Stew"
+    ]
+   },
+   "order": {
+    "order_id": "ORD001",
+    "delivered_at": "2026-02-20T10:00:00+00:00",
+    "total_cents": 2500,
+    "address": "123 Main St, Dublin",
+    "items": [
+     {
+      "meal_id": "M001",
+      "name": "Veggie Stir Fry",
+      "price_cents": 1250,
+      "allergens": [
+       "gluten"
+      ]
+     },
+     {
+      "meal_id": "M002",
+      "name": "Beef Stew",
+      "price_cents": 1250,
+      "allergens": []
+     }
+    ]
+   },
+   "payment": {
+    "paid_cents": 2500,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_balance_cents": 2500
+   },
+   "cutoff": {
+    "is_past_cutoff": false,
+    "target_cutoff_time": "Sunday 18:00",
+    "target_week": "2026-W08"
+   },
+   "complaint": {
+    "days_since_delivery": 7,
+    "within_complaint_window": true
+   },
+   "photo_attached": false,
+   "job": {
+    "job_name": "ticket_processing",
+    "week": "2026-W08"
+   }
+  },
+  "reading": {
+   "intent": "meal_swap",
+   "photo_status": "not_attached",
+   "confidence": 0.96,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "meal_swapped",
+   "actions": [
+    {
+     "type": "subscription_swap",
+     "week": "2026-W08",
+     "meal": "Grilled Chicken"
+    },
+    {
+     "type": "helpdesk_reply",
+     "text": "Your meal swap to Grilled Chicken has been processed for this week."
+    }
+   ],
+   "approval": {
+    "required": false,
+    "amount": 0,
+    "reason": ""
+   },
+   "on_reject": [],
+   "status": "solved",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "reply": "Your meal swap to Grilled Chicken has been processed for this week.",
+   "note": "Swap performed within cutoff and no allergen conflict."
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "meal_swapped",
+    "swap_refused_allergen"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Refund exactly at approval threshold requires approval",
+  "policy_version": "1",
+  "work": "Refund amount is 30000 cents. Threshold is 30000 cents. 30000 >= 30000, so approval is required. No money moves yet. Status is pending.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-02-10T10:00:00+00:00",
+   "ticket": {
+    "ticket_id": "T1001",
+    "customer_id": "C100",
+    "order_id": "O100",
+    "channel": "email",
+    "reply_count": 0,
+    "status": "open",
+    "opened_at": "2026-02-10T09:00:00+00:00",
+    "text": "I want a refund for my last order.",
+    "is_duplicate": false,
+    "primary_ticket_id": null
+   },
+   "subscription": {
+    "subscription_id": "S100",
+    "customer_id": "C100",
+    "status": "active",
+    "delivery_day": "tuesday",
+    "declared_allergens": [],
+    "active_meals": [
+     "Meal A"
+    ]
+   },
+   "order": {
+    "order_id": "O100",
+    "delivered_at": "2026-02-03T10:00:00+00:00",
+    "total_cents": 30000,
+    "address": "123 Main St",
+    "items": [
+     {
+      "meal_id": "M1",
+      "name": "Meal A",
+      "price_cents": 30000,
+      "allergens": []
+     }
+    ]
+   },
+   "payment": {
+    "paid_cents": 30000,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_balance_cents": 30000
+   },
+   "cutoff": {
+    "is_past_cutoff": false,
+    "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+    "target_week": "2026-W07"
+   },
+   "complaint": {
+    "days_since_delivery": 7,
+    "within_complaint_window": true
+   },
+   "photo_attached": false,
+   "job": {
+    "job_name": "none",
+    "week": "2026-W07"
+   }
+  },
+  "reading": {
+   "intent": "unknown",
+   "photo_status": "not_attached",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_approval_requested",
+   "status": "pending",
+   "approval_required": true,
+   "approval_amount": 30000,
+   "money": {},
+   "action_types_include": [
+    "teamchat_post"
+   ],
+   "action_types_exclude": [
+    "payments_refund"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C010",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_approval_requested",
+    "needs_human_review"
+   ],
+   "approval_required": [
+    true,
+    false
+   ],
+   "approval_amount": [
+    30000,
+    0
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Refund just below approval threshold does not require approval",
+  "policy_version": "1",
+  "work": "Refund amount is 29999 cents. Threshold is 30000 cents. 29999 < 30000, so no approval is required. Refund is issued immediately. Status is solved.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-02-10T10:00:00+00:00",
+   "ticket": {
+    "ticket_id": "T1002",
+    "customer_id": "C101",
+    "order_id": "O101",
+    "channel": "email",
+    "reply_count": 0,
+    "status": "open",
+    "opened_at": "2026-02-10T09:00:00+00:00",
+    "text": "I want a refund for my last order.",
+    "is_duplicate": false,
+    "primary_ticket_id": null
+   },
+   "subscription": {
+    "subscription_id": "S101",
+    "customer_id": "C101",
+    "status": "active",
+    "delivery_day": "tuesday",
+    "declared_allergens": [],
+    "active_meals": [
+     "Meal B"
+    ]
+   },
+   "order": {
+    "order_id": "O101",
+    "delivered_at": "2026-02-03T10:00:00+00:00",
+    "total_cents": 29999,
+    "address": "456 Oak Ave",
+    "items": [
+     {
+      "meal_id": "M2",
+      "name": "Meal B",
+      "price_cents": 29999,
+      "allergens": []
+     }
+    ]
+   },
+   "payment": {
+    "paid_cents": 29999,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_balance_cents": 29999
+   },
+   "cutoff": {
+    "is_past_cutoff": false,
+    "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+    "target_week": "2026-W07"
+   },
+   "complaint": {
+    "days_since_delivery": 7,
+    "within_complaint_window": true
+   },
+   "photo_attached": false,
+   "job": {
+    "job_name": "none",
+    "week": "2026-W07"
+   }
+  },
+  "reading": {
+   "intent": "unknown",
+   "photo_status": "not_attached",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "payments_refund": 29999
+   },
+   "action_types_include": [
+    "payments_refund"
+   ],
+   "action_types_exclude": [
+    "teamchat_post"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C011",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "needs_human_review"
+   ],
+   "status": [
+    "solved",
+    "pending"
+   ],
+   "money.refund": [
+    29999,
+    null
+   ]
+  }
+ }
+]

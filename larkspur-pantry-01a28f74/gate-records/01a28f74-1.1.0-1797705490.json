@@ -1,0 +1,220 @@
+{
+ "verdict": {
+  "version": "1.1.0",
+  "at": "2026-12-19T18:38:10Z",
+  "checks": 21,
+  "passed": 19,
+  "rate": 0.9047619047619048,
+  "money_checks_run_twice": 10,
+  "failed_rules": {
+   "R2": [
+    "wrong_outcome"
+   ],
+   "R5": [
+    "wrong_outcome"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 3,
+  "example_checks_passed": 3,
+  "min_rate": 0.85,
+  "pass": true
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R3"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C003",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C006",
+   "rules": [
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C008",
+   "rules": [
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C009",
+   "rules": [
+    "R2"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C010",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C011",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C012",
+   "rules": [
+    "R3"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C013",
+   "rules": [
+    "R3"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C014",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C016",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C017",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C018",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C019",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C020",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C021",
+   "rules": [
+    "R5"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": true
+  },
+  {
+   "id": "C022",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C023",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C024",
+   "rules": [
+    "R5"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/larkspur-pantry-01a28f74/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/larkspur-pantry-01a28f74:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

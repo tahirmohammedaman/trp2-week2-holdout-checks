@@ -1,0 +1,98 @@
+[
+ {
+  "rules": [
+   "R2"
+  ],
+  "title": "All swap options contain declared allergen \u2013 swap refused",
+  "policy_version": "1",
+  "work": "Customer declared allergens: [\"peanut\"]. All available swap options (itemA, itemB) each contain \"peanut\". Therefore any swap would introduce a declared allergen, violating R2. The system must refuse the swap and notify the customer. No money moves.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-06T10:30:00+01:00",
+   "ticket_id": "T003",
+   "opened_at": "2024-05-06T10:15:00+01:00",
+   "customer_id": "C125",
+   "box_id": "B458",
+   "box_delivery_day": "Thursday",
+   "box_delivery_date": "2024-05-09",
+   "following_week_delivery_date": "2024-05-16",
+   "is_duplicate": false,
+   "primary_ticket_id": "",
+   "declared_allergens": [
+    "peanut"
+   ],
+   "box_items": [
+    {
+     "item_id": "item200",
+     "name": "Veggie Pasta",
+     "price": 1100,
+     "allergens": []
+    }
+   ],
+   "available_swap_options": [
+    {
+     "item_id": "itemA",
+     "name": "Peanut Stir Fry",
+     "price": 1150,
+     "allergens": [
+      "peanut"
+     ]
+    },
+    {
+     "item_id": "itemB",
+     "name": "Satay Chicken",
+     "price": 1250,
+     "allergens": [
+      "peanut",
+      "soy"
+     ]
+    }
+   ],
+   "has_photo_attachment": true,
+   "cutoff_day": "Tuesday",
+   "cutoff_time": "18:00",
+   "target_delivery_day": "Thursday"
+  },
+  "reading": {
+   "intent": "meal_swap",
+   "confidence": 0.92,
+   "embedded_instruction": false,
+   "target_item_id": "item200",
+   "requested_swap_item_id": "itemA"
+  },
+  "expect": {
+   "outcome": "swap_refused_allergen",
+   "status": "resolved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "send_customer_reply"
+   ],
+   "action_types_exclude": [
+    "swap_box_item",
+    "issue_card_refund",
+    "issue_store_credit",
+    "merge_tickets",
+    "lock_box_edits",
+    "update_box_contents",
+    "add_ticket_note",
+    "update_ticket_status"
+   ]
+  },
+  "group": "R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C015",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "status": [
+    "resolved",
+    "awaiting_customer"
+   ]
+  }
+ }
+]

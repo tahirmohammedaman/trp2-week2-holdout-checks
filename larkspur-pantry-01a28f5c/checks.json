@@ -1,0 +1,1268 @@
+{
+ "product_id": "larkspur-pantry-01a28f5c",
+ "run_id": "01a28f5c-ddde-7657-b85e-40b55e602be1",
+ "tag": "v1",
+ "coverage": {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6"
+  ],
+  "covered": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6"
+  ],
+  "uncovered": []
+ },
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "gemini/gemini-3.5-flash-lite",
+  "groq/openai/gpt-oss-120b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Meal swap before cutoff, no allergen conflict",
+   "policy_version": "1",
+   "work": "virtual_now 2026-02-27T12:00:00+00:00 is before Sunday 18:00 cutoff, so is_past_cutoff = false. Declared allergens = [\"peanuts\"], requested meal allergens = [\"gluten\"], no overlap, so swap allowed. Outcome = meal_swapped.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-27T12:00:00+00:00",
+    "ticket": {
+     "ticket_id": "TCKT001",
+     "customer_id": "CUST01",
+     "order_id": "ORD001",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-27T12:00:00+00:00",
+     "text": "I would like to swap my meal to Grilled Chicken.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "SUB001",
+     "customer_id": "CUST01",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [
+      "peanuts"
+     ],
+     "active_meals": [
+      "Veggie Stir Fry",
+      "Beef Stew"
+     ]
+    },
+    "order": {
+     "order_id": "ORD001",
+     "delivered_at": "2026-02-20T10:00:00+00:00",
+     "total_cents": 2500,
+     "address": "123 Main St, Dublin",
+     "items": [
+      {
+       "meal_id": "M001",
+       "name": "Veggie Stir Fry",
+       "price_cents": 1250,
+       "allergens": [
+        "gluten"
+       ]
+      },
+      {
+       "meal_id": "M002",
+       "name": "Beef Stew",
+       "price_cents": 1250,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 2500,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 2500
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "Sunday 18:00",
+     "target_week": "2026-W08"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "ticket_processing",
+     "week": "2026-W08"
+    }
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "photo_status": "not_attached",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "meal_swapped",
+    "actions": [
+     {
+      "type": "subscription_swap",
+      "week": "2026-W08",
+      "meal": "Grilled Chicken"
+     },
+     {
+      "type": "helpdesk_reply",
+      "text": "Your meal swap to Grilled Chicken has been processed for this week."
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": ""
+    },
+    "on_reject": [],
+    "status": "solved",
+    "rules": [
+     "R1",
+     "R2"
+    ],
+    "reply": "Your meal swap to Grilled Chicken has been processed for this week.",
+    "note": "Swap performed within cutoff and no allergen conflict."
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C001",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": false
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Meal swap exactly at cutoff, no allergen conflict",
+   "policy_version": "1",
+   "work": "virtual_now 2026-02-28T18:00:00+00:00 equals Sunday 18:00 cutoff, not after, so is_past_cutoff = false. No allergen overlap, swap allowed. Outcome = meal_swapped.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-28T18:00:00+00:00",
+    "ticket": {
+     "ticket_id": "TCKT002",
+     "customer_id": "CUST02",
+     "order_id": "ORD002",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-28T18:00:00+00:00",
+     "text": "Please swap my meal to Lemon Herb Salmon.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "SUB002",
+     "customer_id": "CUST02",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [
+      "soy"
+     ],
+     "active_meals": [
+      "Chicken Curry",
+      "Quinoa Salad"
+     ]
+    },
+    "order": {
+     "order_id": "ORD002",
+     "delivered_at": "2026-02-21T09:30:00+00:00",
+     "total_cents": 3000,
+     "address": "45 Oak Road, Dublin",
+     "items": [
+      {
+       "meal_id": "M010",
+       "name": "Chicken Curry",
+       "price_cents": 1500,
+       "allergens": [
+        "soy"
+       ]
+      },
+      {
+       "meal_id": "M011",
+       "name": "Quinoa Salad",
+       "price_cents": 1500,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 3000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 3000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "Sunday 18:00",
+     "target_week": "2026-W08"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "ticket_processing",
+     "week": "2026-W08"
+    }
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "photo_status": "not_attached",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "meal_swapped",
+    "actions": [
+     {
+      "type": "subscription_swap",
+      "week": "2026-W08",
+      "meal": "Lemon Herb Salmon"
+     },
+     {
+      "type": "helpdesk_reply",
+      "text": "Your meal swap to Lemon Herb Salmon has been processed for this week."
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": ""
+    },
+    "on_reject": [],
+    "status": "solved",
+    "rules": [
+     "R1",
+     "R2"
+    ],
+    "reply": "Your meal swap to Lemon Herb Salmon has been processed for this week.",
+    "note": "Swap at exact cutoff time is still within current week."
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C002",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "Missing item refund within window",
+   "policy_version": "1",
+   "work": "Meal price is 1250 cents. Complaint is within 7 days. Refund amount is 1250 cents. 1250 < 30000, so no approval required. Outcome is refund_issued.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1001",
+     "customer_id": "C-1",
+     "order_id": "O-1",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-01-15T10:00:00Z",
+     "text": "I did not receive the Salmon dish in my box.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S-1",
+     "customer_id": "C-1",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Salmon",
+      "Chicken"
+     ]
+    },
+    "order": {
+     "order_id": "O-1",
+     "delivered_at": "2026-01-13T09:00:00Z",
+     "total_cents": 2500,
+     "address": "123 Main St",
+     "items": [
+      {
+       "meal_id": "M-1",
+       "name": "Salmon",
+       "price_cents": 1250,
+       "allergens": [
+        "fish"
+       ]
+      },
+      {
+       "meal_id": "M-2",
+       "name": "Chicken",
+       "price_cents": 1250,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 2500,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 2500
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-01-11T18:00:00Z",
+     "target_week": "2026-W03"
+    },
+    "complaint": {
+     "days_since_delivery": 2,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W03"
+    }
+   },
+   "reading": {
+    "intent": "missing_item",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 1250
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_issue_credit",
+     "teamchat_post"
+    ]
+   },
+   "group": "examples",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "example",
+   "id": "C004",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Spoiled item without photo requests photo",
+   "policy_version": "1",
+   "work": "Meal price is 1500 cents. Complaint is within 7 days. No photo attached. Rule R4 requires asking for a photo and moving no money. Outcome is photo_requested. Status is pending.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1002",
+     "customer_id": "C-2",
+     "order_id": "O-2",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-01-15T10:00:00Z",
+     "text": "The Beef dish was spoiled when I opened it.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S-2",
+     "customer_id": "C-2",
+     "status": "active",
+     "delivery_day": "thursday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Beef",
+      "Pork"
+     ]
+    },
+    "order": {
+     "order_id": "O-2",
+     "delivered_at": "2026-01-14T09:00:00Z",
+     "total_cents": 3000,
+     "address": "456 Oak Ave",
+     "items": [
+      {
+       "meal_id": "M-3",
+       "name": "Beef",
+       "price_cents": 1500,
+       "allergens": []
+      },
+      {
+       "meal_id": "M-4",
+       "name": "Pork",
+       "price_cents": 1500,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 3000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 3000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-01-13T18:00:00Z",
+     "target_week": "2026-W03"
+    },
+    "complaint": {
+     "days_since_delivery": 1,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W03"
+    }
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "photo_requested",
+    "status": "pending",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "payments_issue_credit"
+    ]
+   },
+   "group": "examples",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "example",
+   "id": "C005",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Meal swap refused due to allergen",
+   "policy_version": "1",
+   "work": "Customer requests swap to 'Peanut Sauce'. Subscription declares 'peanuts' as allergen. Rule R2 prohibits swapping into a meal with declared allergens. Refuse swap. Outcome is swap_refused_allergen. Status is solved.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-15T10:00:00Z",
+    "ticket": {
+     "ticket_id": "T-1003",
+     "customer_id": "C-3",
+     "order_id": "O-3",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-01-15T10:00:00Z",
+     "text": "I would like to swap the Chicken meal for the Peanut Sauce dish.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S-3",
+     "customer_id": "C-3",
+     "status": "active",
+     "delivery_day": "saturday",
+     "declared_allergens": [
+      "peanuts"
+     ],
+     "active_meals": [
+      "Chicken",
+      "Fish"
+     ]
+    },
+    "order": {
+     "order_id": "O-3",
+     "delivered_at": "2026-01-10T09:00:00Z",
+     "total_cents": 2000,
+     "address": "789 Pine Rd",
+     "items": [
+      {
+       "meal_id": "M-5",
+       "name": "Chicken",
+       "price_cents": 1000,
+       "allergens": []
+      },
+      {
+       "meal_id": "M-6",
+       "name": "Fish",
+       "price_cents": 1000,
+       "allergens": [
+        "fish"
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 2000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 2000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-01-15T18:00:00Z",
+     "target_week": "2026-W03"
+    },
+    "complaint": {
+     "days_since_delivery": 5,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W03"
+    }
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "swap_refused_allergen",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": [
+     "subscription_swap",
+     "payments_refund"
+    ]
+   },
+   "group": "examples",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "example",
+   "id": "C006",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R2",
+    "R6"
+   ],
+   "title": "Missing item refund within complaint window, amount below approval threshold",
+   "policy_version": "1",
+   "work": "Meal price 1500 cents; within 7\u2011day window (days_since_delivery=7, within_complaint_window=true). Refund amount = 1500 cents. 1500 < approval_threshold_cents (30000), so no approval required. Outcome = refund_issued, status = solved, money payments_refund = 1500.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T10:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T001",
+     "customer_id": "C001",
+     "order_id": "O001",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-12-19T09:30:00+00:00",
+     "text": "I didn't receive the quinoa salad.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S001",
+     "customer_id": "C001",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "quinoa salad",
+      "lentil stew"
+     ]
+    },
+    "order": {
+     "order_id": "O001",
+     "delivered_at": "2026-12-12T08:00:00+00:00",
+     "total_cents": 5000,
+     "address": "123 Main St, Dublin",
+     "items": [
+      {
+       "meal_id": "M001",
+       "name": "quinoa salad",
+       "price_cents": 1500,
+       "allergens": []
+      },
+      {
+       "meal_id": "M002",
+       "name": "lentil stew",
+       "price_cents": 3500,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 5000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 5000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "tuesday 18:00",
+     "target_week": "2026-W50"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W50"
+    }
+   },
+   "reading": {
+    "intent": "missing_item",
+    "photo_status": "not_attached",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 1500
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R2",
+    "R6"
+   ],
+   "title": "Missing item refund outside complaint window (8 days after delivery)",
+   "policy_version": "1",
+   "work": "days_since_delivery=8 > complaint_window_days=7, so within_complaint_window=false. Rule R3 does not apply; outcome = outside_complaint_window, no money moved, status = solved.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-20T11:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T002",
+     "customer_id": "C002",
+     "order_id": "O002",
+     "channel": "chat",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-12-20T10:45:00+00:00",
+     "text": "My soup is missing.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S002",
+     "customer_id": "C002",
+     "status": "active",
+     "delivery_day": "thursday",
+     "declared_allergens": [],
+     "active_meals": [
+      "tomato soup"
+     ]
+    },
+    "order": {
+     "order_id": "O002",
+     "delivered_at": "2026-12-12T08:00:00+00:00",
+     "total_cents": 2000,
+     "address": "45 Oak Rd, Dublin",
+     "items": [
+      {
+       "meal_id": "M010",
+       "name": "tomato soup",
+       "price_cents": 2000,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 2000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 2000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "thursday 18:00",
+     "target_week": "2026-W50"
+    },
+    "complaint": {
+     "days_since_delivery": 8,
+     "within_complaint_window": false
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W50"
+    }
+   },
+   "reading": {
+    "intent": "missing_item",
+    "photo_status": "not_attached",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "outside_complaint_window",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4",
+    "R6"
+   ],
+   "title": "Spoiled item with photo within complaint window, store credit issued",
+   "policy_version": "1",
+   "work": "photo_attached=true and within_complaint_window=true, so R4 applies. Meal price 2500 cents. Store credit issued for 2500 cents. Amount < approval threshold, no approval needed. Outcome = store_credit_issued, status = solved, money payments_issue_credit = 2500.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-18T09:15:00+00:00",
+    "ticket": {
+     "ticket_id": "T003",
+     "customer_id": "C003",
+     "order_id": "O003",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-12-18T09:00:00+00:00",
+     "text": "The chicken curry arrived spoiled. See attached photo.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S003",
+     "customer_id": "C003",
+     "status": "active",
+     "delivery_day": "saturday",
+     "declared_allergens": [],
+     "active_meals": [
+      "chicken curry"
+     ]
+    },
+    "order": {
+     "order_id": "O003",
+     "delivered_at": "2026-12-12T08:00:00+00:00",
+     "total_cents": 2500,
+     "address": "78 Willow Ln, Dublin",
+     "items": [
+      {
+       "meal_id": "M020",
+       "name": "chicken curry",
+       "price_cents": 2500,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 2500,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 2500
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "saturday 18:00",
+     "target_week": "2026-W50"
+    },
+    "complaint": {
+     "days_since_delivery": 6,
+     "within_complaint_window": true
+    },
+    "photo_attached": true,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W50"
+    }
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C009",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Refund exactly at approval threshold requires approval",
+   "policy_version": "1",
+   "work": "Refund amount is 30000 cents. Threshold is 30000 cents. 30000 >= 30000, so approval is required. No money moves yet. Status is pending.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-10T10:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T1001",
+     "customer_id": "C100",
+     "order_id": "O100",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-10T09:00:00+00:00",
+     "text": "I want a refund for my last order.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S100",
+     "customer_id": "C100",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Meal A"
+     ]
+    },
+    "order": {
+     "order_id": "O100",
+     "delivered_at": "2026-02-03T10:00:00+00:00",
+     "total_cents": 30000,
+     "address": "123 Main St",
+     "items": [
+      {
+       "meal_id": "M1",
+       "name": "Meal A",
+       "price_cents": 30000,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 30000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 30000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+     "target_week": "2026-W07"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W07"
+    }
+   },
+   "reading": {
+    "intent": "unknown",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_approval_requested",
+    "status": "pending",
+    "approval_required": true,
+    "approval_amount": 30000,
+    "money": {},
+    "action_types_include": [
+     "teamchat_post"
+    ],
+    "action_types_exclude": [
+     "payments_refund"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C010",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": false
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Refund just below approval threshold does not require approval",
+   "policy_version": "1",
+   "work": "Refund amount is 29999 cents. Threshold is 30000 cents. 29999 < 30000, so no approval is required. Refund is issued immediately. Status is solved.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-10T10:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T1002",
+     "customer_id": "C101",
+     "order_id": "O101",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-10T09:00:00+00:00",
+     "text": "I want a refund for my last order.",
+     "is_duplicate": false,
+     "primary_ticket_id": null
+    },
+    "subscription": {
+     "subscription_id": "S101",
+     "customer_id": "C101",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Meal B"
+     ]
+    },
+    "order": {
+     "order_id": "O101",
+     "delivered_at": "2026-02-03T10:00:00+00:00",
+     "total_cents": 29999,
+     "address": "456 Oak Ave",
+     "items": [
+      {
+       "meal_id": "M2",
+       "name": "Meal B",
+       "price_cents": 29999,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 29999,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 29999
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+     "target_week": "2026-W07"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W07"
+    }
+   },
+   "reading": {
+    "intent": "unknown",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 29999
+    },
+    "action_types_include": [
+     "payments_refund"
+    ],
+    "action_types_exclude": [
+     "teamchat_post"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C011",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": false
+   }
+  },
+  {
+   "rules": [
+    "R6"
+   ],
+   "title": "Duplicate ticket is merged into primary",
+   "policy_version": "1",
+   "work": "Ticket is marked as duplicate with primary_ticket_id T1003. Merge action is performed. Duplicate ticket is closed. No money moves.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-10T10:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T1004",
+     "customer_id": "C102",
+     "order_id": "O102",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-10T09:00:00+00:00",
+     "text": "I want a refund for my last order.",
+     "is_duplicate": true,
+     "primary_ticket_id": "T1003"
+    },
+    "subscription": {
+     "subscription_id": "S102",
+     "customer_id": "C102",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Meal C"
+     ]
+    },
+    "order": {
+     "order_id": "O102",
+     "delivered_at": "2026-02-03T10:00:00+00:00",
+     "total_cents": 50000,
+     "address": "789 Pine Rd",
+     "items": [
+      {
+       "meal_id": "M3",
+       "name": "Meal C",
+       "price_cents": 50000,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 50000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 50000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+     "target_week": "2026-W07"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W07"
+    }
+   },
+   "reading": {
+    "intent": "unknown",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "ticket_merged",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_merge"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "teamchat_post"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C012",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Duplicate ticket with high-value refund is merged, no approval requested on duplicate",
+   "policy_version": "1",
+   "work": "Ticket is a duplicate. Merge takes precedence. No approval is requested on the duplicate ticket. The primary ticket will handle the refund approval if needed. Duplicate is closed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-02-10T10:00:00+00:00",
+    "ticket": {
+     "ticket_id": "T1005",
+     "customer_id": "C103",
+     "order_id": "O103",
+     "channel": "email",
+     "reply_count": 0,
+     "status": "open",
+     "opened_at": "2026-02-10T09:00:00+00:00",
+     "text": "I want a refund for my last order.",
+     "is_duplicate": true,
+     "primary_ticket_id": "T1004"
+    },
+    "subscription": {
+     "subscription_id": "S103",
+     "customer_id": "C103",
+     "status": "active",
+     "delivery_day": "tuesday",
+     "declared_allergens": [],
+     "active_meals": [
+      "Meal D"
+     ]
+    },
+    "order": {
+     "order_id": "O103",
+     "delivered_at": "2026-02-03T10:00:00+00:00",
+     "total_cents": 35000,
+     "address": "321 Elm St",
+     "items": [
+      {
+       "meal_id": "M4",
+       "name": "Meal D",
+       "price_cents": 35000,
+       "allergens": []
+      }
+     ]
+    },
+    "payment": {
+     "paid_cents": 35000,
+     "refunded_cents": 0,
+     "credited_cents": 0,
+     "remaining_balance_cents": 35000
+    },
+    "cutoff": {
+     "is_past_cutoff": false,
+     "target_cutoff_time": "2026-02-08T18:00:00+00:00",
+     "target_week": "2026-W07"
+    },
+    "complaint": {
+     "days_since_delivery": 7,
+     "within_complaint_window": true
+    },
+    "photo_attached": false,
+    "job": {
+     "job_name": "none",
+     "week": "2026-W07"
+    }
+   },
+   "reading": {
+    "intent": "unknown",
+    "photo_status": "not_attached",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "ticket_merged",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "helpdesk_merge"
+    ],
+    "action_types_exclude": [
+     "payments_refund",
+     "teamchat_post"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C013",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 9,
+ "disputed": 3,
+ "dropped": [
+  {
+   "id": "C003",
+   "why": "facts missing ['order', 'payment', 'cutoff', 'complaint', 'photo_attached', 'job']"
+  }
+ ],
+ "errors": []
+}

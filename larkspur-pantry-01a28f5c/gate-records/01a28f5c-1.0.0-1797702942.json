@@ -1,0 +1,148 @@
+{
+ "verdict": {
+  "version": "1.0.0",
+  "at": "2026-12-19T17:55:42Z",
+  "checks": 12,
+  "passed": 9,
+  "rate": 0.75,
+  "money_checks_run_twice": 4,
+  "failed_rules": {
+   "R1": [
+    "wrong_outcome"
+   ],
+   "R2": [
+    "wrong_outcome"
+   ],
+   "R5": [
+    "wrong_outcome"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 3,
+  "example_checks_passed": 3,
+  "min_rate": 0.85,
+  "pass": false
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R3"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C005",
+   "rules": [
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C006",
+   "rules": [
+    "R2"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C007",
+   "rules": [
+    "R3",
+    "R2",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": true
+  },
+  {
+   "id": "C008",
+   "rules": [
+    "R3",
+    "R2",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C009",
+   "rules": [
+    "R4",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C010",
+   "rules": [
+    "R5"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": true
+  },
+  {
+   "id": "C011",
+   "rules": [
+    "R5"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": true
+  },
+  {
+   "id": "C012",
+   "rules": [
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C013",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/larkspur-pantry-01a28f5c/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/larkspur-pantry-01a28f5c:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

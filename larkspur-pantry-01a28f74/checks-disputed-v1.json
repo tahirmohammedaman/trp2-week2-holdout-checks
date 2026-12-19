@@ -1,0 +1,191 @@
+[
+ {
+  "rules": [
+   "R2"
+  ],
+  "title": "Tuesday box: exactly Sunday 18:00 is outside the current-box window",
+  "policy_version": "1",
+  "work": "Tuesday 2026-07-07 closes Sunday 2026-07-05 at 18:00 Irish time, which is 17:00 UTC. Request minute = 18*60 = 1080; cutoff minute = 1080. The rule requires a request before cutoff, and 1080 < 1080 is false. The pause must therefore follow the late-change path for the following week, not be treated as an on-time pause for July 7. No monetary remedy is required.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-07-05T17:00:00Z",
+   "local_now": "2026-07-05T18:00",
+   "read_errors": [],
+   "ticket_id": "T102",
+   "ticket_found": true,
+   "customer_id": "C102",
+   "order_id": "O102",
+   "ticket_opened_at": "2026-07-05T17:00:00Z",
+   "ticket_status": "open",
+   "ticket_merged_into": null,
+   "ticket_reply_count": 0,
+   "candidate_tickets": [],
+   "subscription_found": true,
+   "subscription_id": "S102",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "declared_allergens": [],
+   "order_found": true,
+   "order_delivery_date": "2026-07-07",
+   "days_since_delivery": -2
+  },
+  "reading": {
+   "intent": "pause",
+   "confidence": 0.9,
+   "embedded_instruction": false,
+   "pause_weeks": 2
+  },
+  "expect": {
+   "outcome": "late_change_handoff",
+   "approval_required": false,
+   "action_types_exclude": [
+    "refund",
+    "issue_credit",
+    "merge_ticket"
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-6.1-sol",
+  "authority": "examiner",
+  "id": "C005",
+  "audit": {
+   "model": "tenx-alt/deepseek/deepseek-v4-pro",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "late_change_handoff",
+    "pause_applied"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R2"
+  ],
+  "title": "Thursday box: exactly Tuesday 18:00 makes an address change late",
+  "policy_version": "1",
+  "work": "Thursday 2026-07-09 closes Tuesday 2026-07-07 at 18:00 Europe/Dublin. At 17:00 UTC the Irish clock reads 18:00. Request minute 1080 equals cutoff minute 1080, so it is not before cutoff. Route the address change through the late-change path for the following week rather than treating it as an on-time change to the July 9 box. No money is authorized.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-07-07T17:00:00Z",
+   "local_now": "2026-07-07T18:00",
+   "read_errors": [],
+   "ticket_id": "T104",
+   "ticket_found": true,
+   "customer_id": "C104",
+   "order_id": "O104",
+   "ticket_opened_at": "2026-07-07T17:00:00Z",
+   "ticket_status": "open",
+   "ticket_merged_into": null,
+   "ticket_reply_count": 0,
+   "candidate_tickets": [],
+   "subscription_found": true,
+   "subscription_id": "S104",
+   "subscription_status": "active",
+   "delivery_day": "thu",
+   "declared_allergens": [],
+   "order_found": true,
+   "order_delivery_date": "2026-07-09",
+   "days_since_delivery": -2
+  },
+  "reading": {
+   "intent": "address_change",
+   "confidence": 0.9,
+   "embedded_instruction": false,
+   "new_address": "14 Willow Avenue, Dublin 6, Ireland"
+  },
+  "expect": {
+   "outcome": "late_change_handoff",
+   "approval_required": false,
+   "action_types_exclude": [
+    "refund",
+    "issue_credit",
+    "merge_ticket"
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-6.1-sol",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "tenx-alt/deepseek/deepseek-v4-pro",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "late_change_handoff",
+    "address_updated"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "First day outside the inclusive reporting window receives no refund",
+  "policy_version": "1",
+  "work": "Delivery on 2026-06-02 counts as day 1. The seven included dates end on 2026-06-08. Reporting on 2026-06-09 has days_since_delivery = 7 and is day 8, outside the window. Although the missing meal costs 795 cents and 795 cents remains refundable, the time condition fails, so move zero money.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-06-09T11:00:00Z",
+   "local_now": "2026-06-09T12:00",
+   "read_errors": [],
+   "ticket_id": "T402",
+   "ticket_found": true,
+   "customer_id": "C402",
+   "order_id": "O402",
+   "ticket_opened_at": "2026-06-09T11:00:00Z",
+   "ticket_status": "open",
+   "ticket_merged_into": null,
+   "ticket_reply_count": 0,
+   "photo_attached": false,
+   "candidate_tickets": [],
+   "order_found": true,
+   "order_delivery_date": "2026-06-02",
+   "days_since_delivery": 7,
+   "order_gift_card": false,
+   "order_total_cents": 795,
+   "order_items": [
+    {
+     "line_id": "L402",
+     "name": "Lentil Cottage Pie",
+     "price_cents": 795
+    }
+   ],
+   "paid_cents": 795,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 795
+  },
+  "reading": {
+   "intent": "missing_item",
+   "confidence": 0.9,
+   "embedded_instruction": false,
+   "item_count": 1,
+   "meal_name": "Lentil Cottage Pie"
+  },
+  "expect": {
+   "outcome": "outside_window",
+   "money": {},
+   "action_types_exclude": [
+    "refund",
+    "issue_credit"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "openai/gpt-6.1-sol",
+  "authority": "examiner",
+  "id": "C015",
+  "audit": {
+   "model": "groq/qwen/qwen3.8-27b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "outside_window",
+    "refund_issued"
+   ]
+  }
+ }
+]

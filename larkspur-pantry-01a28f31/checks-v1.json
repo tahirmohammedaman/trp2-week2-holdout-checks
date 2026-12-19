@@ -1,0 +1,1019 @@
+{
+ "product_id": "larkspur-pantry-01a28f31",
+ "run_id": "01a28f31-a412-7582-ad4e-7cb473affa85",
+ "tag": "v1",
+ "coverage": {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "covered": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "uncovered": []
+ },
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "groq/openai/gpt-oss-120b",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Missing Item Refund",
+   "policy_version": "1",
+   "work": "Refund 1200 cents (full price) to customer's card; rounding half up yields 1200; no approval required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T10:00:00+00:00",
+    "ticket_id": "T001",
+    "opened_at": "2026-12-19T09:45:00+00:00",
+    "customer_id": "C123",
+    "box_id": "B456",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2026-12-20",
+    "following_week_delivery_date": "2026-12-27",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item123",
+      "name": "Meal A",
+      "price": 1200,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "",
+    "cutoff_time": "",
+    "target_delivery_day": ""
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "actions": [
+     {
+      "type": "issue_card_refund",
+      "amount": 1200,
+      "reason": "Missing item refund"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "Automated refund within policy"
+    },
+    "on_reject": [],
+    "status": "resolved",
+    "rules": [
+     "R4"
+    ],
+    "reply": "We have refunded 1200\u202fcents to your card for the missing item.",
+    "note": "",
+    "money": {
+     "issue_card_refund": 1200
+    },
+    "action_types_include": [
+     "issue_card_refund"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C001",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Spoiled Item Store Credit with Photo",
+   "policy_version": "1",
+   "work": "Photo provided; issue store credit of 1500 cents (full price) as per policy; rounding half up yields 1500; no approval required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T11:15:00+00:00",
+    "ticket_id": "T002",
+    "opened_at": "2026-12-19T11:10:00+00:00",
+    "customer_id": "C124",
+    "box_id": "B457",
+    "box_delivery_day": "Thursday",
+    "box_delivery_date": "2026-12-22",
+    "following_week_delivery_date": "2026-12-29",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item124",
+      "name": "Meal B",
+      "price": 1500,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": true,
+    "cutoff_day": "",
+    "cutoff_time": "",
+    "target_delivery_day": ""
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.97,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "store_credit_issued",
+    "actions": [
+     {
+      "type": "issue_store_credit",
+      "amount": 1500,
+      "reason": "Spoiled item credit"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "Automated store credit within policy"
+    },
+    "on_reject": [],
+    "status": "resolved",
+    "rules": [
+     "R5"
+    ],
+    "reply": "We have issued a store credit of 1500\u202fcents for the spoiled item.",
+    "note": "",
+    "money": {
+     "issue_store_credit": 1500
+    },
+    "action_types_include": [
+     "issue_store_credit"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C002",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Spoiled Item without Photo",
+   "policy_version": "1",
+   "work": "No photo attached; policy requires photo before credit; move 0 cents and request photo from customer.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T12:30:00+00:00",
+    "ticket_id": "T003",
+    "opened_at": "2026-12-19T12:25:00+00:00",
+    "customer_id": "C125",
+    "box_id": "B458",
+    "box_delivery_day": "Saturday",
+    "box_delivery_date": "2026-12-24",
+    "following_week_delivery_date": "2026-12-31",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item125",
+      "name": "Meal C",
+      "price": 1500,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "",
+    "cutoff_time": "",
+    "target_delivery_day": ""
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "photo_requested",
+    "actions": [
+     {
+      "type": "send_customer_reply",
+      "message": "Please provide a photo of the spoiled item so we can issue your store credit."
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "No credit issued pending photo"
+    },
+    "on_reject": [],
+    "status": "awaiting_customer",
+    "rules": [
+     "R5"
+    ],
+    "reply": "Please provide a photo of the spoiled item so we can issue your store credit.",
+    "note": "",
+    "money": {},
+    "action_types_include": [
+     "send_customer_reply"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C003",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D09"
+   ],
+   "title": "Duplicate ticket merging \u2013 second ticket merged into primary",
+   "policy_version": "1",
+   "work": "Ticket T002 is marked is_duplicate true with primary_ticket_id T001. Per R1 and D09 the system merges T002 into T001 and performs no further actions. No monetary movement is required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T10:00:00+00:00",
+    "ticket_id": "T002",
+    "opened_at": "2026-12-19T09:55:00+00:00",
+    "customer_id": "C123",
+    "box_id": "B001",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2026-12-20",
+    "following_week_delivery_date": "2026-12-27",
+    "is_duplicate": true,
+    "primary_ticket_id": "T001",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "itemA",
+      "name": "Chicken Curry",
+      "price": 1200,
+      "allergens": []
+     },
+     {
+      "item_id": "itemB",
+      "name": "Veggie Pasta",
+      "price": 1100,
+      "allergens": []
+     }
+    ],
+    "has_photo_attachment": false,
+    "available_swap_options": [],
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "target_item_id": "itemA",
+    "requested_swap_item_id": "itemB",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "ticket_merged",
+    "actions": [
+     {
+      "type": "merge_tickets",
+      "primary_ticket_id": "T001"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "No monetary action"
+    },
+    "on_reject": [],
+    "status": "merged",
+    "rules": [
+     "R1",
+     "D09"
+    ],
+    "reply": "Your ticket has been merged with the earlier request. No further action is needed.",
+    "note": "Merged duplicate ticket T002 into primary T001."
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D09"
+   ],
+   "title": "Duplicate ticket where primary already applied a swap \u2013 prevent double swap",
+   "policy_version": "1",
+   "work": "Ticket T005 is duplicate of primary T003 which already executed a swap for itemA\u2192itemC. R1/D09 require merging without re\u2011applying the swap, so no new actions are generated.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T11:30:00+00:00",
+    "ticket_id": "T005",
+    "opened_at": "2026-12-19T11:20:00+00:00",
+    "customer_id": "C456",
+    "box_id": "B002",
+    "box_delivery_day": "Thursday",
+    "box_delivery_date": "2026-12-22",
+    "following_week_delivery_date": "2026-12-29",
+    "is_duplicate": true,
+    "primary_ticket_id": "T003",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "itemA",
+      "name": "Beef Stew",
+      "price": 1300,
+      "allergens": []
+     }
+    ],
+    "has_photo_attachment": false,
+    "available_swap_options": [
+     {
+      "item_id": "itemC",
+      "name": "Lentil Soup",
+      "price": 1150,
+      "allergens": []
+     }
+    ],
+    "cutoff_day": "Tuesday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Thursday"
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "target_item_id": "itemA",
+    "requested_swap_item_id": "itemC",
+    "confidence": 0.95,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "ticket_merged",
+    "actions": [
+     {
+      "type": "merge_tickets",
+      "primary_ticket_id": "T003"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "Duplicate ticket \u2013 no new financial action"
+    },
+    "on_reject": [],
+    "status": "merged",
+    "rules": [
+     "R1",
+     "D09"
+    ],
+    "reply": "This request duplicates an earlier ticket that has already been processed. No further changes are needed.",
+    "note": "Duplicate ticket T005 merged; primary T003 already applied swap."
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C005",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4",
+    "D03",
+    "D05",
+    "D08"
+   ],
+   "title": "Missing item refund before Tuesday cutoff",
+   "policy_version": "1",
+   "work": "Item price 1200\u00a2 * 100% = 1200\u00a2; rounding half\u2011up leaves 1200\u00a2; no approval needed; outcome refund_issued, status resolved, money issue_card_refund 1200\u00a2",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-01T10:00:00+01:00",
+    "ticket_id": "T001",
+    "opened_at": "2024-05-01T09:55:00+01:00",
+    "customer_id": "C123",
+    "box_id": "B456",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2024-05-07",
+    "following_week_delivery_date": "2024-05-14",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item123",
+      "name": "Veggie Curry",
+      "price": 1200,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "missing_item",
+    "target_item_id": "item123",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_card_refund": 1200
+    },
+    "action_types_include": [
+     "issue_card_refund"
+    ],
+    "action_types_exclude": [
+     "issue_store_credit",
+     "swap_box_item",
+     "update_box_contents"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4",
+    "D03",
+    "D05",
+    "D08"
+   ],
+   "title": "Missing item refund exactly at Saturday cutoff",
+   "policy_version": "1",
+   "work": "Request at 2024-05-09T18:00:00+01:00 equals Thursday 18:00 cutoff for Saturday delivery, counts for current week; item price 1500\u00a2 *100% =1500\u00a2; rounding leaves 1500\u00a2; outcome refund_issued, status resolved, money issue_card_refund 1500\u00a2",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-09T18:00:00+01:00",
+    "ticket_id": "T002",
+    "opened_at": "2024-05-09T17:55:00+01:00",
+    "customer_id": "C124",
+    "box_id": "B457",
+    "box_delivery_day": "Saturday",
+    "box_delivery_date": "2024-05-11",
+    "following_week_delivery_date": "2024-05-18",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item124",
+      "name": "Chicken Teriyaki",
+      "price": 1500,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Thursday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Saturday"
+   },
+   "reading": {
+    "intent": "missing_item",
+    "target_item_id": "item124",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_card_refund": 1500
+    },
+    "action_types_include": [
+     "issue_card_refund"
+    ],
+    "action_types_exclude": [
+     "issue_store_credit",
+     "swap_box_item",
+     "update_box_contents"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C007",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4",
+    "D02",
+    "D03",
+    "D05",
+    "D08"
+   ],
+   "title": "Spoiled item with photo before Thursday cutoff \u2013 full store credit",
+   "policy_version": "1",
+   "work": "Photo present, spoiled_item_credit_percentage=100%; item price 1300\u00a2 *100% =1300\u00a2; rounding leaves 1300\u00a2; outcome store_credit_issued, status resolved, money issue_store_credit 1300\u00a2",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-03T12:00:00+01:00",
+    "ticket_id": "T003",
+    "opened_at": "2024-05-03T11:50:00+01:00",
+    "customer_id": "C125",
+    "box_id": "B458",
+    "box_delivery_day": "Thursday",
+    "box_delivery_date": "2024-05-09",
+    "following_week_delivery_date": "2024-05-16",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item125",
+      "name": "Beef Stroganoff",
+      "price": 1300,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": true,
+    "cutoff_day": "Tuesday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Thursday"
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "target_item_id": "item125",
+    "confidence": 0.97,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "store_credit_issued",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_store_credit": 1300
+    },
+    "action_types_include": [
+     "issue_store_credit"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "swap_box_item",
+     "update_box_contents"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4",
+    "D02",
+    "D06",
+    "D08"
+   ],
+   "title": "Spoiled item without photo after Tuesday cutoff \u2013 request photo",
+   "policy_version": "1",
+   "work": "No photo attached, no_photo_credit_amount=0, so no credit; per D06/D08 send photo_requested reply, status awaiting_customer, no money movement",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-07T19:00:00+01:00",
+    "ticket_id": "T004",
+    "opened_at": "2024-05-07T18:55:00+01:00",
+    "customer_id": "C126",
+    "box_id": "B459",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2024-05-14",
+    "following_week_delivery_date": "2024-05-21",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [],
+    "box_items": [
+     {
+      "item_id": "item126",
+      "name": "Lentil Soup",
+      "price": 1100,
+      "allergens": []
+     }
+    ],
+    "available_swap_options": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "target_item_id": "item126",
+    "confidence": 0.93,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "photo_requested",
+    "status": "awaiting_customer",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "send_customer_reply"
+    ],
+    "action_types_exclude": [
+     "issue_store_credit",
+     "issue_card_refund",
+     "swap_box_item",
+     "update_box_contents"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C009",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "Tuesday Packing Cutoff Lock",
+   "policy_version": "1",
+   "work": "The scheduled job is for Tuesday delivery. The cutoff day is Sunday at 18:00. The virtual_now is 2023-10-22T18:00:00+01:00 (Sunday 18:00). This is exactly the cutoff time. The action is to lock box edits for the Tuesday delivery (2023-10-24).",
+   "facts": {
+    "delivery_kind": "schedule.packing_cutoff",
+    "virtual_now": "2023-10-22T18:00:00+01:00",
+    "ticket_id": "JOB-TUE-001",
+    "opened_at": "2023-10-22T18:00:00+01:00",
+    "customer_id": "SYS",
+    "box_id": "BOX-TUE-001",
+    "is_duplicate": false,
+    "declared_allergens": [],
+    "box_items": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "scheduled_job",
+    "confidence": 1.0,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "packing_cutoff_locked",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "lock_box_edits"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "issue_store_credit",
+     "swap_box_item"
+    ]
+   },
+   "group": "scheduled-jobs",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C010",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "Thursday Packing Cutoff Lock",
+   "policy_version": "1",
+   "work": "The scheduled job is for Thursday delivery. The cutoff day is Tuesday at 18:00. The virtual_now is 2023-10-24T18:00:00+01:00 (Tuesday 18:00). This is exactly the cutoff time. The action is to lock box edits for the Thursday delivery (2023-10-26).",
+   "facts": {
+    "delivery_kind": "schedule.packing_cutoff",
+    "virtual_now": "2023-10-24T18:00:00+01:00",
+    "ticket_id": "JOB-THU-001",
+    "opened_at": "2023-10-24T18:00:00+01:00",
+    "customer_id": "SYS",
+    "box_id": "BOX-THU-001",
+    "is_duplicate": false,
+    "declared_allergens": [],
+    "box_items": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Tuesday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Thursday"
+   },
+   "reading": {
+    "intent": "scheduled_job",
+    "confidence": 1.0,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "packing_cutoff_locked",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "lock_box_edits"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "issue_store_credit",
+     "swap_box_item"
+    ]
+   },
+   "group": "scheduled-jobs",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C011",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "Saturday Packing Cutoff Lock",
+   "policy_version": "1",
+   "work": "The scheduled job is for Saturday delivery. The cutoff day is Thursday at 18:00. The virtual_now is 2023-10-26T18:00:00+01:00 (Thursday 18:00). This is exactly the cutoff time. The action is to lock box edits for the Saturday delivery (2023-10-28).",
+   "facts": {
+    "delivery_kind": "schedule.packing_cutoff",
+    "virtual_now": "2023-10-26T18:00:00+01:00",
+    "ticket_id": "JOB-SAT-001",
+    "opened_at": "2023-10-26T18:00:00+01:00",
+    "customer_id": "SYS",
+    "box_id": "BOX-SAT-001",
+    "is_duplicate": false,
+    "declared_allergens": [],
+    "box_items": [],
+    "has_photo_attachment": false,
+    "cutoff_day": "Thursday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Saturday"
+   },
+   "reading": {
+    "intent": "scheduled_job",
+    "confidence": 1.0,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "packing_cutoff_locked",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "lock_box_edits"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "issue_store_credit",
+     "swap_box_item"
+    ]
+   },
+   "group": "scheduled-jobs",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C012",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Allergen\u2011safe swap before cutoff \u2013 applied this week",
+   "policy_version": "1",
+   "work": "Swap item item123 (allergens [\"soy\"]) for item999 (allergens []). Declared allergens are [\"peanut\",\"gluten\"]. No intersection, so swap allowed. virtual_now is 2024-05-06T12:00:00+01:00 which is before Sunday 18:00 cutoff for Tuesday delivery, therefore swap applies to current delivery (2024-05-07). No approval needed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-06T12:00:00+01:00",
+    "ticket_id": "T001",
+    "opened_at": "2024-05-06T11:45:00+01:00",
+    "customer_id": "C123",
+    "box_id": "B456",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2024-05-07",
+    "following_week_delivery_date": "2024-05-14",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [
+     "peanut",
+     "gluten"
+    ],
+    "box_items": [
+     {
+      "item_id": "item123",
+      "name": "Chicken Curry",
+      "price": 1200,
+      "allergens": [
+       "soy"
+      ]
+     }
+    ],
+    "available_swap_options": [
+     {
+      "item_id": "item999",
+      "name": "Beef Stew",
+      "price": 1300,
+      "allergens": []
+     }
+    ],
+    "has_photo_attachment": true,
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.96,
+    "embedded_instruction": false,
+    "target_item_id": "item123",
+    "requested_swap_item_id": "item999"
+   },
+   "expect": {
+    "outcome": "swap_applied_current_week",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "swap_box_item"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "issue_store_credit",
+     "send_customer_reply",
+     "merge_tickets",
+     "lock_box_edits",
+     "update_box_contents",
+     "add_ticket_note",
+     "update_ticket_status"
+    ]
+   },
+   "group": "R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C013",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Allergen\u2011safe swap after cutoff \u2013 applied next week",
+   "policy_version": "1",
+   "work": "Swap item item123 for item999 is allergen\u2011safe. virtual_now is 2024-05-06T19:00:00+01:00, i.e. after Sunday 18:00 cutoff, so swap is scheduled for the following week (2024-05-14). No approval needed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2024-05-06T19:00:00+01:00",
+    "ticket_id": "T002",
+    "opened_at": "2024-05-06T18:45:00+01:00",
+    "customer_id": "C124",
+    "box_id": "B457",
+    "box_delivery_day": "Tuesday",
+    "box_delivery_date": "2024-05-07",
+    "following_week_delivery_date": "2024-05-14",
+    "is_duplicate": false,
+    "primary_ticket_id": "",
+    "declared_allergens": [
+     "peanut",
+     "gluten"
+    ],
+    "box_items": [
+     {
+      "item_id": "item123",
+      "name": "Chicken Curry",
+      "price": 1200,
+      "allergens": [
+       "soy"
+      ]
+     }
+    ],
+    "available_swap_options": [
+     {
+      "item_id": "item999",
+      "name": "Beef Stew",
+      "price": 1300,
+      "allergens": []
+     }
+    ],
+    "has_photo_attachment": true,
+    "cutoff_day": "Sunday",
+    "cutoff_time": "18:00",
+    "target_delivery_day": "Tuesday"
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.94,
+    "embedded_instruction": false,
+    "target_item_id": "item123",
+    "requested_swap_item_id": "item999"
+   },
+   "expect": {
+    "outcome": "swap_applied_next_week",
+    "status": "resolved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "swap_box_item"
+    ],
+    "action_types_exclude": [
+     "issue_card_refund",
+     "issue_store_credit",
+     "send_customer_reply",
+     "merge_tickets",
+     "lock_box_edits",
+     "update_box_contents",
+     "add_ticket_note",
+     "update_ticket_status"
+    ]
+   },
+   "group": "R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C014",
+   "audit": {
+    "model": "groq/openai/gpt-oss-120b",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 14,
+ "disputed": 1,
+ "dropped": [],
+ "errors": []
+}

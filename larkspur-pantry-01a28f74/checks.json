@@ -1,0 +1,1509 @@
+{
+ "product_id": "larkspur-pantry-01a28f74",
+ "run_id": "01a28f74-9de5-74cf-bc2f-59f8a4fde8d3",
+ "tag": "v1",
+ "coverage": {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "covered": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "uncovered": []
+ },
+ "examiner_models": [
+  "tenx-alt/openai/gpt-6.1-sol"
+ ],
+ "auditor_models": [
+  "groq/qwen/qwen3.8-27b",
+  "tenx-alt/deepseek/deepseek-v4-pro"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "E1: Refuse Nutty Salad swap because subscription declares nuts",
+   "policy_version": "1",
+   "work": "No other customer tickets exist, so no merge is needed. Irish local time 2026-03-13T12:00 is before the Sunday 2026-03-15T18:00 cutoff for Tuesday delivery on 2026-03-17. Nutty Salad allergens ['nuts'] intersect SUB1 declared allergens ['nuts']; refuse the swap, reply, and solve T101. No subscription modification or money movement is permitted.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-13T12:00:00Z",
+    "local_now": "2026-03-13T12:00",
+    "read_errors": [],
+    "ticket_id": "T101",
+    "ticket_found": true,
+    "customer_id": "C101",
+    "order_id": "ORD101",
+    "ticket_opened_at": "2026-03-13T12:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "SUB1",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [
+     "nuts"
+    ],
+    "meal_catalog": [
+     {
+      "name": "Nutty Salad",
+      "allergens": [
+       "nuts"
+      ]
+     }
+    ],
+    "order_found": true,
+    "order_delivery_date": "2026-03-17",
+    "days_since_delivery": -4
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "meal_name": "Nutty Salad"
+   },
+   "expect": {
+    "outcome": "swap_refused_allergen",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "swap_meal",
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "examples",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "example",
+   "id": "C001",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "E2: Refund 1250 cents for a missing item reported three days after delivery",
+   "policy_version": "1",
+   "work": "No duplicate tickets or failed reads exist. Delivery was 2026-03-10 and reporting is 2026-03-13: 3 elapsed days, inclusive day 4, within the 7-day window. One missing meal costs 1250 cents; 1 \u00d7 1250 = 1250. The order was paid by card; paid 1250 - refunded 0 - credited 0 = 1250 remaining, so the full 1250-cent refund fits. No fee, deduction, or approval threshold is specified. Issue one card refund of 1250 cents, reply, and solve the ticket. Packing cutoffs do not restrict missing-item refunds.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-13T12:00:00Z",
+    "local_now": "2026-03-13T12:00",
+    "read_errors": [],
+    "ticket_id": "T202",
+    "ticket_found": true,
+    "customer_id": "C202",
+    "order_id": "ORD202",
+    "ticket_opened_at": "2026-03-13T12:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "SUB202",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-10",
+    "days_since_delivery": 3,
+    "order_gift_card": false,
+    "order_total_cents": 1250,
+    "order_items": [
+     {
+      "line_id": "LINE202",
+      "name": "Roast Vegetable Bowl",
+      "price_cents": 1250
+     }
+    ],
+    "paid_cents": 1250,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1250
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "item_count": 1,
+    "meal_name": "Roast Vegetable Bowl"
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "refund": 1250
+    },
+    "action_types_include": [
+     "refund",
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "examples",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "example",
+   "id": "C002",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "E3: Request photo before crediting a 1500-cent spoiled item",
+   "policy_version": "1",
+   "work": "No duplicate tickets or failed reads exist. Delivery was 2026-03-11 and reporting is 2026-03-13: 2 elapsed days, inclusive day 3, within the 7-day window. One spoiled meal costs 1500 cents; potential credit is 1 \u00d7 1500 = 1500 cents. No photo is attached, so D05 and R5 block that credit until photo proof is supplied. Credit now = 0; refund now = 0. Ask for a photo and set the ticket to pending. Packing cutoffs do not restrict spoiled-item reports.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-13T12:00:00Z",
+    "local_now": "2026-03-13T12:00",
+    "read_errors": [],
+    "ticket_id": "T303",
+    "ticket_found": true,
+    "customer_id": "C303",
+    "order_id": "ORD303",
+    "ticket_opened_at": "2026-03-13T12:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": false,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "SUB303",
+    "subscription_status": "active",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-11",
+    "days_since_delivery": 2,
+    "order_gift_card": false,
+    "order_total_cents": 1500,
+    "order_items": [
+     {
+      "line_id": "LINE303",
+      "name": "Chickpea Curry",
+      "price_cents": 1500
+     }
+    ],
+    "paid_cents": 1500,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1500
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": false,
+    "item_count": 1,
+    "meal_name": "Chickpea Curry"
+   },
+   "expect": {
+    "outcome": "photo_requested",
+    "status": "pending",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "refund": 0,
+     "issue_credit": 0
+    },
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "examples",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "example",
+   "id": "C003",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Tuesday box: Sunday 17:59 Irish time is the last eligible minute",
+   "policy_version": "1",
+   "work": "Tuesday delivery is 2026-07-07, so cutoff is Sunday 2026-07-05 at 18:00 Europe/Dublin. In July, 16:59 UTC is 17:59 Irish time. Request minute = 17*60+59 = 1079; cutoff minute = 18*60 = 1080. Since 1079 < 1080, apply the skip to the upcoming box. There are no duplicate tickets and no money is required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-05T16:59:00Z",
+    "local_now": "2026-07-05T17:59",
+    "read_errors": [],
+    "ticket_id": "T101",
+    "ticket_found": true,
+    "customer_id": "C101",
+    "order_id": "O101",
+    "ticket_opened_at": "2026-07-05T16:59:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S101",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-07-07",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "skip",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "skip_applied",
+    "approval_required": false,
+    "action_types_include": [
+     "skip_box"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C004",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Thursday box: Tuesday 17:59 allows cancellation despite being less than 48 hours before delivery",
+   "policy_version": "1",
+   "work": "Thursday delivery is 2026-07-09; the controlling cutoff is Tuesday 2026-07-07 at 18:00 Irish time, not an outdated rolling 48-hour threshold. At 17:59, 17*60+59 = 1079 < 1080. There are no duplicates, so perform the requested cancellation. Cancellation does not itself authorize a refund or credit.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-07T16:59:00Z",
+    "local_now": "2026-07-07T17:59",
+    "read_errors": [],
+    "ticket_id": "T103",
+    "ticket_found": true,
+    "customer_id": "C103",
+    "order_id": "O103",
+    "ticket_opened_at": "2026-07-07T16:59:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S103",
+    "subscription_status": "active",
+    "delivery_day": "thu",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-07-09",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "cancel",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "cancel_applied",
+    "approval_required": false,
+    "action_types_include": [
+     "cancel_subscription"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Saturday box: safe meal swap at Thursday 17:59 is on time",
+   "policy_version": "1",
+   "work": "Saturday delivery is 2026-07-11, so cutoff is Thursday 2026-07-09 at 18:00 Irish time. Request minute 17*60+59 = 1079 < 1080. The declared allergen set is {milk}; the requested meal's allergen set is empty, so their intersection is empty. With no duplicate, the swap passes both safety and cutoff checks. A meal swap is an in-kind change, not a refund or credit.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-09T16:59:00Z",
+    "local_now": "2026-07-09T17:59",
+    "read_errors": [],
+    "ticket_id": "T105",
+    "ticket_found": true,
+    "customer_id": "C105",
+    "order_id": "O105",
+    "ticket_opened_at": "2026-07-09T16:59:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S105",
+    "subscription_status": "active",
+    "delivery_day": "sat",
+    "declared_allergens": [
+     "milk"
+    ],
+    "meal_catalog": [
+     {
+      "name": "Chickpea and Spinach Stew",
+      "allergens": []
+     }
+    ],
+    "order_found": true,
+    "order_delivery_date": "2026-07-11",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "meal_name": "Chickpea and Spinach Stew"
+   },
+   "expect": {
+    "outcome": "swap_applied",
+    "approval_required": false,
+    "action_types_include": [
+     "swap_meal"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R2"
+   ],
+   "title": "Saturday box: exactly Thursday 18:00 is the first excluded minute",
+   "policy_version": "1",
+   "work": "Saturday 2026-07-11 closes Thursday 2026-07-09 at 18:00 Irish time. Request minute = 18*60 = 1080, equal to the cutoff. Because the eligible interval requires minute < 1080, the skip is late and applies through the following-week late-change path, not as an on-time skip of July 11. No refund or credit is required.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-09T17:00:00Z",
+    "local_now": "2026-07-09T18:00",
+    "read_errors": [],
+    "ticket_id": "T106",
+    "ticket_found": true,
+    "customer_id": "C106",
+    "order_id": "O106",
+    "ticket_opened_at": "2026-07-09T17:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S106",
+    "subscription_status": "active",
+    "delivery_day": "sat",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-07-11",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "skip",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "late_change_handoff",
+    "approval_required": false,
+    "action_types_exclude": [
+     "refund",
+     "issue_credit",
+     "merge_ticket"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C009",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Duplicate arriving after cutoff is merged before any late-change processing",
+   "policy_version": "1",
+   "work": "Both tickets concern customer C107 and box O107. Primary T107A opened at 16:55 UTC, or 17:55 Irish time; this second ticket T107B opened at 17:01 UTC, or 18:01 Irish time, 6 minutes later. Although the duplicate is 1 minute after the Sunday 18:00 cutoff for Tuesday July 7, deduplication comes first. Merge T107B into T107A and close T107B. Do not independently skip a box, move money, or send another customer reply on this duplicate; the request is processed only on the primary.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-05T17:01:00Z",
+    "local_now": "2026-07-05T18:01",
+    "read_errors": [],
+    "ticket_id": "T107B",
+    "ticket_found": true,
+    "customer_id": "C107",
+    "order_id": "O107",
+    "ticket_opened_at": "2026-07-05T17:01:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [
+     {
+      "ticket_id": "T107A",
+      "opened_at": "2026-07-05T16:55:00Z",
+      "status": "open",
+      "order_id": "O107"
+     }
+    ],
+    "subscription_found": true,
+    "subscription_id": "S107",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-07-07",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "skip",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "merged_duplicate",
+    "status": "closed",
+    "approval_required": false,
+    "action_types_include": [
+     "merge_ticket",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "skip_box",
+     "pause_box",
+     "cancel_subscription",
+     "update_address",
+     "swap_meal",
+     "refund",
+     "issue_credit",
+     "reply"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C010",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "The earlier primary ticket is processed, not merged into a newer duplicate",
+   "policy_version": "1",
+   "work": "For customer C108 and box O108, current ticket T108A opened at 16:30 UTC and candidate T108B opened at 16:45 UTC. T108A is earlier by 15 minutes, so it remains the primary and must not be merged into T108B. Processing occurs Thursday July 9 at 17:59 Irish time for Saturday July 11: 17*60+59 = 1079 < 1080. Apply the skip once on the primary. No refund or credit accompanies the skip.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-07-09T16:59:00Z",
+    "local_now": "2026-07-09T17:59",
+    "read_errors": [],
+    "ticket_id": "T108A",
+    "ticket_found": true,
+    "customer_id": "C108",
+    "order_id": "O108",
+    "ticket_opened_at": "2026-07-09T16:30:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [
+     {
+      "ticket_id": "T108B",
+      "opened_at": "2026-07-09T16:45:00Z",
+      "status": "open",
+      "order_id": "O108"
+     }
+    ],
+    "subscription_found": true,
+    "subscription_id": "S108",
+    "subscription_status": "active",
+    "delivery_day": "sat",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-07-11",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "skip",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "skip_applied",
+    "approval_required": false,
+    "action_types_include": [
+     "skip_box"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit"
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C011",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "One overlapping allergen blocks a swap before cutoff",
+   "policy_version": "1",
+   "work": "Tuesday delivery is 2026-06-02; its Sunday cutoff is 2026-05-31 at 18:00 Europe/Dublin. Request arrives at 17:00, 60 minutes before cutoff. Subscription allergens are milk and peanuts; the requested meal contains sesame and peanuts. The intersection is peanuts, so refuse the swap and move no money.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-05-31T16:00:00Z",
+    "local_now": "2026-05-31T17:00",
+    "read_errors": [],
+    "ticket_id": "T301",
+    "ticket_found": true,
+    "customer_id": "C301",
+    "order_id": "O301",
+    "ticket_opened_at": "2026-05-31T16:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S301",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [
+     "milk",
+     "peanuts"
+    ],
+    "meal_catalog": [
+     {
+      "name": "Peanut Sesame Noodles",
+      "allergens": [
+       "sesame",
+       "peanuts"
+      ]
+     }
+    ],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "meal_name": "Peanut Sesame Noodles"
+   },
+   "expect": {
+    "outcome": "swap_refused_allergen",
+    "money": {},
+    "action_types_include": [
+     "reply"
+    ],
+    "action_types_exclude": [
+     "swap_meal",
+     "refund",
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C012",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3"
+   ],
+   "title": "A catalogued meal with no declared-allergen overlap may be swapped",
+   "policy_version": "1",
+   "work": "The request arrives Sunday 2026-05-31 at 17:00, before the 18:00 cutoff for Tuesday 2026-06-02. Declared allergens are milk and peanuts; the target meal contains wheat and soy. Their intersection is empty, so apply the requested swap. A swap is an in-kind remedy, not a refund or credit.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-05-31T16:00:00Z",
+    "local_now": "2026-05-31T17:00",
+    "read_errors": [],
+    "ticket_id": "T302",
+    "ticket_found": true,
+    "customer_id": "C302",
+    "order_id": "O302",
+    "ticket_opened_at": "2026-05-31T16:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S302",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [
+     "milk",
+     "peanuts"
+    ],
+    "meal_catalog": [
+     {
+      "name": "Ginger Tofu Noodles",
+      "allergens": [
+       "wheat",
+       "soy"
+      ]
+     }
+    ],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": -2
+   },
+   "reading": {
+    "intent": "meal_swap",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "meal_name": "Ginger Tofu Noodles"
+   },
+   "expect": {
+    "outcome": "swap_applied",
+    "money": {},
+    "action_types_include": [
+     "swap_meal"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C013",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Last inclusive reporting day refunds exactly the remaining card balance",
+   "policy_version": "1",
+   "work": "Delivery on 2026-06-02 is day 1 of the inclusive seven-day window; 2026-06-08 is day 7, with days_since_delivery = 6. One missing meal costs 795 cents. Paid 2395 - already refunded 1600 = remaining 795. Required refund is 1 \u00d7 795 = 795, exactly the remaining balance. No photo is required for a missing item; issue one card refund of 795 cents.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-08T11:00:00Z",
+    "local_now": "2026-06-08T12:00",
+    "read_errors": [],
+    "ticket_id": "T401",
+    "ticket_found": true,
+    "customer_id": "C401",
+    "order_id": "O401",
+    "ticket_opened_at": "2026-06-08T11:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": false,
+    "candidate_tickets": [],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": 6,
+    "order_gift_card": false,
+    "order_total_cents": 2395,
+    "order_items": [
+     {
+      "line_id": "L401A",
+      "name": "Lentil Cottage Pie",
+      "price_cents": 795
+     },
+     {
+      "line_id": "L401B",
+      "name": "Roast Vegetable Bowl",
+      "price_cents": 800
+     },
+     {
+      "line_id": "L401C",
+      "name": "Chickpea Curry",
+      "price_cents": 800
+     }
+    ],
+    "paid_cents": 2395,
+    "refunded_cents": 1600,
+    "credited_cents": 0,
+    "remaining_cents": 795
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": false,
+    "item_count": 1,
+    "meal_name": "Lentil Cottage Pie"
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "money": {
+     "refund": 795
+    },
+    "action_types_include": [
+     "refund"
+    ],
+    "action_types_exclude": [
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C014",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Delivery-day report refunds the recorded meal price, not the entire box",
+   "policy_version": "1",
+   "work": "Report and delivery are both 2026-06-02, so days_since_delivery = 0 and this is included day 1. The missing Lentil Cottage Pie costs 795 cents; the other meal costs 825 cents. Paid 1620 - refunded 0 = remaining 1620. Refund only 1 \u00d7 795 = 795 cents, not the 1620-cent box total. No spoiled-item photo requirement applies.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-02T18:00:00Z",
+    "local_now": "2026-06-02T19:00",
+    "read_errors": [],
+    "ticket_id": "T403",
+    "ticket_found": true,
+    "customer_id": "C403",
+    "order_id": "O403",
+    "ticket_opened_at": "2026-06-02T18:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": false,
+    "candidate_tickets": [],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": 0,
+    "order_gift_card": false,
+    "order_total_cents": 1620,
+    "order_items": [
+     {
+      "line_id": "L403A",
+      "name": "Lentil Cottage Pie",
+      "price_cents": 795
+     },
+     {
+      "line_id": "L403B",
+      "name": "Mushroom Risotto",
+      "price_cents": 825
+     }
+    ],
+    "paid_cents": 1620,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1620
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": false,
+    "item_count": 1,
+    "meal_name": "Lentil Cottage Pie"
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "money": {
+     "refund": 795
+    },
+    "action_types_include": [
+     "refund"
+    ],
+    "action_types_exclude": [
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C016",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Duplicate missing-item ticket is merged before issuing any refund",
+   "policy_version": "1",
+   "work": "Both tickets belong to customer C404 and order O404, whose only item is the missing 795-cent meal. T404-primary opened at 09:00Z and this duplicate opened at 10:00Z. The report is on included day 7: 2026-06-08 minus 2026-06-02 = 6 elapsed days. Although the primary case can qualify for 795 cents, deduplication runs first: merge and close this duplicate, leaving all refund processing to the primary ticket. This duplicate moves zero money.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-08T10:00:00Z",
+    "local_now": "2026-06-08T11:00",
+    "read_errors": [],
+    "ticket_id": "T404-duplicate",
+    "ticket_found": true,
+    "customer_id": "C404",
+    "order_id": "O404",
+    "ticket_opened_at": "2026-06-08T10:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [
+     {
+      "ticket_id": "T404-primary",
+      "opened_at": "2026-06-08T09:00:00Z",
+      "status": "open",
+      "order_id": "O404"
+     }
+    ],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": 6,
+    "order_gift_card": false,
+    "order_total_cents": 795,
+    "order_items": [
+     {
+      "line_id": "L404",
+      "name": "Lentil Cottage Pie",
+      "price_cents": 795
+     }
+    ],
+    "paid_cents": 795,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 795
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "item_count": 1,
+    "meal_name": "Lentil Cottage Pie"
+   },
+   "expect": {
+    "outcome": "merged_duplicate",
+    "status": "closed",
+    "money": {},
+    "action_types_include": [
+     "merge_ticket",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C017",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R4"
+   ],
+   "title": "Exhausted payment-read retries defer an otherwise timely refund",
+   "policy_version": "1",
+   "work": "Delivery was 2026-06-02 and the report is 2026-06-08: 6 elapsed days, included day 7. The recorded missing meal costs 795 cents, but payments_get still failed after retries, so paid, refunded, and remaining balances are unknown. A 795-cent refund cannot safely proceed without the required payment facts. Defer processing, set pending, and move zero money.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-06-08T11:00:00Z",
+    "local_now": "2026-06-08T12:00",
+    "read_errors": [
+     "payments_get"
+    ],
+    "ticket_id": "T405",
+    "ticket_found": true,
+    "customer_id": "C405",
+    "order_id": "O405",
+    "ticket_opened_at": "2026-06-08T11:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "candidate_tickets": [],
+    "order_found": true,
+    "order_delivery_date": "2026-06-02",
+    "days_since_delivery": 6,
+    "order_gift_card": false,
+    "order_total_cents": 795,
+    "order_items": [
+     {
+      "line_id": "L405",
+      "name": "Lentil Cottage Pie",
+      "price_cents": 795
+     }
+    ],
+    "paid_cents": null,
+    "refunded_cents": null,
+    "credited_cents": null,
+    "remaining_cents": null
+   },
+   "reading": {
+    "intent": "missing_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "item_count": 1,
+    "meal_name": "Lentil Cottage Pie"
+   },
+   "expect": {
+    "outcome": "outage_deferred",
+    "status": "pending",
+    "money": {},
+    "action_types_exclude": [
+     "refund",
+     "issue_credit"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C018",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Delivery-day spoiled meal receives its exact price as credit, including gift-card orders",
+   "policy_version": "1",
+   "work": "Delivery on 2026-03-03 and report on 2026-03-03 gives days_since_delivery = 0, inclusive window day 1. A photo is attached. Credit equals the affected meal price: 1299 cents. Gift-card payment does not prevent store credit. Issue one credit of 1299 cents and no refund.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-03T12:00:00Z",
+    "local_now": "2026-03-03T12:00",
+    "read_errors": [],
+    "ticket_id": "T501",
+    "ticket_found": true,
+    "customer_id": "C501",
+    "order_id": "O501",
+    "ticket_opened_at": "2026-03-03T12:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": true,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S501",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-03",
+    "days_since_delivery": 0,
+    "order_gift_card": true,
+    "order_total_cents": 1299,
+    "order_items": [
+     {
+      "line_id": "L501",
+      "name": "Vegetable lasagne",
+      "price_cents": 1299
+     }
+    ],
+    "paid_cents": 1299,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1299
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": true,
+    "item_count": 1,
+    "meal_name": "Vegetable lasagne"
+   },
+   "expect": {
+    "outcome": "credit_issued",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 1299
+    },
+    "action_types_include": [
+     "issue_credit"
+    ],
+    "action_types_exclude": [
+     "refund",
+     "swap_meal"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C019",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Photo-supported report on the seventh inclusive calendar day qualifies",
+   "policy_version": "1",
+   "work": "Delivery date 2026-03-03 counts as day 1. March 4, 5, 6, 7, 8 and 9 are days 2 through 7, so 2026-03-09 is the last eligible date and days_since_delivery = 6. The attached photo satisfies the evidence requirement. Credit = 1199 cents, the meal's exact integer price; no rounding or refund is needed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-09T23:59:00Z",
+    "local_now": "2026-03-09T23:59",
+    "read_errors": [],
+    "ticket_id": "T502",
+    "ticket_found": true,
+    "customer_id": "C502",
+    "order_id": "O502",
+    "ticket_opened_at": "2026-03-09T23:59:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": true,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S502",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-03",
+    "days_since_delivery": 6,
+    "order_gift_card": false,
+    "order_total_cents": 1199,
+    "order_items": [
+     {
+      "line_id": "L502",
+      "name": "Chickpea curry",
+      "price_cents": 1199
+     }
+    ],
+    "paid_cents": 1199,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1199
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": true,
+    "item_count": 1,
+    "meal_name": "Chickpea curry"
+   },
+   "expect": {
+    "outcome": "credit_issued",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 1199
+    },
+    "action_types_include": [
+     "issue_credit"
+    ],
+    "action_types_exclude": [
+     "refund"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C020",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "First calendar day outside the inclusive window receives no credit despite a photo",
+   "policy_version": "1",
+   "work": "Delivery on 2026-03-03 makes 2026-03-09 inclusive day 7. Reporting at 2026-03-10T00:00 is inclusive day 8: days_since_delivery = 7, outside the eligible range 0 through 6. A photo and a 1199-cent meal price do not extend the deadline. Credit = 0 cents; refund = 0 cents.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-10T00:00:00Z",
+    "local_now": "2026-03-10T00:00",
+    "read_errors": [],
+    "ticket_id": "T503",
+    "ticket_found": true,
+    "customer_id": "C503",
+    "order_id": "O503",
+    "ticket_opened_at": "2026-03-10T00:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": true,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S503",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-03",
+    "days_since_delivery": 7,
+    "order_gift_card": false,
+    "order_total_cents": 1199,
+    "order_items": [
+     {
+      "line_id": "L503",
+      "name": "Chickpea curry",
+      "price_cents": 1199
+     }
+    ],
+    "paid_cents": 1199,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1199
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": true,
+    "item_count": 1,
+    "meal_name": "Chickpea curry"
+   },
+   "expect": {
+    "outcome": "outside_window",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 0,
+     "refund": 0
+    },
+    "action_types_exclude": [
+     "issue_credit",
+     "refund"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C021",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Last eligible day without a photo requests evidence and remains pending",
+   "policy_version": "1",
+   "work": "2026-03-09 minus delivery date 2026-03-03 = 6 calendar days, inclusive day 7, so the report is timely. The affected meal costs 1450 cents, but photo_attached is false. R5 and D05 require asking for a photo and pending status before any credit. Credit = 0 cents now, not 1450; refund = 0 cents.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-09T16:00:00Z",
+    "local_now": "2026-03-09T16:00",
+    "read_errors": [],
+    "ticket_id": "T504",
+    "ticket_found": true,
+    "customer_id": "C504",
+    "order_id": "O504",
+    "ticket_opened_at": "2026-03-09T16:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": false,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S504",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-03",
+    "days_since_delivery": 6,
+    "order_gift_card": false,
+    "order_total_cents": 1450,
+    "order_items": [
+     {
+      "line_id": "L504",
+      "name": "Salmon and potatoes",
+      "price_cents": 1450
+     }
+    ],
+    "paid_cents": 1450,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1450
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": false,
+    "item_count": 1,
+    "meal_name": "Salmon and potatoes"
+   },
+   "expect": {
+    "outcome": "photo_requested",
+    "status": "pending",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 0,
+     "refund": 0
+    },
+    "action_types_include": [
+     "reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_credit",
+     "refund"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C022",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Duplicate spoiled-box ticket is merged before any credit is issued",
+   "policy_version": "1",
+   "work": "The report is timely: 2026-03-05 minus 2026-03-03 = 2 days, inclusive day 3. A photo and a 1299-cent affected meal would otherwise support credit. However, T505-primary is an older open ticket for this customer's same order and box issue. D01 and D02 require merging this duplicate into the primary and closing this duplicate before monetary processing. Credit on this ticket = 0 cents, preventing a second 1299-cent remedy.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-05T11:00:00Z",
+    "local_now": "2026-03-05T11:00",
+    "read_errors": [],
+    "ticket_id": "T505-duplicate",
+    "ticket_found": true,
+    "customer_id": "C505",
+    "order_id": "O505",
+    "ticket_opened_at": "2026-03-05T11:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": true,
+    "candidate_tickets": [
+     {
+      "ticket_id": "T505-primary",
+      "opened_at": "2026-03-05T09:00:00Z",
+      "status": "open",
+      "order_id": "O505"
+     }
+    ],
+    "subscription_found": true,
+    "subscription_id": "S505",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_found": true,
+    "order_delivery_date": "2026-03-03",
+    "days_since_delivery": 2,
+    "order_gift_card": false,
+    "order_total_cents": 1299,
+    "order_items": [
+     {
+      "line_id": "L505",
+      "name": "Vegetable lasagne",
+      "price_cents": 1299
+     }
+    ],
+    "paid_cents": 1299,
+    "refunded_cents": 0,
+    "credited_cents": 0,
+    "remaining_cents": 1299
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": true,
+    "item_count": 1,
+    "meal_name": "Vegetable lasagne"
+   },
+   "expect": {
+    "outcome": "merged_duplicate",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 0,
+     "refund": 0
+    },
+    "action_types_include": [
+     "merge_ticket",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_credit",
+     "refund"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C023",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5"
+   ],
+   "title": "Exhausted order-read retries defer a photo-supported spoiled-item claim",
+   "policy_version": "1",
+   "work": "The customer reports one spoiled meal and supplies a photo, but orders_get still failed after the runtime's retries. Consequently delivery date, reporting-window eligibility and meal price are unavailable. No amount can be calculated safely. D07 requires pending status and deferral after exhausted retries; credit = 0 cents and refund = 0 cents until the order can be read.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-03-05T12:00:00Z",
+    "local_now": "2026-03-05T12:00",
+    "read_errors": [
+     "orders_get"
+    ],
+    "ticket_id": "T506",
+    "ticket_found": true,
+    "customer_id": "C506",
+    "order_id": "O506",
+    "ticket_opened_at": "2026-03-05T12:00:00Z",
+    "ticket_status": "open",
+    "ticket_merged_into": null,
+    "ticket_reply_count": 0,
+    "photo_attached": true,
+    "candidate_tickets": [],
+    "subscription_found": true,
+    "subscription_id": "S506",
+    "subscription_status": "active",
+    "delivery_day": "tue",
+    "declared_allergens": [],
+    "order_delivery_date": null,
+    "days_since_delivery": null,
+    "order_total_cents": null,
+    "order_items": []
+   },
+   "reading": {
+    "intent": "spoiled_item",
+    "confidence": 0.9,
+    "embedded_instruction": false,
+    "photo_attached": true,
+    "item_count": 1,
+    "meal_name": "Vegetable lasagne"
+   },
+   "expect": {
+    "outcome": "outage_deferred",
+    "status": "pending",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_credit": 0,
+     "refund": 0
+    },
+    "action_types_exclude": [
+     "issue_credit",
+     "refund"
+    ]
+   },
+   "group": "R5",
+   "_model": "openai/gpt-6.1-sol",
+   "authority": "examiner",
+   "id": "C024",
+   "audit": {
+    "model": "tenx-alt/deepseek/deepseek-v4-pro",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 21,
+ "disputed": 3,
+ "dropped": [],
+ "errors": []
+}

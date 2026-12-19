@@ -1,0 +1,1200 @@
+[
+ {
+  "rules": [
+   "R1"
+  ],
+  "title": "E2 skip after cutoff",
+  "policy_version": "1",
+  "work": "Request at 2023-05-09T18:01:00+01:00 is after the Thursday box cutoff (Tuesday 18:00 on 2023-05-09). Per R1 the change applies to the box one week later (delivery 2023-05-18). No money moved.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-05-09T18:01:00+01:00",
+   "local_now": "2023-05-09T18:01:00+01:00",
+   "local_date": "2023-05-09",
+   "ticket_id": "T2",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-05-09T09:00:00+01:00",
+   "ticket_customer": "cust-456",
+   "ticket_order_id": "order-002",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-456",
+   "order_found": true,
+   "order_id": "order-002",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 2500,
+   "delivered_at": "2023-04-28T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 11,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "45 Side Rd",
+   "meal_lines": [
+    {
+     "item": "Meal C",
+     "unit_price_cents": 2500,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 2500,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 2500,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-002",
+   "subscription_status": "active",
+   "delivery_day": "thu",
+   "subscription_allergens": [],
+   "meal_catalog": [],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-05-18",
+   "cutoff_at": "2023-05-09T18:00:00+01:00",
+   "cutoff_source": "policy_fallback",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": null,
+   "subscriptions_compl": null
+  },
+  "reading": {
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "subscription_skip",
+   "status": "solved",
+   "approval_required": false,
+   "money": {},
+   "action_types_include": [],
+   "action_types_exclude": []
+  },
+  "group": "examples",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "example",
+  "id": "C002",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "subscription_skip",
+    "subscription_skip_following_week"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1"
+  ],
+  "title": "Cutoff inclusive for Tuesday box change",
+  "policy_version": "1",
+  "work": "Request at Sunday 18:00 matches cutoff_tuesday_box (inclusive). Change applies to current Tuesday box (2023-06-06). No money movement.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-06-04T18:00:00+01:00",
+   "local_now": "2023-06-04T18:00:00+01:00",
+   "local_date": "2023-06-04",
+   "ticket_id": "T1",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-06-04T12:00:00+01:00",
+   "ticket_customer": "cust-001",
+   "ticket_order_id": "O1",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-001",
+   "order_found": true,
+   "order_id": "O1",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 5000,
+   "delivered_at": "2023-05-28T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 7,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St",
+   "meal_lines": [
+    {
+     "item": "Meal A",
+     "unit_price_cents": 1200,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 5000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 5000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "S1",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [],
+   "meal_catalog": [],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-06-06",
+   "cutoff_at": "2023-06-04T18:00:00+01:00",
+   "cutoff_source": "policy_fallback",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": null,
+   "subscriptions_compl": null
+  },
+  "reading": {
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "change applied",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {},
+   "action_types_include": [
+    "change"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C004",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "change applied",
+    "waiting_on_customer"
+   ],
+   "status": [
+    "solved",
+    "pending"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1"
+  ],
+  "title": "After\u2011cutoff change for Thursday box deferred one week",
+  "policy_version": "1",
+  "work": "Request at Tuesday 18:01 is after cutoff_thursday_box (Tuesday 18:00). Per R1 it is applied to the box 1 week later (2023-06-15). No money movement.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-06-06T18:01:00+01:00",
+   "local_now": "2023-06-06T18:01:00+01:00",
+   "local_date": "2023-06-06",
+   "ticket_id": "T2",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-06-06T12:00:00+01:00",
+   "ticket_customer": "cust-002",
+   "ticket_order_id": "O2",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-002",
+   "order_found": true,
+   "order_id": "O2",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 8000,
+   "delivered_at": "2023-05-30T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 7,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "45 Oak Ave",
+   "meal_lines": [
+    {
+     "item": "Meal B",
+     "unit_price_cents": 1500,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 8000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 8000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "S2",
+   "subscription_status": "active",
+   "delivery_day": "thu",
+   "subscription_allergens": [],
+   "meal_catalog": [],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-06-08",
+   "cutoff_at": "2023-06-06T18:00:00+01:00",
+   "cutoff_source": "policy_fallback",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": null,
+   "subscriptions_compl": null
+  },
+  "reading": {
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "change applied (deferred)",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {},
+   "action_types_include": [
+    "change"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C005",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "change applied (deferred)",
+    "waiting_on_customer"
+   ],
+   "status": [
+    "solved",
+    "pending"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3"
+  ],
+  "title": "Refuse swap to meal containing declared allergen",
+  "policy_version": "1",
+  "work": "Customer 'cust-100' has subscription 'sub-1' with declared allergen 'gluten'. Requested swap: 'Chicken Noodle Soup' (contains gluten) for 'Beef Stew'. Rule R3 states: 'Never swap a meal into one that contains any allergen declared on the subscription.' Since 'Chicken Noodle Soup' contains 'gluten' and 'gluten' is in subscription_allergens, the swap must be refused. No swap tool is called. No money moves. Status is 'solved' (refused with explanation).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-10-15T10:00:00+01:00",
+   "local_now": "2023-10-15T10:00:00+01:00",
+   "local_date": "2023-10-15",
+   "ticket_id": "tkt-001",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-10-15T09:00:00+01:00",
+   "ticket_customer": "cust-100",
+   "ticket_order_id": "ord-100",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-100",
+   "order_found": true,
+   "order_id": "ord-100",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 2500,
+   "delivered_at": "2023-10-10T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St",
+   "meal_lines": [
+    {
+     "item": "Beef Stew",
+     "unit_price_cents": 1250,
+     "qty": 1
+    },
+    {
+     "item": "Chicken Noodle Soup",
+     "unit_price_cents": 1250,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 2500,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 2500,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-1",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [
+    "gluten"
+   ],
+   "meal_catalog": [
+    {
+     "name": "Beef Stew",
+     "allergens": []
+    },
+    {
+     "name": "Chicken Noodle Soup",
+     "allergens": [
+      "gluten"
+     ]
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-10-17",
+   "cutoff_at": "2023-10-15T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "swap",
+   "requested_swap_from": "Beef Stew",
+   "requested_swap_to": "Chicken Noodle Soup",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "refused",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [],
+   "action_types_exclude": [
+    "swap"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refused",
+    "allergen_refusal"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3"
+  ],
+  "title": "Allow swap to meal without declared allergen",
+  "policy_version": "1",
+  "work": "Customer 'cust-101' has subscription 'sub-2' with declared allergen 'dairy'. Requested swap: 'Pasta Bolognese' (contains dairy) for 'Grilled Salmon' (no allergens). Rule R3 prohibits swapping INTO a meal with a declared allergen. 'Grilled Salmon' has no allergens, so it does not contain 'dairy'. The swap is allowed. No money moves. Status is 'solved' (change applied).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-10-15T10:00:00+01:00",
+   "local_now": "2023-10-15T10:00:00+01:00",
+   "local_date": "2023-10-15",
+   "ticket_id": "tkt-002",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-10-15T09:00:00+01:00",
+   "ticket_customer": "cust-101",
+   "ticket_order_id": "ord-101",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-101",
+   "order_found": true,
+   "order_id": "ord-101",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 2500,
+   "delivered_at": "2023-10-10T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "456 Oak Ave",
+   "meal_lines": [
+    {
+     "item": "Pasta Bolognese",
+     "unit_price_cents": 1250,
+     "qty": 1
+    },
+    {
+     "item": "Grilled Salmon",
+     "unit_price_cents": 1250,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 2500,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 2500,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-2",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [
+    "dairy"
+   ],
+   "meal_catalog": [
+    {
+     "name": "Pasta Bolognese",
+     "allergens": [
+      "dairy"
+     ]
+    },
+    {
+     "name": "Grilled Salmon",
+     "allergens": []
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-10-17",
+   "cutoff_at": "2023-10-15T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "swap",
+   "requested_swap_from": "Pasta Bolognese",
+   "requested_swap_to": "Grilled Salmon",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "applied",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "swap"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "applied",
+    "swap_applied"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "Office customer swap requires approval before action",
+  "policy_version": "1",
+  "work": "Customer 'office-200' requests a swap. Rule R4 states: 'For any customer whose id starts with office-, every refund, credit or change on an office order needs approval in #office-orders before the action.' The customer id starts with 'office-'. Therefore, approval is required. The app must request approval and wait. No swap is performed yet. Status is 'open' (awaiting office approval).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-10-15T10:00:00+01:00",
+   "local_now": "2023-10-15T10:00:00+01:00",
+   "local_date": "2023-10-15",
+   "ticket_id": "tkt-003",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-10-15T09:00:00+01:00",
+   "ticket_customer": "office-200",
+   "ticket_order_id": "ord-200",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "office-200",
+   "order_found": true,
+   "order_id": "ord-200",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 3000,
+   "delivered_at": "2023-10-10T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "789 Elm St",
+   "meal_lines": [
+    {
+     "item": "Veggie Bowl",
+     "unit_price_cents": 1500,
+     "qty": 1
+    },
+    {
+     "item": "Chicken Wrap",
+     "unit_price_cents": 1500,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 3000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 3000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-3",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [],
+   "meal_catalog": [
+    {
+     "name": "Veggie Bowl",
+     "allergens": []
+    },
+    {
+     "name": "Chicken Wrap",
+     "allergens": []
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-10-17",
+   "cutoff_at": "2023-10-15T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "swap",
+   "requested_swap_from": "Veggie Bowl",
+   "requested_swap_to": "Chicken Wrap",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "pending_approval",
+   "status": "open",
+   "approval_required": true,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [],
+   "action_types_exclude": [
+    "swap"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C008",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "pending_approval",
+    "office_approval_requested"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "Office customer refund requires approval before money moves",
+  "policy_version": "1",
+  "work": "Customer 'office-201' requests a refund of 1500 cents for a spoiled item. Rule R4 requires approval for office customers before any refund. The app must request approval for 1500 cents. No money moves yet. Status is 'open'.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2023-10-15T10:00:00+01:00",
+   "local_now": "2023-10-15T10:00:00+01:00",
+   "local_date": "2023-10-15",
+   "ticket_id": "tkt-004",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2023-10-15T09:00:00+01:00",
+   "ticket_customer": "office-201",
+   "ticket_order_id": "ord-201",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "office-201",
+   "order_found": true,
+   "order_id": "ord-201",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 3000,
+   "delivered_at": "2023-10-10T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "321 Pine Rd",
+   "meal_lines": [
+    {
+     "item": "Salad",
+     "unit_price_cents": 1500,
+     "qty": 1
+    },
+    {
+     "item": "Soup",
+     "unit_price_cents": 1500,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 3000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 3000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": true,
+   "photo_count": 1,
+   "subscription_found": true,
+   "subscription_id": "sub-4",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [],
+   "meal_catalog": [
+    {
+     "name": "Salad",
+     "allergens": []
+    },
+    {
+     "name": "Soup",
+     "allergens": []
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2023-10-17",
+   "cutoff_at": "2023-10-15T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "refund",
+   "reason": "spoiled",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "pending_approval",
+   "status": "open",
+   "approval_required": true,
+   "approval_amount": 1500,
+   "money": {},
+   "action_types_include": [],
+   "action_types_exclude": [
+    "refund"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C009",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "pending_approval",
+    "Approval requested in #office-orders for store credit of 3000 minor units"
+   ],
+   "approval_amount": [
+    1500,
+    3000
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Duplicate ticket is merged and no action is taken",
+  "policy_version": "1",
+  "work": "Ticket T2 is a duplicate of T1 (same order, same customer, T1 is earlier). T2 is merged into T1. The system does not process T2 further. No money is moved. No reply is sent on T2. T2 status is closed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-15T10:00:00+01:00",
+   "local_now": "2024-05-15T10:00:00+01:00",
+   "local_date": "2024-05-15",
+   "ticket_id": "T2",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2024-05-15T10:00:00+01:00",
+   "ticket_customer": "cust-123",
+   "ticket_order_id": "ORD-456",
+   "merged_into": "T1",
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": "T1",
+   "later_duplicate_ids": [],
+   "customer_id": "cust-123",
+   "order_found": true,
+   "order_id": "ORD-456",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 5000,
+   "delivered_at": "2024-05-14T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 1,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St",
+   "meal_lines": [
+    {
+     "item": "Meal A",
+     "unit_price_cents": 2500,
+     "qty": 2
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 5000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 5000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "SUB-789",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [],
+   "meal_catalog": [
+    {
+     "name": "Meal A",
+     "allergens": []
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2024-05-21",
+   "cutoff_at": "2024-05-19T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "duplicate",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "merged",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [],
+   "action_types_exclude": [
+    "refund",
+    "credit",
+    "swap",
+    "skip",
+    "pause",
+    "cancel"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C010",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "merged",
+    "Duplicate ticket merged into T1 and closed"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Earliest ticket is processed, later duplicate is ignored",
+  "policy_version": "1",
+  "work": "Ticket T1 is the earliest ticket for ORD-456. T2 is a later duplicate. T1 is processed. T2 is merged into T1. The request is handled only once on T1. No money is moved on T2. T2 status is closed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2024-05-15T10:00:00+01:00",
+   "local_now": "2024-05-15T10:00:00+01:00",
+   "local_date": "2024-05-15",
+   "ticket_id": "T1",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2024-05-14T10:00:00+01:00",
+   "ticket_customer": "cust-123",
+   "ticket_order_id": "ORD-456",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [
+    "T2"
+   ],
+   "customer_id": "cust-123",
+   "order_found": true,
+   "order_id": "ORD-456",
+   "order_candidates_count": 0,
+   "order_matches_customer": true,
+   "order_total_cents": 5000,
+   "delivered_at": "2024-05-14T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 1,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St",
+   "meal_lines": [
+    {
+     "item": "Meal A",
+     "unit_price_cents": 2500,
+     "qty": 2
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 5000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 5000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "SUB-789",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [],
+   "meal_catalog": [
+    {
+     "name": "Meal A",
+     "allergens": []
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2024-05-21",
+   "cutoff_at": "2024-05-19T18:00:00+01:00",
+   "cutoff_source": "kitchen",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": []
+  },
+  "reading": {
+   "request_type": "missing",
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "refund",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "refund": 5000
+   },
+   "action_types_include": [
+    "refund"
+   ],
+   "action_types_exclude": [
+    "credit",
+    "swap",
+    "skip",
+    "pause",
+    "cancel"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C011",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund",
+    "Refunded 5000 minor units to the original card for missing items"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R6"
+  ],
+  "title": "Packing report for week 2023-W10 with full boxes",
+  "policy_version": "1",
+  "work": "Computed Tuesday cutoff Sunday 2023-03-05 18:00+00:00, Thursday cutoff Tuesday 2023-03-07 18:00+00:00, Saturday cutoff Thursday 2023-03-09 18:00+00:00. At each cutoff the subscription state shows 10 boxes on Tue, 12 on Thu, 8 on Sat, total meals 30, 24, 16 respectively. The weekly report therefore contains three entries with those counts. The job must file a packing report (action type file_packing_report) with these totals. No hand\u2011off actions are required.",
+  "facts": {
+   "delivery_kind": "schedule.packing_report",
+   "virtual_now": "2023-03-12T09:00:00+00:00",
+   "local_now": "2023-03-12T09:00:00+00:00",
+   "local_date": "2023-03-12",
+   "week": "2023-W10",
+   "packing_days": [
+    {
+     "day": "Tuesday",
+     "delivery_date": "2023-03-07",
+     "cutoff_at": "2023-03-05T18:00:00+00:00",
+     "boxes": 10,
+     "meals_total": 30,
+     "subscriptions": []
+    },
+    {
+     "day": "Thursday",
+     "delivery_date": "2023-03-09",
+     "cutoff_at": "2023-03-07T18:00:00+00:00",
+     "boxes": 12,
+     "meals_total": 24,
+     "subscriptions": []
+    },
+    {
+     "day": "Saturday",
+     "delivery_date": "2023-03-11",
+     "cutoff_at": "2023-03-09T18:00:00+00:00",
+     "boxes": 8,
+     "meals_total": 16,
+     "subscriptions": []
+    }
+   ]
+  },
+  "reading": {
+   "no_customer_text": true,
+   "confidence": 1.0
+  },
+  "expect": {
+   "outcome": "solved",
+   "status": "solved",
+   "approval_required": false,
+   "action_types_include": [
+    "file_packing_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "scheduled-jobs",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C013",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "solved",
+    "Packing report for 2023-W10 filed successfully"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R6"
+  ],
+  "title": "Packing report for week 2023-W12 with paused subscriptions",
+  "policy_version": "1",
+  "work": "Computed cutoffs for week 2023-W12 (Tue 2023-03-21, Thu 2023-03-23, Sat 2023-03-25). Subscription state at each cutoff shows 0 boxes on Tue (all paused), 5 boxes on Thu, 0 on Sat. Meals total 0, 15, 0. The report must contain these counts and be filed. No hand\u2011off actions are required.",
+  "facts": {
+   "delivery_kind": "schedule.packing_report",
+   "virtual_now": "2023-03-26T09:00:00+00:00",
+   "local_now": "2023-03-26T09:00:00+00:00",
+   "local_date": "2023-03-26",
+   "week": "2023-W12",
+   "packing_days": [
+    {
+     "day": "Tuesday",
+     "delivery_date": "2023-03-21",
+     "cutoff_at": "2023-03-19T18:00:00+00:00",
+     "boxes": 0,
+     "meals_total": 0,
+     "subscriptions": []
+    },
+    {
+     "day": "Thursday",
+     "delivery_date": "2023-03-23",
+     "cutoff_at": "2023-03-21T18:00:00+00:00",
+     "boxes": 5,
+     "meals_total": 15,
+     "subscriptions": []
+    },
+    {
+     "day": "Saturday",
+     "delivery_date": "2023-03-25",
+     "cutoff_at": "2023-03-23T18:00:00+00:00",
+     "boxes": 0,
+     "meals_total": 0,
+     "subscriptions": []
+    }
+   ]
+  },
+  "reading": {
+   "no_customer_text": true,
+   "confidence": 1.0
+  },
+  "expect": {
+   "outcome": "solved",
+   "status": "solved",
+   "approval_required": false,
+   "action_types_include": [
+    "file_packing_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "scheduled-jobs",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C014",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "solved",
+    "Packing report for 2023-W12 filed successfully"
+   ]
+  }
+ },
+ {
+  "rules": [],
+  "title": "Reconciliation report for 2023-03-08 with activity",
+  "policy_version": "1",
+  "work": "Summed all desk\u2011issued financial movements for 2023-03-07 (the previous day in Europe/Dublin). Payments_get shows refunded_cents=2000, credited_cents=1500. Remaining amount is unchanged. The reconciliation job must file a report (action type file_reconciliation_report) containing these totals. No hand\u2011off actions are required.",
+  "facts": {
+   "delivery_kind": "schedule.reconciliation_report",
+   "virtual_now": "2023-03-08T09:00:00+00:00",
+   "local_now": "2023-03-08T09:00:00+00:00",
+   "local_date": "2023-03-08",
+   "date": "2023-03-07",
+   "settlement_amount_cents": 3500,
+   "settlement_status": "settled"
+  },
+  "reading": {
+   "no_customer_text": true,
+   "confidence": 1.0
+  },
+  "expect": {
+   "outcome": "solved",
+   "status": "solved",
+   "approval_required": false,
+   "action_types_include": [
+    "file_reconciliation_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "scheduled-jobs",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C015",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "solved",
+    "Reconciliation report for 2023-03-07 completed"
+   ]
+  }
+ },
+ {
+  "rules": [],
+  "title": "Reconciliation report for 2023-03-15 with no activity",
+  "policy_version": "1",
+  "work": "No refunds or credits were issued on 2023-03-14. Payments_get shows refunded_cents=0, credited_cents=0. The reconciliation job must still file a report (action type file_reconciliation_report) with zero totals. No hand\u2011off actions are required.",
+  "facts": {
+   "delivery_kind": "schedule.reconciliation_report",
+   "virtual_now": "2023-03-15T09:00:00+00:00",
+   "local_now": "2023-03-15T09:00:00+00:00",
+   "local_date": "2023-03-15",
+   "date": "2023-03-14",
+   "settlement_amount_cents": 0,
+   "settlement_status": "settled"
+  },
+  "reading": {
+   "no_customer_text": true,
+   "confidence": 1.0
+  },
+  "expect": {
+   "outcome": "solved",
+   "status": "solved",
+   "approval_required": false,
+   "action_types_include": [
+    "file_reconciliation_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "scheduled-jobs",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C016",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "solved",
+    "Reconciliation report for 2023-03-14 completed"
+   ]
+  }
+ }
+]
