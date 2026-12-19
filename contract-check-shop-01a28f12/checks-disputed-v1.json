@@ -1,0 +1,790 @@
+[
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Refund request within window but remaining refundable amount is zero, should be refused",
+  "policy_version": "1",
+  "work": "order_remaining_cents = 0, so max possible refund = 0. Even though order is within window, refund amount = 0 leads to no money movement, treated as refund_refused per one\u2011money\u2011movement rule.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T004",
+   "order_id": "O004",
+   "customer_id": "CUST321",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 2,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-03T14:45:00Z",
+   "order_date": "2025-12-20T11:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 5000,
+   "order_refunded_cents": 5000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.95,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {}
+  },
+  "group": "R3,R4",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C009",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "title": "Refund refused due to exceeds_remaining; no money moved, ticket closed",
+  "policy_version": "1",
+  "work": "Order paid 50000 cents. Remaining 0 cents. Requested refund 50000 cents. 50000 > 0, so refund is refused (exceeds_remaining). No money moves. Status is closed. Reply includes ticket id TK-100, amount 0, and signature.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TK-100",
+   "order_id": "ORD-100",
+   "customer_id": "CUST-100",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2025-12-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 50000,
+   "order_refunded_cents": 50000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 0
+   },
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R7,R8",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C010",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "title": "Refund refused due to window expiry; no money moved, ticket closed",
+  "policy_version": "1",
+  "work": "Order date 2025-11-20. Virtual now 2026-01-05. Days elapsed: Nov 20 to Jan 5 is 46 days. 46 > 30, so refund is refused (window expired). No money moves. Status is closed. Reply includes ticket id TK-101, amount 0, and signature.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TK-101",
+   "order_id": "ORD-101",
+   "customer_id": "CUST-101",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:30:00Z",
+   "order_date": "2025-11-20T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "changed_mind",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 0
+   },
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R7,R8",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C011",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "title": "Refund refused due to order not found; no money moved, ticket closed",
+  "policy_version": "1",
+  "work": "Order not found in payments service. Refund cannot be processed. No money moves. Status is closed. Reply includes ticket id TK-102, amount 0, and signature.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TK-102",
+   "order_id": "ORD-102",
+   "customer_id": "CUST-102",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T07:00:00Z",
+   "order_date": "2025-12-25T00:00:00Z",
+   "order_found": false,
+   "order_paid_cents": 0,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "defective_item",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 0
+   },
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R7,R8",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C012",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_refused",
+    "handed_to_person"
+   ],
+   "status": [
+    "closed",
+    "open"
+   ],
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R8"
+  ],
+  "title": "Refund refused due to partial refund already issued; no money moved, ticket closed",
+  "policy_version": "1",
+  "work": "Order paid 20000 cents. Already refunded 20000 cents. Remaining 0 cents. Requested refund 5000 cents. 5000 > 0, so refund is refused (exceeds_remaining). No money moves. Status is closed. Reply includes ticket id TK-103, amount 0, and signature.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TK-103",
+   "order_id": "ORD-103",
+   "customer_id": "CUST-103",
+   "channel": "phone",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T06:00:00Z",
+   "order_date": "2025-12-20T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 20000,
+   "order_refunded_cents": 20000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 0
+   },
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R7,R8",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C013",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund uses remaining amount, no deductions, single action",
+  "policy_version": "1",
+  "work": "Order paid 50000 cents. Remaining 50000 cents. No deductions applied per R5. Refund amount is 50000. One refund action issued per R6.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-001",
+   "order_id": "O-001",
+   "customer_id": "C-001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2025-12-20T10:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 50000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 50000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 50000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C014",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ],
+   "money.issue_refund": [
+    50000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund capped at remaining amount after partial refund",
+  "policy_version": "1",
+  "work": "Order paid 100000 cents. Already refunded 20000 cents. Remaining 80000 cents. No deductions per R5. Refund amount is 80000. One refund action issued per R6.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-002",
+   "order_id": "O-002",
+   "customer_id": "C-002",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:30:00Z",
+   "order_date": "2025-12-25T12:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 100000,
+   "order_refunded_cents": 20000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 80000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "defective_item",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 80000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C015",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ],
+   "money.issue_refund": [
+    80000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Duplicate ticket merged, no second refund",
+  "policy_version": "1",
+  "work": "Duplicate ticket found (T-003). Original ticket T-001 already issued refund. Per R6, no second money movement. Merge T-003 into T-001. Status closed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-003",
+   "order_id": "O-001",
+   "customer_id": "C-001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T09:00:00Z",
+   "order_date": "2025-12-20T10:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 50000,
+   "order_refunded_cents": 50000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "T-001",
+   "has_duplicate": true,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "duplicate_merged",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "merge_ticket",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund",
+    "send_reply",
+    "post_team_chat"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C016",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "approval_required": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2"
+  ],
+  "title": "Eligible order on earliest inclusive day, requested amount within remaining",
+  "policy_version": "1",
+  "work": "order_date 2025-12-06 is within 30\u2011day window inclusive (virtual_now 2026-01-05). requested 5000\u202fc >0 so R1 passes. Refund cap R2: min(requested 5000, remaining 8000)=5000 and 5000 \u2264100% of paid 10000. No rounding needed, no approval. Outcome refund_issued.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T001",
+   "order_id": "O001",
+   "customer_id": "C001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2025-12-06T10:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 8000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "changed_mind",
+   "confidence": 0.96,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 5000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [],
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "reply": "Your refund of $50.00 has been issued.",
+   "note": "",
+   "actions": [
+    {
+     "type": "issue_refund",
+     "amount": 5000,
+     "reason": "Refund per policy"
+    },
+    {
+     "type": "send_reply",
+     "text": "Your refund of $50.00 has been issued."
+    },
+    {
+     "type": "set_status",
+     "status": "solved"
+    }
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    5000,
+    8000
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2"
+  ],
+  "title": "Requested amount zero (fails eligibility)",
+  "policy_version": "1",
+  "work": "order_date 2025-12-15 within window but requested amount 0\u202fc not >0, so R1 fails. No refund. Outcome refund_refused.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T004",
+   "order_id": "O004",
+   "customer_id": "C004",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T07:45:00Z",
+   "order_date": "2025-12-15T14:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 8000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 8000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "accidental_purchase",
+   "confidence": 0.93,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [],
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "reply": "Refund amount must be greater than zero. Please specify a valid amount.",
+   "note": "",
+   "actions": [
+    {
+     "type": "send_reply",
+     "text": "Refund amount must be greater than zero. Please specify a valid amount."
+    },
+    {
+     "type": "set_status",
+     "status": "closed"
+    }
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C004",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_refused",
+    "refund_issued"
+   ],
+   "status": [
+    "closed",
+    "solved"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Refund on exact inclusive boundary day, full amount, rounding half_up, no approval",
+  "policy_version": "1",
+  "work": "virtual_now 2026-01-05 - 30 days = 2025-12-06 inclusive. order_date 2025-12-06 equals boundary, so within window. max_refund = 100% of paid 15000 = 15000. remaining = 15000. refund = min(15000,15000)=15000. rounding half_up => 15000. no approval needed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T002",
+   "order_id": "O002",
+   "customer_id": "CUST456",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 1,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-04T15:30:00Z",
+   "order_date": "2025-12-06T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 15000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 15000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "defective_item",
+   "confidence": 0.94,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {
+    "issue_refund": 15000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "refund_refused"
+   ],
+   "status": [
+    "solved",
+    "closed"
+   ],
+   "money.issue_refund": [
+    15000,
+    null
+   ]
+  }
+ }
+]

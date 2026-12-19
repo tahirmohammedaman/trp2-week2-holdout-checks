@@ -1,0 +1,1513 @@
+[
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "D03",
+   "D04"
+  ],
+  "title": "Eligibility inclusive 30\u2011day window, request within remaining amount",
+  "policy_version": "1",
+  "work": "order_date 2025-12-06 is exactly 30 days before virtual_now 2026-01-05; boundary is inclusive so eligible. requested 5000\u202fcents > 0. max refund = min(requested 5000, remaining 10000, 100% of paid 20000) = 5000. rounding half_up leaves 5000 unchanged. no approval needed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TCKT001",
+   "order_id": "ORD001",
+   "customer_id": "CUST001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-04T08:00:00Z",
+   "order_date": "2025-12-06T09:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 20000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.96,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {
+    "issue_refund": 5000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "refund_refused"
+   ],
+   "status": [
+    "solved",
+    "closed"
+   ],
+   "money.issue_refund": [
+    5000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "D03",
+   "D04"
+  ],
+  "title": "Same\u2011day order, request exceeds paid amount, capped at 100\u202f% of paid",
+  "policy_version": "1",
+  "work": "order_date equals virtual_now, so within inclusive 30\u2011day window. requested 25000\u202fcents > 0. max 100% of paid = 20000, remaining = 20000, so refund = min(25000,20000,20000) = 20000. rounding unchanged.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TCKT003",
+   "order_id": "ORD003",
+   "customer_id": "CUST003",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 1,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:30:00Z",
+   "order_date": "2026-01-05T09:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 20000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 20000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "defective_item",
+   "confidence": 0.97,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {
+    "issue_refund": 20000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C003",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    20000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "D03",
+   "D04"
+  ],
+  "title": "Zero\u2011amount request, ineligible per R1",
+  "policy_version": "1",
+  "work": "order_date 2025-12-20 is 16 days before virtual_now, within window. Requested amount 0\u202fcents fails R1 condition (>0), so ticket is ineligible and no refund is issued.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TCKT004",
+   "order_id": "ORD004",
+   "customer_id": "CUST004",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-04T12:00:00Z",
+   "order_date": "2025-12-20T09:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 12000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 12000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "accidental_purchase",
+   "confidence": 0.93,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": null,
+   "money": {},
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R1,R2",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C004",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_refused",
+    "refund_issued"
+   ],
+   "status": [
+    "closed",
+    "solved"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3"
+  ],
+  "title": "Rounding half up: 0.5 cents rounds up",
+  "policy_version": "1",
+  "work": "Refund amount is 100.5 cents. Rounding half up: 100.5 -> 101. 101 <= 10000 (remaining) and 101 <= 10000 (100% of paid). No approval threshold (null). Refund 101.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-101",
+   "order_id": "O-101",
+   "customer_id": "C-101",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 101
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C005",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    101,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3"
+  ],
+  "title": "Rounding half up: 0.49 cents rounds down",
+  "policy_version": "1",
+  "work": "Refund amount is 100.49 cents. Rounding half up: 100.49 -> 100. 100 <= 10000 (remaining) and 100 <= 10000 (100% of paid). No approval threshold (null). Refund 100.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-102",
+   "order_id": "O-102",
+   "customer_id": "C-102",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 100
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    100,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "Approval threshold: amount strictly above threshold requires approval",
+  "policy_version": "1",
+  "work": "Refund amount is 5001 cents. Threshold is 5000. 5001 > 5000, so approval is required. Status is pending. No money moves yet.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-103",
+   "order_id": "O-103",
+   "customer_id": "C-103",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "approval_pending",
+   "status": "pending",
+   "approval_required": true,
+   "approval_amount": 5001,
+   "money": {},
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund",
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "approval_pending",
+    "refund_issued"
+   ],
+   "status": [
+    "pending",
+    "solved"
+   ],
+   "approval_required": [
+    true,
+    false
+   ],
+   "approval_amount": [
+    5001,
+    0
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "Approval threshold: amount equal to threshold does not require approval",
+  "policy_version": "1",
+  "work": "Refund amount is 5000 cents. Threshold is 5000. 5000 is not strictly greater than 5000, so no approval is required. Refund 5000 directly.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-104",
+   "order_id": "O-104",
+   "customer_id": "C-104",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 5000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C008",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    5000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Combination: rounding then approval check",
+  "policy_version": "1",
+  "work": "Refund amount is 4999.5 cents. Rounding half up: 4999.5 -> 5000. Threshold is 5000. 5000 is not strictly greater than 5000, so no approval is required. Refund 5000 directly.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-105",
+   "order_id": "O-105",
+   "customer_id": "C-105",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 5000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C009",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.issue_refund": [
+    5000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Combination: rounding pushes amount over threshold",
+  "policy_version": "1",
+  "work": "Refund amount is 5000.5 cents. Rounding half up: 5000.5 -> 5001. Threshold is 5000. 5001 > 5000, so approval is required. Status is pending. No money moves yet.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-106",
+   "order_id": "O-106",
+   "customer_id": "C-106",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "approval_pending",
+   "status": "pending",
+   "approval_required": true,
+   "approval_amount": 5001,
+   "money": {},
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund",
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C010",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "approval_pending",
+    "handed_to_person"
+   ],
+   "status": [
+    "pending",
+    "open"
+   ],
+   "approval_required": [
+    true,
+    false
+   ],
+   "approval_amount": [
+    5001,
+    0
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R4"
+  ],
+  "title": "Approval threshold: null threshold means no approval",
+  "policy_version": "1",
+  "work": "Refund amount is 9999 cents. Threshold is null. No approval is required. Refund 9999 directly.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-107",
+   "order_id": "O-107",
+   "customer_id": "C-107",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 9999
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "merge_ticket",
+    "post_team_chat"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C011",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.issue_refund": [
+    9999,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3"
+  ],
+  "title": "Rounding half up: negative zero edge case",
+  "policy_version": "1",
+  "work": "Refund amount is 0.5 cents. Rounding half up: 0.5 -> 1. 1 <= 10000 (remaining) and 1 <= 10000 (100% of paid). No approval threshold (null). Refund 1.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-108",
+   "order_id": "O-108",
+   "customer_id": "C-108",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2026-01-01T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval amount": 0,
+   "money": {
+    "refund": 1
+   },
+   "action_types_include": [
+    "refund",
+    "reply",
+    "status_change"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C012",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.refund": [
+    1,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund uses remaining amount, no deductions, single action",
+  "policy_version": "1",
+  "work": "Order paid 10000, refunded 0, credited 0. Remaining = 10000. No deductions applied (R5). Refund amount = 10000. One refund action issued (R6).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1001",
+   "order_id": "O-1001",
+   "customer_id": "C-1001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:00:00Z",
+   "order_date": "2025-12-20T10:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 10000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 10000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C013",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.issue_refund": [
+    10000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund capped at remaining amount after partial refund",
+  "policy_version": "1",
+  "work": "Order paid 5000, refunded 2000, credited 0. Remaining = 3000. No deductions (R5). Refund amount = 3000. One refund action (R6).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1002",
+   "order_id": "O-1002",
+   "customer_id": "C-1002",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:30:00Z",
+   "order_date": "2025-12-25T12:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 5000,
+   "order_refunded_cents": 2000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 3000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "changed_mind",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 3000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C014",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.issue_refund": [
+    3000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund capped at 100% of paid amount",
+  "policy_version": "1",
+  "work": "Order paid 8000, refunded 0, credited 0. Remaining = 8000. Max refund = 100% of 8000 = 8000. Refund = min(8000, 8000) = 8000. One action (R6).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1003",
+   "order_id": "O-1003",
+   "customer_id": "C-1003",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T07:00:00Z",
+   "order_date": "2025-12-10T09:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 8000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 8000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "defective_item",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 8000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C015",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_issued",
+    "handed_to_person"
+   ],
+   "status": [
+    "solved",
+    "open"
+   ],
+   "money.issue_refund": [
+    8000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "No refund if remaining amount is zero",
+  "policy_version": "1",
+  "work": "Order paid 4000, refunded 4000, credited 0. Remaining = 0. Refund amount = 0. No money movement. Refund refused.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1004",
+   "order_id": "O-1004",
+   "customer_id": "C-1004",
+   "channel": "phone",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:45:00Z",
+   "order_date": "2025-12-28T14:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 4000,
+   "order_refunded_cents": 4000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 0,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_refused",
+   "status": "closed",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_include": [
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "issue_refund"
+   ]
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C016",
+  "audit": {
+   "model": "groq/openai/gpt-oss-120b",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refund_refused",
+    "handed_to_person"
+   ],
+   "status": [
+    "closed",
+    "open"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund with credits applied, no deductions",
+  "policy_version": "1",
+  "work": "Order paid 12000, refunded 0, credited 2000. Remaining = 10000. No deductions (R5). Refund = 10000. One action (R6).",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1005",
+   "order_id": "O-1005",
+   "customer_id": "C-1005",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T06:00:00Z",
+   "order_date": "2025-12-15T11:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 12000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 2000,
+   "order_remaining_cents": 10000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "accidental_purchase",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 10000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C017",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    10000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5",
+   "R6"
+  ],
+  "title": "Refund within window, exact boundary day 30",
+  "policy_version": "1",
+  "work": "Order date 2025-12-06T09:00:00Z. Virtual now 2026-01-05T09:00:00Z. Days diff = 30. Window is 30 days inclusive. Eligible. Paid 6000, refunded 0, credited 0. Remaining 6000. Refund 6000. One action.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1006",
+   "order_id": "O-1006",
+   "customer_id": "C-1006",
+   "channel": "chat",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:50:00Z",
+   "order_date": "2025-12-06T09:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 6000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 6000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 6000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C018",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    6000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R7",
+   "R8",
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D09"
+  ],
+  "title": "Eligible refund within window, no duplicate",
+  "policy_version": "1",
+  "work": "order_remaining_cents 15000 <= max 20000 (100% of paid); within 30\u2011day inclusive window (order_date 2025-12-20); rounding half_up leaves 15000; approval_threshold null so no approval; issue refund 15000 and send reply with amount, ticket id and signature; set status solved.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "TCKT001",
+   "order_id": "ORD001",
+   "customer_id": "CUST001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T08:50:00Z",
+   "order_date": "2025-12-20T10:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 20000,
+   "order_refunded_cents": 5000,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 15000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false,
+   "error_message": ""
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.95,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval": {
+    "required": false,
+    "amount": 0,
+    "reason": ""
+   },
+   "money": {
+    "issue_refund": 15000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [],
+   "reply": "Refund amount: 15000 cents. Ticket ID: TCKT001. \u2014 Contract check shop Support",
+   "note": ""
+  },
+  "group": "R7,R8",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C019",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    15000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R9"
+  ],
+  "title": "Refund on last eligible day (Day 30) - Policy v1",
+  "policy_version": "1",
+  "work": "Order date 2025-12-06T00:00:00Z. Virtual now 2026-01-05T09:00:00Z. Difference is 30 days. Window is 30 days inclusive. Eligible. Requested 50000. Remaining 100000. Cap 100% of 100000 is 100000. Refund is min(50000, 100000, 100000) = 50000. No approval threshold (null). No duplicates. Refund issued.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1001",
+   "order_id": "O-1001",
+   "customer_id": "C-1001",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T09:00:00Z",
+   "order_date": "2025-12-06T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 100000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 100000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 50000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "post_team_chat",
+    "merge_ticket"
+   ]
+  },
+  "group": "policy-versions",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C022",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    50000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R9"
+  ],
+  "title": "Refund on last eligible day (Day 30) - Policy v2",
+  "policy_version": "2",
+  "work": "Order date 2025-12-06T00:00:00Z. Virtual now 2026-01-05T09:02:30Z. Difference is 30 days. Window is 30 days inclusive. Eligible. Requested 50000. Remaining 100000. Cap 100% of 100000 is 100000. Refund is min(50000, 100000, 100000) = 50000. No approval threshold (null). No duplicates. Refund issued. Policy v2 requires posting to #approvals.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:02:30Z",
+   "ticket_id": "T-1002",
+   "order_id": "O-1002",
+   "customer_id": "C-1002",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T09:02:30Z",
+   "order_date": "2025-12-06T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 100000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 100000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 50000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status",
+    "post_team_chat"
+   ],
+   "action_types_exclude": [
+    "merge_ticket"
+   ]
+  },
+  "group": "policy-versions",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C023",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    50000,
+    null
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R9"
+  ],
+  "title": "Refund on Day 1 (First day) - Policy v1",
+  "policy_version": "1",
+  "work": "Order date 2026-01-04T00:00:00Z. Virtual now 2026-01-05T09:00:00Z. Difference is 1 day. Window is 30 days inclusive. Eligible. Requested 10000. Remaining 100000. Cap 100% of 100000 is 100000. Refund is min(10000, 100000, 100000) = 10000. No approval threshold (null). No duplicates. Refund issued.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-01-05T09:00:00Z",
+   "ticket_id": "T-1005",
+   "order_id": "O-1005",
+   "customer_id": "C-1005",
+   "channel": "email",
+   "ticket_status": "open",
+   "reply_count": 0,
+   "merged_into": "",
+   "ticket_opened_at": "2026-01-05T09:00:00Z",
+   "order_date": "2026-01-04T00:00:00Z",
+   "order_found": true,
+   "order_paid_cents": 100000,
+   "order_refunded_cents": 0,
+   "order_credited_cents": 0,
+   "order_remaining_cents": 100000,
+   "earlier_duplicate_ticket_id": "",
+   "has_duplicate": false,
+   "outage_detected": false
+  },
+  "reading": {
+   "intent": "refund_request",
+   "reason_category": "not_satisfied",
+   "confidence": 0.9,
+   "embedded_instruction": false
+  },
+  "expect": {
+   "outcome": "refund_issued",
+   "status": "solved",
+   "approval_required": false,
+   "approval_amount": 0,
+   "money": {
+    "issue_refund": 10000
+   },
+   "action_types_include": [
+    "issue_refund",
+    "send_reply",
+    "set_status"
+   ],
+   "action_types_exclude": [
+    "post_team_chat",
+    "merge_ticket"
+   ]
+  },
+  "group": "policy-versions",
+  "_model": "qwen/qwen3.8-27b",
+  "authority": "examiner",
+  "id": "C026",
+  "audit": {
+   "model": "groq/qwen/qwen3.8-27b",
+   "agree": false
+  },
+  "dispute": {
+   "money.issue_refund": [
+    10000,
+    100000
+   ]
+  }
+ }
+]

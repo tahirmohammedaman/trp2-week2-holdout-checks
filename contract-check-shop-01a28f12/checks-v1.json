@@ -1,0 +1,771 @@
+{
+ "product_id": "contract-check-shop-01a28f12",
+ "run_id": "01a28f12-7b00-767b-9a2c-d39cdc0e0144",
+ "tag": "v1",
+ "coverage": {
+  "rules": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10"
+  ],
+  "covered": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R9",
+   "R10"
+  ],
+  "uncovered": [
+   "R7",
+   "R8"
+  ]
+ },
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "auditor_models": [
+  "gemini/gemini-3.5-flash-lite",
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Order outside refund window (first day outside)",
+   "policy_version": "1",
+   "work": "order_date 2025-12-05 is 31 days before virtual_now, outside inclusive 30\u2011day window, so R1 fails. No refund calculated. Outcome refund_refused.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T002",
+    "order_id": "O002",
+    "customer_id": "C002",
+    "channel": "chat",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:30:00Z",
+    "order_date": "2025-12-05T12:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 5000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 3000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "defective_item",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_refused",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [],
+    "rules": [
+     "R1",
+     "R2"
+    ],
+    "reply": "Your refund request is outside the 30\u2011day window and cannot be processed.",
+    "note": "",
+    "actions": [
+     {
+      "type": "send_reply",
+      "text": "Your refund request is outside the 30\u2011day window and cannot be processed."
+     },
+     {
+      "type": "set_status",
+      "status": "closed"
+     }
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C002",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Requested amount exceeds remaining refundable amount",
+   "policy_version": "1",
+   "work": "order_date 2025-12-20 within window. requested 15000\u202fc >0 passes R1. R2: remaining 12000\u202fc, so refund = min(15000,12000)=12000\u202fc. 12000 \u2264100% of paid 20000. Outcome refund_issued.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T003",
+    "order_id": "O003",
+    "customer_id": "C003",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 1,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-04T15:00:00Z",
+    "order_date": "2025-12-20T09:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 20000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 12000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "changed_mind",
+    "confidence": 0.97,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_refund": 12000
+    },
+    "action_types_include": [
+     "issue_refund",
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [],
+    "rules": [
+     "R1",
+     "R2"
+    ],
+    "reply": "Your refund of $120.00 has been issued.",
+    "note": "",
+    "actions": [
+     {
+      "type": "issue_refund",
+      "amount": 12000,
+      "reason": "Refund per policy"
+     },
+     {
+      "type": "send_reply",
+      "text": "Your refund of $120.00 has been issued."
+     },
+     {
+      "type": "set_status",
+      "status": "solved"
+     }
+    ]
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C003",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "title": "Duplicate ticket merged, no money movement",
+   "policy_version": "1",
+   "work": "has_duplicate true, earlier ticket T000 found within lookback. Per D11 duplicate merged, no money calculation, outcome duplicate_merged.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T005",
+    "order_id": "O005",
+    "customer_id": "C005",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T06:30:00Z",
+    "order_date": "2025-12-10T11:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 15000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 15000,
+    "earlier_duplicate_ticket_id": "T000",
+    "has_duplicate": true,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "group": "R1,R2",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C005",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Refund within inclusive window, full amount, rounding half_up, no approval needed",
+   "policy_version": "1",
+   "work": "virtual_now 2026-01-05 - refund_window 30 days = 2025-12-06 inclusive. order_date 2025-12-10 >= 2025-12-06 so within window. max_refund = 100% of paid 20000 = 20000. remaining amount = 20000. refund = min(20000,20000)=20000. rounding half_up => 20000. approval_threshold null => no approval.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T001",
+    "order_id": "O001",
+    "customer_id": "CUST123",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-04T10:00:00Z",
+    "order_date": "2025-12-10T12:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 20000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 20000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "changed_mind",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": null,
+    "money": {
+     "issue_refund": 20000
+    },
+    "action_types_include": [
+     "issue_refund",
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "merge_ticket",
+     "post_team_chat"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C006",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "title": "Refund request just outside window (day after inclusive boundary), should be refused",
+   "policy_version": "1",
+   "work": "virtual_now 2026-01-05 - 30 days = 2025-12-06 inclusive. order_date 2025-12-05 is older than boundary, thus outside refund window. No refund allowed regardless of amount. No rounding or approval needed.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T003",
+    "order_id": "O003",
+    "customer_id": "CUST789",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-04T08:20:00Z",
+    "order_date": "2025-12-05T23:59:59Z",
+    "order_found": true,
+    "order_paid_cents": 12000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 12000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "accidental_purchase",
+    "confidence": 0.92,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_refused",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": null,
+    "money": {},
+    "action_types_include": [
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_refund",
+     "merge_ticket",
+     "post_team_chat"
+    ]
+   },
+   "group": "R3,R4",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C008",
+   "audit": {
+    "model": "gemini/gemini-3.5-flash-lite",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Refund refused due to window expiry, no money movement",
+   "policy_version": "1",
+   "work": "Order date 2025-12-01. Virtual now 2026-01-05. Age is 35 days. Window is 30 days inclusive. 35 > 30, so refund is refused. No money movement per R6.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T-004",
+    "order_id": "O-004",
+    "customer_id": "C-004",
+    "channel": "phone",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:45:00Z",
+    "order_date": "2025-12-01T09:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 75000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 75000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "changed_mind",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_refused",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_refund",
+     "merge_ticket",
+     "post_team_chat"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C017",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Refund on last day of window (inclusive boundary)",
+   "policy_version": "1",
+   "work": "Order date 2025-12-06. Virtual now 2026-01-05. Age is 30 days. Window is 30 days inclusive. 30 <= 30, so refund is eligible. Remaining 40000 cents. No deductions per R5. One refund action per R6.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T-005",
+    "order_id": "O-005",
+    "customer_id": "C-005",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:50:00Z",
+    "order_date": "2025-12-06T09:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 40000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 40000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "defective_item",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "issue_refund": 40000
+    },
+    "action_types_include": [
+     "issue_refund",
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "merge_ticket",
+     "post_team_chat"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C018",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "title": "Refund refused on first day outside window",
+   "policy_version": "1",
+   "work": "Order date 2025-12-05. Virtual now 2026-01-05. Age is 31 days. Window is 30 days inclusive. 31 > 30, so refund is refused. No money movement per R6.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T-006",
+    "order_id": "O-006",
+    "customer_id": "C-006",
+    "channel": "chat",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:55:00Z",
+    "order_date": "2025-12-05T09:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 60000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 60000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false,
+    "error_message": ""
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "not_satisfied",
+    "confidence": 0.9,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_refused",
+    "status": "closed",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {},
+    "action_types_include": [
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [
+     "issue_refund",
+     "merge_ticket",
+     "post_team_chat"
+    ]
+   },
+   "group": "R5,R6",
+   "_model": "qwen/qwen3.8-27b",
+   "authority": "examiner",
+   "id": "C019",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R9"
+   ],
+   "title": "Duplicate ticket merged, no money movement",
+   "policy_version": "1",
+   "work": "has_duplicate true \u2192 merge into earlier_duplicate_ticket_id T123, set status closed, send reply, no refund; outcome duplicate_merged",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T200",
+    "order_id": "O100",
+    "customer_id": "C50",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:50:00Z",
+    "order_date": "2025-12-20T12:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 20000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 20000,
+    "earlier_duplicate_ticket_id": "T123",
+    "has_duplicate": true,
+    "outage_detected": false
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "changed_mind",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "duplicate_merged",
+    "status": "closed",
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "no approval needed"
+    },
+    "actions": [
+     {
+      "type": "merge_ticket",
+      "into_ticket_id": "T123"
+     },
+     {
+      "type": "send_reply",
+      "text": "Your request has been merged with ticket T123."
+     },
+     {
+      "type": "set_status",
+      "status": "closed"
+     }
+    ],
+    "action_types_include": [
+     "merge_ticket",
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [],
+    "reply": "Your request has been merged with ticket T123.",
+    "note": "Merged due to duplicate within 30 days."
+   },
+   "group": "R9,R10",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C020",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R10"
+   ],
+   "title": "Payments service outage, ticket deferred",
+   "policy_version": "1",
+   "work": "outage_detected true \u2192 retry once, still fails \u2192 defer ticket, set status pending, post team chat, send reply; outcome outage_deferred",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T201",
+    "order_id": "O101",
+    "customer_id": "C51",
+    "channel": "chat",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:55:00Z",
+    "order_date": "2025-12-15T10:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 15000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 15000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": true
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "defective_item",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "outage_deferred",
+    "status": "pending",
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "no approval needed"
+    },
+    "actions": [
+     {
+      "type": "post_team_chat",
+      "text": "Outage on payments service for ticket T201, ticket deferred."
+     },
+     {
+      "type": "set_status",
+      "status": "pending"
+     },
+     {
+      "type": "send_reply",
+      "text": "We are experiencing technical issues, please bear with us while we resolve this."
+     }
+    ],
+    "action_types_include": [
+     "post_team_chat",
+     "set_status",
+     "send_reply"
+    ],
+    "action_types_exclude": [],
+    "reply": "We are experiencing technical issues, please bear with us while we resolve this.",
+    "note": "Deferred due to payments service outage after retry."
+   },
+   "group": "R9,R10",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C021",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R9"
+   ],
+   "title": "Refund within window, full amount issued",
+   "policy_version": "1",
+   "work": "has_duplicate false, outage false, order_date 2025-12-10 within 30\u2011day inclusive window \u2192 eligible; refund amount = min(remaining 20000, 100% of paid 20000) = 20000; no approval; issue refund, send reply, set status solved; outcome refund_issued",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-01-05T09:00:00Z",
+    "ticket_id": "T202",
+    "order_id": "O102",
+    "customer_id": "C52",
+    "channel": "email",
+    "ticket_status": "open",
+    "reply_count": 0,
+    "merged_into": "",
+    "ticket_opened_at": "2026-01-05T08:58:00Z",
+    "order_date": "2025-12-10T00:00:00Z",
+    "order_found": true,
+    "order_paid_cents": 20000,
+    "order_refunded_cents": 0,
+    "order_credited_cents": 0,
+    "order_remaining_cents": 20000,
+    "earlier_duplicate_ticket_id": "",
+    "has_duplicate": false,
+    "outage_detected": false
+   },
+   "reading": {
+    "intent": "refund_request",
+    "reason_category": "not_satisfied",
+    "confidence": 0.98,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_issued",
+    "status": "solved",
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "no approval needed"
+    },
+    "actions": [
+     {
+      "type": "issue_refund",
+      "amount": 20000,
+      "reason": "refund request"
+     },
+     {
+      "type": "send_reply",
+      "text": "Your refund of $200.00 has been issued."
+     },
+     {
+      "type": "set_status",
+      "status": "solved"
+     }
+    ],
+    "action_types_include": [
+     "issue_refund",
+     "send_reply",
+     "set_status"
+    ],
+    "action_types_exclude": [],
+    "reply": "Your refund of $200.00 has been issued.",
+    "note": "Refund processed within 30\u2011day window."
+   },
+   "group": "R9,R10",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C022",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 11,
+ "disputed": 11,
+ "dropped": [],
+ "errors": []
+}

@@ -1,0 +1,254 @@
+{
+ "product_id": "contract-check-shop-01a28df3",
+ "run_id": "01a28df3-7cd9-75ec-aa3b-e99374810b14",
+ "tag": "v1",
+ "coverage": {
+  "rules": [
+   "R1"
+  ],
+  "covered": [
+   "R1"
+  ],
+  "uncovered": []
+ },
+ "examiner_models": [
+  "groq/openai/gpt-oss-120b"
+ ],
+ "auditor_models": [
+  "groq/qwen/qwen3.8-27b"
+ ],
+ "builder_family_avoided": "google",
+ "checks": [
+  {
+   "rules": [
+    "R1"
+   ],
+   "title": "E1 Refund within cap",
+   "policy_version": "1",
+   "work": "Requested refund 2500 cents; max_refund_percentage=100% of remaining 5000 cents = 5000 cents cap; 2500 <= 5000 so approved amount = 2500 cents; no deductions or approval needed; plan: issue payments_refund of 2500, send reply confirming $25.00 refund, set ticket status solved.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T12:00:00Z",
+    "ticket_id": "T-101",
+    "ticket_exists": true,
+    "ticket_status": "open",
+    "ticket_customer_id": "C-123",
+    "ticket_order_id": "O-500",
+    "ticket_text": "I would like a refund of $25.00",
+    "ticket_merged_into": null,
+    "ticket_opened_at": "2026-12-18T09:30:00Z",
+    "payment_exists": true,
+    "paid_amount": 5000,
+    "refunded_amount": 0,
+    "credited_amount": 0,
+    "remaining_amount": 5000,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.98,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "status": "solved",
+    "approval_required": false,
+    "approval_amount": 0,
+    "money": {
+     "payments_refund": 2500
+    },
+    "action_types_include": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "action_types_exclude": []
+   },
+   "group": "examples",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "example",
+   "id": "C001",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D02",
+    "D03",
+    "D04",
+    "D06",
+    "D09",
+    "D10"
+   ],
+   "title": "Full refund within remaining amount",
+   "policy_version": "1",
+   "work": "Customer requests full refund of $50.00 (5000 cents). Remaining amount is 5000 cents. Max refund percentage is 100%, so cap = 100% of 5000 = 5000 cents. No deductions apply. Refund amount = min(requested, cap) = 5000 cents.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T12:00:00Z",
+    "ticket_id": "T123",
+    "ticket_exists": true,
+    "ticket_status": "open",
+    "ticket_customer_id": "C001",
+    "ticket_order_id": "O456",
+    "ticket_text": "I would like a full refund.",
+    "ticket_merged_into": null,
+    "ticket_opened_at": "2026-12-18T09:30:00Z",
+    "payment_exists": true,
+    "paid_amount": 5000,
+    "refunded_amount": 0,
+    "credited_amount": 0,
+    "remaining_amount": 5000,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "full",
+    "confidence": 0.96,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "actions": [
+     {
+      "type": "payments_refund",
+      "ticket_id": "T123",
+      "order_id": "O456",
+      "amount": 5000,
+      "reason": "Customer requested full refund"
+     },
+     {
+      "type": "helpdesk_reply",
+      "ticket_id": "T123",
+      "text": "Your refund of $50.00 has been processed."
+     },
+     {
+      "type": "helpdesk_set_status",
+      "ticket_id": "T123",
+      "status": "solved"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "No approval needed per policy"
+    },
+    "on_reject": [],
+    "status": "solved",
+    "rules": [
+     "R1",
+     "D02",
+     "D03",
+     "D04",
+     "D06",
+     "D09",
+     "D10"
+    ],
+    "reply": "Your refund of $50.00 has been processed.",
+    "note": "Refund amount equals remaining amount and is within 100% cap; no approval required."
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C002",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  },
+  {
+   "rules": [
+    "R1",
+    "D02",
+    "D03",
+    "D04",
+    "D06",
+    "D09",
+    "D10"
+   ],
+   "title": "Partial refund request exceeding remaining amount (capped)",
+   "policy_version": "1",
+   "work": "Customer asks for $70.00 (7000 cents) refund but remaining amount is $50.00 (5000 cents). Max percentage 100% gives cap = 5000 cents. No deductions. Refund amount = min(7000, 5000) = 5000 cents.",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "virtual_now": "2026-12-19T12:05:00Z",
+    "ticket_id": "T124",
+    "ticket_exists": true,
+    "ticket_status": "open",
+    "ticket_customer_id": "C002",
+    "ticket_order_id": "O457",
+    "ticket_text": "I would like a refund of $70.",
+    "ticket_merged_into": null,
+    "ticket_opened_at": "2026-12-18T10:00:00Z",
+    "payment_exists": true,
+    "paid_amount": 8000,
+    "refunded_amount": 3000,
+    "credited_amount": 0,
+    "remaining_amount": 5000,
+    "error": null
+   },
+   "reading": {
+    "intent": "refund_request",
+    "refund_scope": "partial",
+    "confidence": 0.94,
+    "embedded_instruction": false
+   },
+   "expect": {
+    "outcome": "refund_processed",
+    "actions": [
+     {
+      "type": "payments_refund",
+      "ticket_id": "T124",
+      "order_id": "O457",
+      "amount": 5000,
+      "reason": "Customer requested refund, capped at remaining amount"
+     },
+     {
+      "type": "helpdesk_reply",
+      "ticket_id": "T124",
+      "text": "Your refund of $50.00 has been processed (capped to remaining refundable amount)."
+     },
+     {
+      "type": "helpdesk_set_status",
+      "ticket_id": "T124",
+      "status": "solved"
+     }
+    ],
+    "approval": {
+     "required": false,
+     "amount": 0,
+     "reason": "No approval needed per policy"
+    },
+    "on_reject": [],
+    "status": "solved",
+    "rules": [
+     "R1",
+     "D02",
+     "D03",
+     "D04",
+     "D06",
+     "D09",
+     "D10"
+    ],
+    "reply": "Your refund of $50.00 has been processed (capped to remaining refundable amount).",
+    "note": "Requested amount exceeds remaining refundable amount; refund capped at remaining 5000 cents."
+   },
+   "group": "R1",
+   "_model": "openai/gpt-oss-120b",
+   "authority": "examiner",
+   "id": "C003",
+   "audit": {
+    "model": "groq/qwen/qwen3.8-27b",
+    "agree": true
+   }
+  }
+ ],
+ "verified": 3,
+ "disputed": 0,
+ "dropped": [],
+ "errors": []
+}
