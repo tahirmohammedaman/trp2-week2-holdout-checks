@@ -1,0 +1,111 @@
+{
+ "verdict": {
+  "version": "1.1.0",
+  "at": "2026-12-19T20:53:16Z",
+  "checks": 8,
+  "passed": 2,
+  "rate": 0.25,
+  "money_checks_run_twice": 0,
+  "failed_rules": {
+   "R5": [
+    "wrong_outcome"
+   ],
+   "R6": [
+    "wrong_outcome"
+   ],
+   "R3": [
+    "wrong_outcome"
+   ],
+   "R4": [
+    "wrong_outcome"
+   ]
+  },
+  "crashes": [],
+  "crashed": 0,
+  "error": null,
+  "example_checks": 0,
+  "example_checks_passed": 0,
+  "min_rate": 0.85,
+  "pass": false
+ },
+ "results": [
+  {
+   "id": "C001",
+   "rules": [
+    "R5"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C002",
+   "rules": [
+    "R5"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C003",
+   "rules": [
+    "R6"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C004",
+   "rules": [
+    "R6"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C005",
+   "rules": [
+    "R5",
+    "R6"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  },
+  {
+   "id": "C006",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C007",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": false,
+   "category": "wrong_outcome",
+   "money": false
+  },
+  {
+   "id": "C008",
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "pass": true,
+   "category": "ok",
+   "money": false
+  }
+ ],
+ "detail": null,
+ "container": "flatpak-spawn --host podman run --rm --network=none --pids-limit=256 --memory=1g -e PYTHONDONTWRITEBYTECODE=1 -w /work -v /var/home/cyberhelmet/trp/week-2/products/larkspur-pantry-01a28fae/repo:/work:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-holdout-checks/larkspur-pantry-01a28fae:/checks:ro,z -v /var/home/cyberhelmet/trp/week-2/trp2-week2-delivery-harness/src/harness/gate:/gate:ro,z docker.io/library/python:3.12-slim python /gate/runner_in_container.py"
+}

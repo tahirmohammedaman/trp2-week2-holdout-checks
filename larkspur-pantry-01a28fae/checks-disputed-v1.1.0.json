@@ -1,0 +1,552 @@
+[
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Merge later duplicate tickets into earliest open ticket",
+  "policy_version": "2",
+  "work": "Found three tickets for order O1001: earliest T1 (opened_at 2026-06-01T09:15:00+01:00, status open), later T3 (opened_at 2026-06-02T11:20:00+01:00) and T4 (opened_at 2026-06-03T14:05:00+01:00). According to D13 and R5, merge T3 and T4 into T1, mark T3 and T4 as merged, set T1 status solved and then closed as duplicate merged. No money movement.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-06-04T10:00:00+01:00",
+   "local_now": "2026-06-04T10:00:00+01:00",
+   "local_date": "2026-06-04",
+   "ticket_id": "T3",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2026-06-02T11:20:00+01:00",
+   "ticket_customer": "cust-123",
+   "ticket_order_id": "O1001",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": "T1",
+   "later_duplicate_ids": [
+    "T4"
+   ],
+   "customer_id": "cust-123",
+   "order_found": true,
+   "order_id": "O1001",
+   "order_candidates_count": 1,
+   "order_matches_customer": true,
+   "order_total_cents": 4500,
+   "delivered_at": "2026-05-30T00:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St",
+   "meal_lines": [
+    {
+     "item": "Veggie Curry",
+     "unit_price_cents": 1200,
+     "qty": 2
+    },
+    {
+     "item": "Chicken Wrap",
+     "unit_price_cents": 1500,
+     "qty": 1
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 4500,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 4500,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-789",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [
+    "nuts"
+   ],
+   "meal_catalog": [
+    {
+     "name": "Veggie Curry",
+     "allergens": [
+      "nuts"
+     ]
+    },
+    {
+     "name": "Chicken Wrap",
+     "allergens": null
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2026-06-08",
+   "cutoff_at": "2026-06-06T18:00:00+01:00",
+   "cutoff_source": "kitchen"
+  },
+  "reading": {},
+  "expect": {
+   "outcome": "duplicate_merged",
+   "status": "closed",
+   "approval_required": false,
+   "money": {},
+   "action_types_include": [
+    "merge_ticket"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C001",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "duplicate_merged",
+    "Awaiting approval for missing item refund in #accounts"
+   ],
+   "status": [
+    "closed",
+    "open"
+   ],
+   "approval_required": [
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R5"
+  ],
+  "title": "Later ticket merged when earliest ticket already solved",
+  "policy_version": "2",
+  "work": "Ticket T5 (opened_at 2026-07-10T12:00:00+01:00) refers to order O2002. Earlier ticket T1 for same order is already solved (status solved). According to D13, later duplicate is merged into the earliest ticket and closed as duplicate. No further action needed.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-07-11T09:00:00+01:00",
+   "local_now": "2026-07-11T09:00:00+01:00",
+   "local_date": "2026-07-11",
+   "ticket_id": "T5",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2026-07-10T12:00:00+01:00",
+   "ticket_customer": "cust-456",
+   "ticket_order_id": "O2002",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": "T1",
+   "later_duplicate_ids": [],
+   "customer_id": "cust-456",
+   "order_found": true,
+   "order_id": "O2002",
+   "order_candidates_count": 1,
+   "order_matches_customer": true,
+   "order_total_cents": 3000,
+   "delivered_at": "2026-07-01T00:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 10,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "45 Oak Ave",
+   "meal_lines": [
+    {
+     "item": "Beef Stew",
+     "unit_price_cents": 1500,
+     "qty": 2
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 3000,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 3000,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": false,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "sub-321",
+   "subscription_status": "active",
+   "delivery_day": "thu",
+   "subscription_allergens": [],
+   "meal_catalog": [
+    {
+     "name": "Beef Stew",
+     "allergens": null
+    }
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2026-07-15",
+   "cutoff_at": "2026-07-13T18:00:00+01:00",
+   "cutoff_source": "kitchen"
+  },
+  "reading": {},
+  "expect": {
+   "outcome": "duplicate_merged",
+   "status": "closed",
+   "approval_required": false,
+   "money": {},
+   "action_types_include": [
+    "merge_ticket"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C002",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "duplicate_merged",
+    "Claim window expired"
+   ],
+   "status": [
+    "closed",
+    "solved"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R6"
+  ],
+  "title": "Weekly packing report for week 2026-W40 with normal counts",
+  "policy_version": "2",
+  "work": "Week 2026-W40 covers deliveries Tue 2026-10-04, Thu 2026-10-06, Sat 2026-10-08. Using policy cutoffs (Sunday 18:00 for Tue, Tuesday 18:00 for Thu, Thursday 18:00 for Sat) the packing state at each cutoff shows: Tue boxes 120, meals 360; Thu boxes 115, meals 345; Sat boxes 110, meals 330. No skips/pauses. According to R6 the report is filed once via kitchen_file_packing_report and status set solved. No money moves.",
+  "facts": {
+   "delivery_kind": "schedule.packing_report",
+   "virtual_now": "2026-10-09T08:00:00+01:00",
+   "local_now": "2026-10-09T08:00:00+01:00",
+   "local_date": "2026-10-09",
+   "week": "2026-W40",
+   "packing_days": [
+    {
+     "day": "Tuesday",
+     "delivery_date": "2026-10-04",
+     "cutoff_at": "2026-09-30T18:00:00+01:00",
+     "boxes": 120,
+     "meals_total": 360,
+     "subscriptions": []
+    },
+    {
+     "day": "Thursday",
+     "delivery_date": "2026-10-06",
+     "cutoff_at": "2026-10-04T18:00:00+01:00",
+     "boxes": 115,
+     "meals_total": 345,
+     "subscriptions": []
+    },
+    {
+     "day": "Saturday",
+     "delivery_date": "2026-10-08",
+     "cutoff_at": "2026-10-06T18:00:00+01:00",
+     "boxes": 110,
+     "meals_total": 330,
+     "subscriptions": []
+    }
+   ]
+  },
+  "reading": {},
+  "expect": {
+   "outcome": "packing_report_filed",
+   "status": "solved",
+   "approval_required": false,
+   "money": {},
+   "action_types_include": [
+    "file_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C003",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "packing_report_filed",
+    "Packing report filed successfully"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R6"
+  ],
+  "title": "Packing report excludes box changed after cutoff (Sat box moves to next week)",
+  "policy_version": "2",
+  "work": "Week 2026-W41 includes Sat 2026-10-15. A subscription changed its meal on Friday 2026-10-14 after the Saturday cutoff (Thursday 18:00). Per D03 the change applies to the following week, so the box for Sat 2026-10-15 is not counted. Packing state at Thursday cutoff shows Sat boxes 108 (2 fewer than usual). Report therefore lists Sat boxes 108, meals_total 324. Report filed once, no money movement.",
+  "facts": {
+   "delivery_kind": "schedule.packing_report",
+   "virtual_now": "2026-10-16T08:00:00+01:00",
+   "local_now": "2026-10-16T08:00:00+01:00",
+   "local_date": "2026-10-16",
+   "week": "2026-W41",
+   "packing_days": [
+    {
+     "day": "Tuesday",
+     "delivery_date": "2026-10-11",
+     "cutoff_at": "2026-10-07T18:00:00+01:00",
+     "boxes": 122,
+     "meals_total": 366,
+     "subscriptions": []
+    },
+    {
+     "day": "Thursday",
+     "delivery_date": "2026-10-13",
+     "cutoff_at": "2026-10-11T18:00:00+01:00",
+     "boxes": 118,
+     "meals_total": 354,
+     "subscriptions": []
+    },
+    {
+     "day": "Saturday",
+     "delivery_date": "2026-10-15",
+     "cutoff_at": "2026-10-13T18:00:00+01:00",
+     "boxes": 108,
+     "meals_total": 324,
+     "subscriptions": []
+    }
+   ]
+  },
+  "reading": {},
+  "expect": {
+   "outcome": "packing_report_filed",
+   "status": "solved",
+   "approval_required": false,
+   "money": {},
+   "action_types_include": [
+    "file_report"
+   ],
+   "action_types_exclude": []
+  },
+  "group": "R5,R6",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C004",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "packing_report_filed",
+    "Packing report filed successfully"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Non\u2011office customer requests a swap that contains a declared allergen",
+  "policy_version": "2",
+  "work": "customer id does not start with 'office-'; no office approval needed. subscription allergens = [\"peanuts\"]. requested meal allergens = [\"peanuts\"]. Intersection non\u2011empty \u2192 allergen block applies. Rule R3 says refuse the swap, do not call swap tool, no money movement. Outcome = refused_allergen_swap, status = solved, approval_required = false, money = {}.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-04-15T10:30:00+01:00",
+   "local_now": "2026-04-15T10:30:00+01:00",
+   "local_date": "2026-04-15",
+   "ticket_id": "TCKT-001",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2026-04-14T09:00:00+01:00",
+   "ticket_customer": "cust-123",
+   "ticket_order_id": "ORD-1001",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "cust-123",
+   "order_found": true,
+   "order_id": "ORD-1001",
+   "order_total_cents": 4500,
+   "delivered_at": "2026-04-10T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "123 Main St, Dublin",
+   "meal_lines": [
+    {
+     "item": "Veggie Curry",
+     "unit_price_cents": 1500,
+     "qty": 2
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 4500,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 4500,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": true,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "SUB-2001",
+   "subscription_status": "active",
+   "delivery_day": "thu",
+   "subscription_allergens": [
+    "peanuts"
+   ],
+   "swaps_in_next_box": 0,
+   "target_delivery_date": "2026-04-22",
+   "cutoff_at": "2026-04-20T18:00:00+01:00",
+   "cutoff_source": "policy_fallback",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": null,
+   "subscriptions_compl": null,
+   "requested_swap_meal_allergens": [
+    "peanuts"
+   ]
+  },
+  "reading": {
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "refused_allergen_swap",
+   "status": "solved",
+   "approval_required": false,
+   "money": {},
+   "action_types_exclude": [
+    "swap"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C006",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "refused_allergen_swap",
+    "Photo required for spoiled item claim"
+   ],
+   "status": [
+    "solved",
+    "pending"
+   ]
+  }
+ },
+ {
+  "rules": [
+   "R3",
+   "R4"
+  ],
+  "title": "Office customer requests a swap that contains a declared allergen \u2013 approval required before refusal",
+  "policy_version": "2",
+  "work": "customer id starts with 'office-'; per R4 any change (including a non\u2011monetary swap) requires approval in channel 'office-orders' with amount 0. The allergen block (R3) still applies, but we must first request approval. Therefore approval_required = true, approval_amount = 0, status remains open awaiting approval. No money movement now.",
+  "facts": {
+   "delivery_kind": "ticket.created",
+   "virtual_now": "2026-05-01T09:15:00+01:00",
+   "local_now": "2026-05-01T09:15:00+01:00",
+   "local_date": "2026-05-01",
+   "ticket_id": "TCKT-002",
+   "ticket_found": true,
+   "ticket_status": "open",
+   "ticket_opened_at": "2026-05-01T08:00:00+01:00",
+   "ticket_customer": "office-456",
+   "ticket_order_id": "ORD-2002",
+   "merged_into": null,
+   "reply_count": 0,
+   "already_handled": false,
+   "earlier_ticket_id": null,
+   "later_duplicate_ids": [],
+   "customer_id": "office-456",
+   "order_found": true,
+   "order_id": "ORD-2002",
+   "order_total_cents": 6200,
+   "delivered_at": "2026-04-26T12:00:00+01:00",
+   "order_tz": "Europe/Dublin",
+   "days_since_delivery": 5,
+   "final_sale": false,
+   "gift_card": false,
+   "current_address": "45 Office Park, Dublin",
+   "meal_lines": [
+    {
+     "item": "Chicken Salad",
+     "unit_price_cents": 3100,
+     "qty": 2
+    }
+   ],
+   "payments_found": true,
+   "paid_cents": 6200,
+   "refunded_cents": 0,
+   "credited_cents": 0,
+   "remaining_cents": 6200,
+   "refund_done_for_case": false,
+   "credit_done_for_case": false,
+   "photo_field_present": true,
+   "photo_count": 0,
+   "subscription_found": true,
+   "subscription_id": "SUB-3001",
+   "subscription_status": "active",
+   "delivery_day": "tue",
+   "subscription_allergens": [
+    "shellfish"
+   ],
+   "swaps_in_next_box": 1,
+   "target_delivery_date": "2026-05-04",
+   "cutoff_at": "2026-05-02T18:00:00+01:00",
+   "cutoff_source": "policy_fallback",
+   "settlement_order_id": null,
+   "settlement_amount_cents": null,
+   "settlement_status": null,
+   "week": null,
+   "packing_days": null,
+   "subscriptions_compl": null,
+   "requested_swap_meal_allergens": [
+    "shellfish"
+   ]
+  },
+  "reading": {
+   "confidence": 0.9
+  },
+  "expect": {
+   "outcome": "pending_approval",
+   "status": "open",
+   "approval_required": true,
+   "approval_amount": 0,
+   "money": {},
+   "action_types_exclude": [
+    "swap"
+   ]
+  },
+  "group": "R3,R4",
+  "_model": "openai/gpt-oss-120b",
+  "authority": "examiner",
+  "id": "C007",
+  "audit": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "agree": false
+  },
+  "dispute": {
+   "outcome": [
+    "pending_approval",
+    "Awaiting office approval in #office-orders"
+   ],
+   "approval_amount": [
+    0,
+    6200
+   ]
+  }
+ }
+]
